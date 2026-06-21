@@ -74,7 +74,7 @@ input:focus { border-color: transparent !important; box-shadow: none !important;
 [data-baseweb="input"]:focus-within { border-color: transparent !important; box-shadow: none !important; }
 
 /* Alinha botão Nova busca com o input */
-div[data-testid="stColumns"] div[data-testid="stVerticalBlock"] div[data-testid="stButton"] button { margin-top: 0.35rem; }
+div[data-testid="stColumns"] div[data-testid="stVerticalBlock"] div[data-testid="stButton"] button { margin-top: 0.85rem; }
 </style>
 """, unsafe_allow_html=True)
 
