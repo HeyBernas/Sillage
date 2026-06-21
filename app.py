@@ -18,7 +18,7 @@ st.set_page_config(
 st.markdown("""
 <style>
 /* Layout geral */
-.stMainBlockContainer { padding-top: 2rem !important; max-width: 860px !important; }
+.stMainBlockContainer { padding-top: 2rem !important; max-width: 820px !important; }
 
 /* Card do perfume */
 .perfume-name  { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.1rem; line-height: 1.2; }
