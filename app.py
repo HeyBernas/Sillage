@@ -415,15 +415,11 @@ if not st.session_state["query_confirmada"]:
       }}
       #search-input:focus {{ border-color: #6c8ebf; }}
       #suggestions {{
-        position: absolute;
-        top: 100%;
-        left: 0; right: 0;
+        position: relative;
         background: #1e1e2e;
         border: 1px solid #444;
         border-top: none;
         border-radius: 0 0 8px 8px;
-        z-index: 999;
-        max-height: 320px;
         overflow-y: auto;
       }}
       .sug-item {{
@@ -508,10 +504,17 @@ if not st.session_state["query_confirmada"]:
           }});
           sugBox.appendChild(item);
         }});
+        // Ajusta altura do iframe para mostrar todas as sugestões
+        const totalH = document.body.scrollHeight;
+        window.parent.document.querySelectorAll("iframe").forEach(f => {{
+          if (f.contentDocument === document) {{
+            f.style.height = totalH + "px";
+          }}
+        }});
       }}
     </script>
     """
-    components.html(autocomplete_html, height=60, scrolling=False)
+    components.html(autocomplete_html, height=400, scrolling=False)
 
     # Receptor: JS redireciona com query param → Python pega aqui
     msg = st.query_params.get("sillage_select")
