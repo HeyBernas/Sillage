@@ -190,7 +190,7 @@ def buscar_perfume_algolia(nome: str) -> dict | None:
         image_url = f"https://fimgs.net/mdimg/perfume-thumbs/375x500/{pid}.jpg" if pid else thumb
 
         # URL da página: fragrantica.com/perfume/{slug}-{id}.html
-        url = f"https://www.fragrantica.com/perfume/{slug}-{pid}.html" if slug and pid else None
+        image_url = thumb or f"https://fimgs.net/mdimg/perfume/m.{pid}.jpg"
 
         print(f"[Algolia] id={pid} slug={slug} url={url} img={image_url}")
         return {
