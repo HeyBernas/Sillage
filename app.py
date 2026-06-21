@@ -407,7 +407,7 @@ with col_input:
     )
 with col_clear:
     if query_confirmada:
-        st.markdown("<div style='padding-top:0.75rem'>", unsafe_allow_html=True)
+        st.markdown("<div style='padding-top:0.95rem'>", unsafe_allow_html=True)
         if st.button("✕ Nova busca", key="nova_busca", use_container_width=True):
             st.session_state["query_confirmada"] = None
             st.rerun()
