@@ -187,7 +187,7 @@ def buscar_perfume_algolia(nome: str) -> dict | None:
 
         # Imagem: thumbnail da Algolia é menor (m.{id}.jpg)
         # Preferimos a versão 375x500 que o Fragrantica usa na página
-        image_url = f"https://fimgs.net/mdimg/perfume-thumbs/375x500/{pid}.jpg" if pid else thumb
+        image_url = thumb or f"https://fimgs.net/mdimg/perfume/m.{pid}.jpg"
 
         # URL da página: fragrantica.com/perfume/{slug}-{id}.html
         url = f"https://www.fragrantica.com/perfume/{slug}-{pid}.html" if slug and pid else None
