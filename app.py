@@ -414,7 +414,7 @@ IMPORTANTE:
 
 # ── UI ─────────────────────────────────────────────────────────────────────────
 
-st.title("🧴 Assistente de Perfumes")
+st.title("🧴 SILLAGE BY BERNAS")
 st.write("Busque por qualquer perfume para ver sua pirâmide olfativa real.")
 
 if "query_confirmada" not in st.session_state:
