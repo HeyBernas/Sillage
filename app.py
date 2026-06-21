@@ -10,7 +10,7 @@ from config import SYSTEM_PROMPT, NOTAS_REAIS_TEMPLATE, NOTAS_NAO_ENCONTRADAS, J
 from scraper import FragranticaScraper, buscar_perfume_algolia, autocomplete_algolia
 
 st.set_page_config(
-    page_title="Assistente de Perfumes",
+    page_title="SILLAGE BY BERNAS",
     page_icon="🧴",
     layout="centered"
 )
