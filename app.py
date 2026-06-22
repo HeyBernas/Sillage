@@ -10,80 +10,75 @@ from config import SYSTEM_PROMPT, NOTAS_REAIS_TEMPLATE, NOTAS_NAO_ENCONTRADAS, J
 from scraper import FragranticaScraper, buscar_perfume_algolia, autocomplete_algolia
 
 st.set_page_config(
-    page_title="✦ Sillage",
+    page_title="Sillage By Bernas",
+    page_icon="✦",
     layout="centered"
 )
 
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500&display=swap');
+/* Layout geral */
+.stMainBlockContainer { padding-top: 2rem !important; max-width: 860px !important; }
 
-/* ── Fundo e base ── */
-.stApp {
-    background-color: #0c0c0e !important;
-}
-.stMainBlockContainer {
-    padding-top: 2.5rem !important;
-    max-width: 820px !important;
+/* Card do perfume */
+.perfume-name  { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.1rem; line-height: 1.2; }
+.perfume-brand { color: #888; font-size: 0.82rem; margin-bottom: 0.35rem; }
+
+.profile-badge {
+    display: inline-block;
+    background: #e8f0fe;
+    color: #1a56db;
+    border-radius: 20px;
+    padding: 1px 10px;
+    font-size: 0.75rem;
+    margin-bottom: 0.4rem;
 }
 
-/* ── Título ── */
-.sillage-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 2.4rem;
-    font-weight: 700;
-    color: #e8d5a3;
-    letter-spacing: 0.04em;
-    margin-bottom: 0.1rem;
+/* Tags ocasião/estação */
+.occ-tag {
+    display: inline-block;
+    background: #2a2a3e;
+    border-radius: 20px;
+    padding: 2px 9px;
+    font-size: 0.72rem;
+    margin: 2px;
+    color: #ccc;
 }
-.sillage-subtitle {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.82rem;
-    color: #5a5040;
-    letter-spacing: 0.06em;
-    margin-bottom: 1.4rem;
+
+/* Pirâmide de notas */
+.notes-inline {
+    margin-top: 0.4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+}
+.notes-inline-title {
+    font-size: 0.65rem;
+    color: #777;
     text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 2px;
+    font-weight: 700;
+}
+.notes-inline-item {
+    font-size: 0.72rem;
+    color: #bbb;
+    line-height: 1.3;
 }
 
-/* ── Input de busca ── */
-div[data-testid="stTextInput"] input {
-    font-family: 'Inter', sans-serif !important;
-    background: #131210 !important;
-    border: 1px solid #2e2a20 !important;
-    border-radius: 4px !important;
-    color: #e0d5c0 !important;
-    font-size: 0.88rem !important;
-}
-div[data-testid="stTextInput"] input::placeholder {
-    color: #3a3428 !important;
-}
-input:focus { border-color: #8a6f3a !important; box-shadow: none !important; outline: none !important; }
-[data-baseweb="input"]:focus-within { border-color: #8a6f3a !important; box-shadow: none !important; }
+/* Captions menores */
+.stCaptionContainer { font-size: 0.72rem !important; margin: 1px 0 !important; }
 
-/* ── Botões de sugestão do autocomplete ── */
-div[data-testid="stVerticalBlock"] div[data-testid="stHorizontalBlock"] button {
-    background: transparent !important;
-    border: none !important;
-    border-bottom: 1px solid #1e1c16 !important;
-    border-radius: 0 !important;
-    color: #c8b98a !important;
-    font-family: 'Inter', sans-serif !important;
-    font-size: 0.82rem !important;
-    text-align: left !important;
-    padding: 6px 4px !important;
-    box-shadow: none !important;
-}
-div[data-testid="stVerticalBlock"] div[data-testid="stHorizontalBlock"] button:hover {
-    color: #e8d5a3 !important;
-    background: #161410 !important;
-}
+/* Remove foco azul dos inputs */
+input:focus { border-color: transparent !important; box-shadow: none !important; outline: none !important; }
+[data-baseweb="input"]:focus-within { border-color: transparent !important; box-shadow: none !important; }
 
-/* ── Botão X ── */
+/* Botão X — sem borda, parece ícone */
 div[data-testid="stColumns"] div[data-testid="stVerticalBlock"]:last-child button {
     background: transparent !important;
     border: none !important;
     box-shadow: none !important;
-    color: #3a3428 !important;
+    color: #888 !important;
     font-size: 1rem !important;
     padding: 0 !important;
     min-height: unset !important;
@@ -91,94 +86,9 @@ div[data-testid="stColumns"] div[data-testid="stVerticalBlock"]:last-child butto
     width: 100% !important;
 }
 div[data-testid="stColumns"] div[data-testid="stVerticalBlock"]:last-child button:hover {
-    color: #8a6f3a !important;
+    color: #ccc !important;
     background: transparent !important;
 }
-
-/* ── Card do perfume ── */
-.perfume-name {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.3rem;
-    font-weight: 600;
-    color: #e8d5a3;
-    margin-bottom: 0.1rem;
-    line-height: 1.2;
-}
-.perfume-brand {
-    font-family: 'Inter', sans-serif;
-    color: #5a5040;
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 0.4rem;
-}
-.profile-badge {
-    display: inline-block;
-    background: transparent;
-    border: 1px solid #3a2e1a;
-    color: #a07840;
-    border-radius: 2px;
-    padding: 2px 10px;
-    font-family: 'Inter', sans-serif;
-    font-size: 0.68rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    margin-bottom: 0.5rem;
-}
-
-/* ── Tags ocasião/estação ── */
-.occ-tag {
-    display: inline-block;
-    background: #131210;
-    border: 1px solid #2a2418;
-    border-radius: 2px;
-    padding: 2px 8px;
-    font-family: 'Inter', sans-serif;
-    font-size: 0.65rem;
-    letter-spacing: 0.06em;
-    margin: 2px;
-    color: #5a5040;
-    text-transform: uppercase;
-}
-
-/* ── Pirâmide de notas ── */
-.notes-inline {
-    margin-top: 0.6rem;
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 12px;
-    border-top: 1px solid #1e1c16;
-    padding-top: 0.6rem;
-}
-.notes-inline-title {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.58rem;
-    color: #4a4030;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    margin-bottom: 4px;
-    font-weight: 500;
-}
-.notes-inline-item {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.75rem;
-    color: #9a8a6a;
-    line-height: 1.5;
-}
-
-/* ── Spinner ── */
-.stSpinner > div { border-top-color: #8a6f3a !important; }
-
-/* ── Captions ── */
-.stCaptionContainer {
-    font-family: 'Inter', sans-serif !important;
-    font-size: 0.68rem !important;
-    color: #3a3428 !important;
-    margin: 1px 0 !important;
-}
-
-/* ── Esconde elementos padrão do Streamlit ── */
-#MainMenu, footer, header { visibility: hidden !important; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -494,8 +404,8 @@ IMPORTANTE:
 
 # ── UI ─────────────────────────────────────────────────────────────────────────
 
-st.markdown('<div class="sillage-title">✦ Sillage</div>', unsafe_allow_html=True)
-st.markdown('<div class="sillage-subtitle">Descubra a pirâmide olfativa real de qualquer perfume.</div>', unsafe_allow_html=True)
+st.title("✦ Sillage By Bernas")
+st.write("Busque por qualquer perfume para ver sua pirâmide olfativa real.")
 
 if "query_confirmada" not in st.session_state:
     st.session_state["query_confirmada"] = None
