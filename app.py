@@ -11,7 +11,6 @@ from scraper import FragranticaScraper, buscar_perfume_algolia, autocomplete_alg
 
 st.set_page_config(
     page_title="✦ Sillage",
-    page_icon="",
     layout="centered"
 )
 
