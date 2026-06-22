@@ -8,10 +8,13 @@ from groq import Groq
 from bs4 import BeautifulSoup
 from config import SYSTEM_PROMPT, NOTAS_REAIS_TEMPLATE, NOTAS_NAO_ENCONTRADAS, JSON_FORMAT_PROMPT
 from scraper import FragranticaScraper, buscar_perfume_algolia, autocomplete_algolia
+from PIL import Image
+
 
 st.set_page_config(
     page_title="Sillage By Bernas",
-    page_icon="🌟",
+    page_icon=Image.open("images/favicon.png"),
+
     layout="centered"
 )
 
