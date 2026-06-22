@@ -2,4 +2,4 @@ streamlit
 groq
 requests
 beautifulsoup4
-st_keyup
+
