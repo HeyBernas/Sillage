@@ -11,7 +11,7 @@ from scraper import FragranticaScraper, buscar_perfume_algolia, autocomplete_alg
 
 st.set_page_config(
     page_title="Sillage By Bernas",
-    page_icon="✦",
+    page_icon="✨",
     layout="centered"
 )
 
