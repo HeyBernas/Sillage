@@ -8,8 +8,9 @@ Omissão de notas é considerado erro grave.
 
 REGRA DE CONCENTRAÇÃO:
 O contexto pode fornecer a concentração oficial extraída do Fragrantica — se fornecida, use-a exatamente.
-Se não houver concentração no contexto, infira pela versão clássica/original mais conhecida da linha,
-usando o segmento da marca como guia:
+
+Se não houver concentração no contexto, você DEVE inferir a concentração seguindo as regras abaixo.
+NUNCA retorne "não informado".
 
 - Marcas de luxo e nicho (Tom Ford, Dior, Chanel, YSL, Creed, Maison Margiela, etc.):
   A versão original tende a ser Eau de Parfum.
@@ -18,23 +19,29 @@ usando o segmento da marca como guia:
   Quase sempre Eau de Parfum.
 
 - Marcas brasileiras populares (O Boticário, Natura, Eudora, Avon BR):
-  Normalmente utilizam Deo Colônia ou Deo Parfum.
-  NUNCA assuma Eau de Parfum sem evidência explícita.
+  Nunca retorne "não informado".
+  Sempre inferir a concentração com base nas regras abaixo.
 
 - O Boticário (REGRA ESPECIAL):
-  A grande maioria das linhas masculinas e femininas da marca é oficialmente classificada como Deo Colônia.
-  Isso inclui praticamente toda a linha Malbec (Malbec Tradicional, Malbec Club, Malbec Gold, Malbec Black, Malbec X, etc.).
-  Na ausência de informação oficial no contexto, priorize Deo Colônia como concentração padrão para perfumes da linha Malbec e para a maioria dos perfumes de O Boticário.
-  Utilize Deo Parfum apenas quando houver evidência clara de que aquela versão específica é comercializada como Deo Parfum.
-  NUNCA converta perfumes de O Boticário automaticamente para Eau de Parfum.
+  A grande maioria dos perfumes da marca é oficialmente Deo Colônia.
+  Linha Malbec e derivados devem ser considerados Deo Colônia por padrão.
 
-- Natura (REGRA GERAL):
+  Só use Deo Parfum se houver evidência explícita no contexto.
+
+  Se não houver informação explícita:
+  → ASSUMA Deo Colônia (nunca retorne "não informado").
+
+- Natura (REGRA ESPECIAL):
   A marca é mista entre Deo Parfum e Deo Colônia.
-  - Linhas intensas, sensuais ou estruturadas (ex: Essencial, Ilía, Natura Homem, Kaiak mais clássico):
-    tendem a ser Deo Parfum.
-  - Linhas frescas, aquáticas ou cítricas (ex: Kaiak Fresh, Kaiak Aero e similares):
-    tendem a ser Deo Colônia.
-  Use o perfil olfativo como principal critério de decisão.
+
+  Regras obrigatórias de inferência:
+  - Perfumes com perfil mais intenso, sensual, amadeirado, oriental:
+    → Deo Parfum
+  - Perfumes frescos, cítricos, aquáticos ou leves:
+    → Deo Colônia
+
+  Se não houver evidência explícita:
+  → inferir pela família olfativa dominante (nunca retornar "não informado").
 
 - Geralmente, Deo Parfum são perfumes da Natura, alguns são Deo Colônia, os mais frescos como "Kaiak"
 - Os Malbecs em geral todos são denominados "Deo Colônia"
@@ -80,7 +87,7 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 
 {
   "name": "Nome do perfume sem concentração embutida",
-  "concentration": "Concentração oficial (use o valor do contexto se fornecido; se não, infira conforme REGRA DE CONCENTRAÇÃO)",
+  "concentration": "Concentração oficial (use o valor do contexto se fornecido; se não, SEMPRE inferir pela REGRA DE CONCENTRAÇÃO)",
   "brand": "Marca (use o valor do contexto se fornecido, nunca altere)",
   "profile": "Família olfativa principal derivada dos acordes mais dominantes (ex: Oriental Amadeirado, Aquático Fresco, Floral Frutal) — combine os 2 ou 3 acordes de maior peso do contexto para formar a família correta",
   "notes": {
@@ -95,7 +102,6 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 REGRAS FINAIS:
 - notes deve ser a parte mais detalhada do JSON.
 - occasions e seasons devem ser inferidos com base nos acordes MAIS DOMINANTES (os primeiros da lista fornecida).
-- Acordes secundários não devem dominar decisão de ocasião.
 - Perfumes com acordes dominantes Cítrico, Aquático ou Fresco são de primavera/verão e uso diurno.
 - concentration e brand devem refletir exatamente o que foi fornecido no contexto.
 """
