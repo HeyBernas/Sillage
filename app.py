@@ -1,6 +1,5 @@
 import os
 import streamlit as st
-from streamlit_keyup import st_keyup
 import json
 import re
 import requests
@@ -417,12 +416,13 @@ query_confirmada = st.session_state.get("query_confirmada")
 # ── Search bar com X ao lado ──────────────────────────────────────────────────
 col_busca, col_x = st.columns([20, 1])
 with col_busca:
-    texto = st_keyup(
+    texto = st.text_input(
         "Busca",
         value=query_confirmada or "",
         placeholder="Ex: Sauvage, Tobacco Vanille, Malbec...",
         key="campo_busca",
         label_visibility="collapsed",
+)
     )
 with col_x:
     if query_confirmada:
