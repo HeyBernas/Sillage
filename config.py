@@ -42,6 +42,7 @@ INSTRUÇÃO OBRIGATÓRIA:
 
 Ex:
 - Oakmoss -> Musgo de Carvalho
+- Tonka Bean -> Fava Tonka
 - Star Anise -> Anis Estrelado
 """
 
