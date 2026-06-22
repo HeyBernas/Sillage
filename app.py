@@ -415,45 +415,171 @@ if "query_confirmada" not in st.session_state:
 
 query_confirmada = st.session_state.get("query_confirmada")
 
-# Search bar sempre visível + ✕ ao lado
-col_busca, col_x = st.columns([20, 1])
-with col_busca:
-    texto = st.text_input(
-        "Busca",
-        value=query_confirmada or "",
-        placeholder="Ex: Sauvage, Tobacco Vanille, Malbec...",
-        key="campo_busca",
-        label_visibility="collapsed",
-    )
-with col_x:
-    if query_confirmada:
-        if st.button("✕", key="btn_limpar"):
-            st.session_state["query_confirmada"] = None
-            st.rerun()
+# ── Autocomplete HTML/JS ──────────────────────────────────────────────────────
+ALGOLIA_URL  = "https://fgvi612dfz-dsn.algolia.net/1/indexes/*/queries"
+ALGOLIA_KEY  = "ZDMzNDY4ZTZjODA5ZDU2MzkyZjJhYjEzMDk3ZjlhOWUzZDgxOGVhZTc2ZjIxMTRiODNhY2IzOWQ5N2I4MDgyYXZhbGlkVW50aWw9MTc4MzQwNDQ0MA=="
+ALGOLIA_APP  = "FGVI612DFZ"
 
-# Apagar o campo limpa a busca
-if query_confirmada and not texto.strip():
-    st.session_state["query_confirmada"] = None
+selected = st.query_params.get("selected", "")
+if selected and selected != query_confirmada:
+    st.session_state["query_confirmada"] = selected
+    st.query_params.clear()
     st.rerun()
 
-query = None
+clear = st.query_params.get("clear", "")
+if clear == "1":
+    st.session_state["query_confirmada"] = None
+    st.query_params.clear()
+    st.rerun()
 
+components.html(f"""
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  * {{ box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, sans-serif; }}
+  body {{ background: transparent; }}
+  .wrapper {{ position: relative; width: 100%; }}
+  .search-row {{ display: flex; align-items: center; gap: 6px; }}
+  input {{
+    width: 100%;
+    padding: 8px 36px 8px 12px;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 6px;
+    color: #e0e0e0;
+    font-size: 14px;
+    outline: none;
+  }}
+  input:focus {{ border-color: #666; }}
+  .clear-btn {{
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #555;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0;
+    display: {"flex" if query_confirmada else "none"};
+    align-items: center;
+  }}
+  .clear-btn:hover {{ color: #aaa; }}
+  .suggestions {{
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    background: #111;
+    border: 1px solid #2a2a2a;
+    border-radius: 6px;
+    overflow: hidden;
+    z-index: 999;
+    display: none;
+  }}
+  .suggestion-item {{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    cursor: pointer;
+    border-bottom: 1px solid #1a1a1a;
+  }}
+  .suggestion-item:last-child {{ border-bottom: none; }}
+  .suggestion-item:hover {{ background: #1e1e1e; }}
+  .suggestion-item img {{ width: 32px; height: 32px; object-fit: contain; border-radius: 3px; flex-shrink: 0; }}
+  .suggestion-name {{ font-size: 13px; color: #ddd; }}
+  .suggestion-brand {{ font-size: 11px; color: #666; margin-top: 1px; }}
+</style>
+</head>
+<body>
+<div class="wrapper">
+  <div class="search-row">
+    <input
+      id="search"
+      type="text"
+      placeholder="Ex: Sauvage, Tobacco Vanille, Malbec..."
+      value="{query_confirmada or ''}"
+      {"readonly" if query_confirmada else ""}
+    />
+    <button class="clear-btn" id="clearBtn" onclick="clearSearch()">✕</button>
+  </div>
+  <div class="suggestions" id="suggestions"></div>
+</div>
+
+<script>
+const ALGOLIA_URL = "{ALGOLIA_URL}";
+const ALGOLIA_KEY = "{ALGOLIA_KEY}";
+const ALGOLIA_APP = "{ALGOLIA_APP}";
+
+const input = document.getElementById("search");
+const sugBox = document.getElementById("suggestions");
+const clearBtn = document.getElementById("clearBtn");
+let debounceTimer;
+
+input.addEventListener("input", () => {{
+  clearTimeout(debounceTimer);
+  const q = input.value.trim();
+  if (q.length < 2) {{ sugBox.style.display = "none"; return; }}
+  debounceTimer = setTimeout(() => fetchSuggestions(q), 200);
+}});
+
+async function fetchSuggestions(q) {{
+  try {{
+    const res = await fetch(ALGOLIA_URL + "?x-algolia-agent=Algolia+for+JavaScript+(4.14.2)&x-algolia-api-key=" + ALGOLIA_KEY + "&x-algolia-application-id=" + ALGOLIA_APP, {{
+      method: "POST",
+      headers: {{ "Content-Type": "application/json" }},
+      body: JSON.stringify({{
+        requests: [{{
+          indexName: "fragrantica_perfumes",
+          query: q,
+          params: "hitsPerPage=7&attributesToRetrieve=id,naslov,dizajner,thumbnail"
+        }}]
+      }})
+    }});
+    const data = await res.json();
+    const hits = data.results[0].hits;
+    renderSuggestions(hits);
+  }} catch(e) {{ console.error(e); }}
+}}
+
+function renderSuggestions(hits) {{
+  if (!hits.length) {{ sugBox.style.display = "none"; return; }}
+  sugBox.innerHTML = hits.map(h => `
+    <div class="suggestion-item" onclick="selectItem('${{h.naslov}}')">
+      <img src="${{h.thumbnail || ''}}" onerror="this.style.display='none'" />
+      <div>
+        <div class="suggestion-name">${{h.naslov}}</div>
+        <div class="suggestion-brand">${{h.dizajner || ''}}</div>
+      </div>
+    </div>
+  `).join("");
+  sugBox.style.display = "block";
+}}
+
+function selectItem(nome) {{
+  sugBox.style.display = "none";
+  input.value = nome;
+  window.parent.location.href = window.parent.location.pathname + "?selected=" + encodeURIComponent(nome);
+}}
+
+function clearSearch() {{
+  window.parent.location.href = window.parent.location.pathname + "?clear=1";
+}}
+
+document.addEventListener("click", (e) => {{
+  if (!e.target.closest(".wrapper")) sugBox.style.display = "none";
+}});
+</script>
+</body>
+</html>
+""", height=60, scrolling=False)
+
+query = None
 if query_confirmada:
     query = query_confirmada
-elif texto and len(texto.strip()) >= 2:
-    sugestoes = autocomplete_algolia(texto)
-    for s in sugestoes:
-        cols = st.columns([1, 12])
-        with cols[0]:
-            if s.get("thumbnail"):
-                st.image(s["thumbnail"], width=38)
-        with cols[1]:
-            nome  = s.get("naslov", "")
-            marca = s.get("dizajner", "")
-            label = f"{nome}  —  {marca}" if marca else nome
-            if st.button(label, key=f"sug_{s['id']}"):
-                st.session_state["query_confirmada"] = nome
-                st.rerun()
 
 if query:
     with st.spinner("Buscando dados reais no Fragrantica..."):
