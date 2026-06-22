@@ -10,7 +10,7 @@ from config import SYSTEM_PROMPT, NOTAS_REAIS_TEMPLATE, NOTAS_NAO_ENCONTRADAS, J
 from scraper import FragranticaScraper, buscar_perfume_algolia, autocomplete_algolia
 
 st.set_page_config(
-    page_title="Assistente de Perfumes",
+    page_title="Sillage By Bernas",
     page_icon="🧴",
     layout="centered"
 )
@@ -404,7 +404,7 @@ IMPORTANTE:
 
 # ── UI ─────────────────────────────────────────────────────────────────────────
 
-st.title("🧴 Assistente de Perfumes")
+st.title("🧴 Sillage By Bernas")
 st.write("Busque por qualquer perfume para ver sua pirâmide olfativa real.")
 
 if "query_confirmada" not in st.session_state:
