@@ -423,7 +423,7 @@ with col_busca:
         key="campo_busca",
         label_visibility="collapsed",
 )
-    )
+    
 with col_x:
     if query_confirmada:
         if st.button("✕", key="btn_limpar"):
