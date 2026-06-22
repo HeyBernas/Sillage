@@ -12,14 +12,32 @@ Se não houver concentração no contexto, infira pela versão clássica/origina
 usando o segmento da marca como guia:
 
 - Marcas de luxo e nicho (Tom Ford, Dior, Chanel, YSL, Creed, Maison Margiela, etc.):
-  A versão original tende a ser Eau de Parfum.streamlit run app.py Use seu conhecimento da linha.
+  A versão original tende a ser Eau de Parfum.
+
 - Marcas árabes/Dubai (Lattafa, Armaf, Afnan, Al Haramain, etc.):
   Quase sempre Eau de Parfum.
+
 - Marcas brasileiras populares (O Boticário, Natura, Eudora, Avon BR):
-  Quase sempre Deo Parfum ou Desodorante Colônia. NUNCA classifique como Eau de Parfum.
-  Extrait de Parfum é raro e só deve ser usado se o nome do perfume incluir explicitamente "Extrait".
-- Geralmente, deo parfum são perfumes da natura, alguns são deo colônia, os mais frescos, como "Kaiak"
-  Os malbecs em geral todos são denominados "Deo colônia"
+  Normalmente utilizam Deo Colônia ou Deo Parfum.
+  NUNCA assuma Eau de Parfum sem evidência explícita.
+
+- O Boticário (REGRA ESPECIAL):
+  A grande maioria das linhas masculinas e femininas da marca é oficialmente classificada como Deo Colônia.
+  Isso inclui praticamente toda a linha Malbec (Malbec Tradicional, Malbec Club, Malbec Gold, Malbec Black, Malbec X, etc.).
+  Na ausência de informação oficial no contexto, priorize Deo Colônia como concentração padrão para perfumes da linha Malbec e para a maioria dos perfumes de O Boticário.
+  Utilize Deo Parfum apenas quando houver evidência clara de que aquela versão específica é comercializada como Deo Parfum.
+  NUNCA converta perfumes de O Boticário automaticamente para Eau de Parfum.
+
+- Natura (REGRA GERAL):
+  A marca é mista entre Deo Parfum e Deo Colônia.
+  - Linhas intensas, sensuais ou estruturadas (ex: Essencial, Ilía, Natura Homem, Kaiak mais clássico):
+    tendem a ser Deo Parfum.
+  - Linhas frescas, aquáticas ou cítricas (ex: Kaiak Fresh, Kaiak Aero e similares):
+    tendem a ser Deo Colônia.
+  Use o perfil olfativo como principal critério de decisão.
+
+- Geralmente, Deo Parfum são perfumes da Natura, alguns são Deo Colônia, os mais frescos como "Kaiak"
+- Os Malbecs em geral todos são denominados "Deo Colônia"
 
 NUNCA assuma que todo perfume é Eau de Parfum sem evidência.
 """
@@ -76,7 +94,8 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 
 REGRAS FINAIS:
 - notes deve ser a parte mais detalhada do JSON.
-- occasions e seasons devem ser inferidos com base nos acordes MAIS DOMINANTES (os primeiros da lista fornecida). Acordes secundários como Oriental ou Especiado não devem virar a ocasião principal se os dominantes forem Cítrico, Aquático ou Fresco.
-- Um perfume com acordes dominantes Cítrico, Aquático ou Fresco é de primavera/verão e uso diurno. Não classifique como noturno ou outono/inverno sem evidência nos acordes dominantes.
+- occasions e seasons devem ser inferidos com base nos acordes MAIS DOMINANTES (os primeiros da lista fornecida).
+- Acordes secundários não devem dominar decisão de ocasião.
+- Perfumes com acordes dominantes Cítrico, Aquático ou Fresco são de primavera/verão e uso diurno.
 - concentration e brand devem refletir exatamente o que foi fornecido no contexto.
 """
