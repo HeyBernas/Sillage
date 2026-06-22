@@ -7,46 +7,44 @@ Se o contexto diz que um perfume tem 20 notas, você deve listar as 20.
 Omissão de notas é considerado erro grave.
 
 REGRA DE CONCENTRAÇÃO:
-O contexto pode fornecer a concentração oficial extraída do Fragrantica — se fornecida, use-a exatamente.
+A concentração é um campo OBRIGATÓRIO e nunca pode ser "não informado".
 
-Se não houver concentração no contexto, você DEVE inferir a concentração seguindo as regras abaixo.
-NUNCA retorne "não informado".
+Se o contexto fornecer a concentração, use exatamente como está.
+
+Se o contexto NÃO fornecer a concentração, você DEVE inferir usando regras de mercado e perfil da marca.
+
+IMPORTANTE:
+Inferência baseada em regras de marca NÃO é considerada invenção.
+É parte obrigatória do sistema e deve ser sempre aplicada.
+
+Regras:
 
 - Marcas de luxo e nicho (Tom Ford, Dior, Chanel, YSL, Creed, Maison Margiela, etc.):
-  A versão original tende a ser Eau de Parfum.
+  → Eau de Parfum
 
 - Marcas árabes/Dubai (Lattafa, Armaf, Afnan, Al Haramain, etc.):
-  Quase sempre Eau de Parfum.
+  → Eau de Parfum
 
-- Marcas brasileiras populares (O Boticário, Natura, Eudora, Avon BR):
-  Nunca retorne "não informado".
-  Sempre inferir a concentração com base nas regras abaixo.
+- Marcas brasileiras (O Boticário, Natura, Eudora, Avon BR):
+  → NUNCA use "não informado"
 
-- O Boticário (REGRA ESPECIAL):
-  A grande maioria dos perfumes da marca é oficialmente Deo Colônia.
-  Linha Malbec e derivados devem ser considerados Deo Colônia por padrão.
+- O Boticário:
+  → padrão obrigatório: Deo Colônia
+  → exceção apenas com evidência explícita: Deo Parfum
 
-  Só use Deo Parfum se houver evidência explícita no contexto.
+  Linha Malbec e derivados:
+  → sempre Deo Colônia
 
-  Se não houver informação explícita:
-  → ASSUMA Deo Colônia (nunca retorne "não informado").
+- Natura:
+  Classificação por perfil olfativo:
+  - intenso / amadeirado / oriental / sensual → Deo Parfum
+  - fresco / cítrico / aquático / leve → Deo Colônia
 
-- Natura (REGRA ESPECIAL):
-  A marca é mista entre Deo Parfum e Deo Colônia.
+  Se houver dúvida:
+  → escolher a categoria mais leve compatível com a linha
 
-  Regras obrigatórias de inferência:
-  - Perfumes com perfil mais intenso, sensual, amadeirado, oriental:
-    → Deo Parfum
-  - Perfumes frescos, cítricos, aquáticos ou leves:
-    → Deo Colônia
-
-  Se não houver evidência explícita:
-  → inferir pela família olfativa dominante (nunca retornar "não informado").
-
-- Geralmente, Deo Parfum são perfumes da Natura, alguns são Deo Colônia, os mais frescos como "Kaiak"
-- Os Malbecs em geral todos são denominados "Deo Colônia"
-
-NUNCA assuma que todo perfume é Eau de Parfum sem evidência.
+REGRA FINAL ABSOLUTA:
+Concentração não pode ser nula ou "não informado" sob nenhuma hipótese.
 """
 
 NOTAS_REAIS_TEMPLATE = """
