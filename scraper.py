@@ -98,12 +98,12 @@ def buscar_perfume_algolia(nome: str) -> dict | None:
             {
                 "indexName": "fragrantica_perfumes",
                 "query": nome,
-                "params": "hitsPerPage=10&attributesToRetrieve=id,slug,thumbnail,naslov,dizajner,sexo,designerName,topNotes,middleNotes,baseNotes,mainAccords,family,year",
+                "params": "hitsPerPage=10&attributesToRetrieve=id,slug,thumbnail,naslov,dizajner,spol,rating,rating_rounded,num_reviews,magnitude,recent_magnitude,compound_magnitude,collection,godina,picture",
             },
             {
                 "indexName": "fragrantica_perfumes",
                 "query": query_nome,
-                "params": "hitsPerPage=10&attributesToRetrieve=id,slug,thumbnail,naslov,dizajner,sexo,designerName,topNotes,middleNotes,baseNotes,mainAccords,family,year",
+                "params": "hitsPerPage=10&attributesToRetrieve=id,slug,thumbnail,naslov,dizajner,spol,rating,rating_rounded,num_reviews,magnitude,recent_magnitude,compound_magnitude,collection,godina,picture",
             },
         ]
     }
@@ -192,13 +192,41 @@ def buscar_perfume_algolia(nome: str) -> dict | None:
         # URL da página: fragrantica.com/perfume/{slug}-{id}.html
         url = f"https://www.fragrantica.com/perfume/{slug}-{pid}.html" if slug and pid else None
 
-        print(f"[Algolia] id={pid} slug={slug} url={url} img={image_url}")
+        # Campos extras do Algolia
+        GENERO_MAP = {"male": "Masculino", "female": "Feminino", "unisex": "Unissex"}
+        spol       = GENERO_MAP.get(hit.get("spol", "").lower(), hit.get("spol", ""))
+        rating          = hit.get("rating")
+        rating_rounded  = hit.get("rating_rounded")
+        num_reviews     = hit.get("num_reviews") or {}
+        magnitude       = hit.get("magnitude")
+        recent_magnitude    = hit.get("recent_magnitude")
+        compound_magnitude  = hit.get("compound_magnitude")
+        collection  = hit.get("collection")
+        godina      = hit.get("godina")
+        picture     = hit.get("picture", "")
+        dizajner    = hit.get("dizajner", "")
+
+        # Imagem de alta resolução: prefere picture, fallback para thumbs/375x500
+        if picture:
+            image_url = f"https://fimgs.net/mdimg/perfume/{picture}"
+        
+        print(f"[Algolia] id={pid} slug={slug} url={url} img={image_url} rating={rating}")
         return {
-            "id":        pid,
-            "slug":      slug,
-            "thumbnail": image_url,
-            "nome":      titulo,
-            "url":       url,
+            "id":                  pid,
+            "slug":                slug,
+            "thumbnail":           image_url,
+            "nome":                titulo,
+            "url":                 url,
+            "brand":               dizajner,
+            "rating":              rating,
+            "rating_rounded":      rating_rounded,
+            "num_reviews":         num_reviews,
+            "magnitude":           magnitude,
+            "recent_magnitude":    recent_magnitude,
+            "compound_magnitude":  compound_magnitude,
+            "collection":          collection,
+            "godina":              godina,
+            "spol":                spol,
         }
     except Exception as e:
         print(f"[Algolia] Erro: {e}")
@@ -381,15 +409,23 @@ class FragranticaScraper:
 
             acordes_com_peso.sort(key=lambda x: x[1], reverse=True)
 
+            # Perfumista(s)
+            perfumers = []
+            for a in soup.find_all("a", href=re.compile(r"/noses/")):
+                nome_p = a.get_text().strip()
+                if nome_p and nome_p not in perfumers:
+                    perfumers.append(nome_p)
+
             print(f"[Scraper] Notas extraídas: {notes}")
             print(f"[Scraper] Marca extraída: {brand}")
+            print(f"[Scraper] Perfumistas: {perfumers}")
             return {
                 "notes":          notes,
                 "year":           year,
                 "accords":        [a[0] for a in acordes_com_peso[:6]],
                 "classification": classification,
                 "brand":          brand,
-                "concentration":  concentration,
+                "perfumers":      perfumers,
                 "url":            url,
             }
         except Exception as e:
