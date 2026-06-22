@@ -12,6 +12,7 @@ from PIL import Image
 
 
 st.set_page_config(
+    st.markdown("<script>document.title = 'Sillage By Bernas'</script>", unsafe_allow_html=True)
     page_title="Sillage By Bernas",
     page_icon=Image.open("images/favicon.png"),
 
