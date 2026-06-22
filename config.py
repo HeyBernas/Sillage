@@ -5,23 +5,6 @@ REGRA DE FIDELIDADE:
 Você deve agir como um espelho dos dados fornecidos.
 Se o contexto diz que um perfume tem 20 notas, você deve listar as 20.
 Omissão de notas é considerado erro grave.
-
-REGRA DE CONCENTRAÇÃO:
-O contexto pode fornecer a concentração oficial extraída do Fragrantica — se fornecida, use-a exatamente.
-Se não houver concentração no contexto, infira pela versão clássica/original mais conhecida da linha,
-usando o segmento da marca como guia:
-
-- Marcas de luxo e nicho (Tom Ford, Dior, Chanel, YSL, Creed, Maison Margiela, etc.):
-  A versão original tende a ser Eau de Parfum.streamlit run app.py Use seu conhecimento da linha.
-- Marcas árabes/Dubai (Lattafa, Armaf, Afnan, Al Haramain, etc.):
-  Quase sempre Eau de Parfum.
-- Marcas brasileiras populares (O Boticário, Natura, Eudora, Avon BR):
-  Quase sempre Deo Parfum ou Desodorante Colônia. NUNCA classifique como Eau de Parfum.
-  Extrait de Parfum é raro e só deve ser usado se o nome do perfume incluir explicitamente "Extrait".
-- Geralmente, deo parfum são perfumes da natura, alguns são deo colônia, os mais frescos, como "Kaiak"
-  Os malbecs em geral todos são denominados "Deo colônia"
-
-NUNCA assuma que todo perfume é Eau de Parfum sem evidência.
 """
 
 NOTAS_REAIS_TEMPLATE = """
@@ -60,8 +43,7 @@ JSON_FORMAT_PROMPT = """
 Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 
 {
-  "name": "Nome do perfume sem concentração embutida",
-  "concentration": "Concentração oficial (use o valor do contexto se fornecido; se não, infira conforme REGRA DE CONCENTRAÇÃO)",
+  "name": "Nome do perfume",
   "brand": "Marca (use o valor do contexto se fornecido, nunca altere)",
   "profile": "Família olfativa principal derivada dos acordes mais dominantes (ex: Oriental Amadeirado, Aquático Fresco, Floral Frutal) — combine os 2 ou 3 acordes de maior peso do contexto para formar a família correta",
   "notes": {
@@ -75,7 +57,7 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 
 REGRAS FINAIS:
 - notes deve ser a parte mais detalhada do JSON.
-- occasions e seasons devem ser inferidos com base nos acordes MAIS DOMINANTES (os primeiros da lista fornecida). Acordes secundários como Oriental ou Especiado não devem virar a ocasião principal se os dominantes forem Cítrico, Aquático ou Fresco.
-- Um perfume com acordes dominantes Cítrico, Aquático ou Fresco é de primavera/verão e uso diurno. Não classifique como noturno ou outono/inverno sem evidência nos acordes dominantes.
-- concentration e brand devem refletir exatamente o que foi fornecido no contexto.
+- occasions e seasons devem ser inferidos com base nos acordes MAIS DOMINANTES.
+- Um perfume com acordes dominantes Cítrico, Aquático ou Fresco é de primavera/verão e uso diurno.
+- brand deve refletir exatamente o que foi fornecido no contexto.
 """
