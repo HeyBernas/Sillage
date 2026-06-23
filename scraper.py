@@ -19,7 +19,8 @@ ALGOLIA_PARAMS = {
 
 DICIONARIO_ACORDES = {
     "amber": "Oriental/Âmbar", "woody": "Amadeirado",
-    "warm spicy": "Especiado Quente", "fresh spicy": "Especiado Fresco",
+    "warm spicy": "Especiado Quente",
+     "fresh spicy": "Especiado Fresco",
     "citrus": "Cítrico", "aromatic": "Aromático", "powdery": "Atalcado",
     "vanilla": "Baunilha", "leather": "Couro", "balsamic": "Balsâmico",
     "sweet": "Doce", "smoky": "Fumado/Defumado", "animalic": "Animálico",
