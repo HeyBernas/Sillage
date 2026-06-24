@@ -93,6 +93,34 @@ div[data-testid="stColumns"] div[data-testid="stVerticalBlock"]:last-child butto
     color: #ccc !important;
     background: transparent !important;
 }
+
+/* ── Responsivo mobile ── */
+@media (max-width: 640px) {
+    .stMainBlockContainer { padding: 1rem 0.5rem !important; }
+
+    /* Card: empilha foto em cima das infos */
+    .perfume-card-inner {
+        flex-direction: column !important;
+        align-items: center !important;
+    }
+    .perfume-card-inner img {
+        width: 140px !important;
+        margin-bottom: 0.8rem !important;
+    }
+
+    /* Notas: 1 coluna em vez de 3 */
+    .notes-inline {
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+    }
+
+    /* Fonte maior pra leitura no celular */
+    .perfume-name  { font-size: 1.1rem !important; }
+    .notes-inline-item { font-size: 0.78rem !important; }
+
+    /* Tags quebram linha melhor */
+    .occ-tag { font-size: 0.68rem !important; }
+}
 </style>
 """, unsafe_allow_html=True)
 
@@ -423,17 +451,14 @@ if query_confirmada:
 elif texto and len(texto.strip()) >= 2:
     sugestoes = autocomplete_algolia(texto)
     for s in sugestoes:
-        cols = st.columns([1, 12])
-        with cols[0]:
-            if s.get("thumbnail"):
-                st.image(s["thumbnail"], width=38)
-        with cols[1]:
-            nome  = s.get("naslov", "")
-            marca = s.get("dizajner", "")
-            label = f"{nome}  —  {marca}" if marca else nome
-            if st.button(label, key=f"sug_{s['id']}"):
-                st.session_state["query_confirmada"] = nome
-                st.rerun()
+        nome  = s.get("naslov", "")
+        marca = s.get("dizajner", "")
+        thumb = s.get("thumbnail", "")
+        img_html = f'<img src="{thumb}" style="width:34px;height:34px;object-fit:contain;border-radius:4px;vertical-align:middle;margin-right:8px">' if thumb else ""
+        label_html = f'{img_html}<span style="vertical-align:middle">{nome}</span><span style="color:#666;font-size:0.75rem;margin-left:6px;vertical-align:middle">{marca}</span>'
+        if st.button(label_html, key=f"sug_{s['id']}", use_container_width=True):
+            st.session_state["query_confirmada"] = nome
+            st.rerun()
 
 if query:
     with st.spinner("Buscando dados reais no Fragrantica..."):
@@ -476,7 +501,7 @@ if query:
                 estrelas_html = ""
 
             card_top = f"""
-<div style="display:flex;gap:16px;align-items:flex-start;margin-top:0.5rem">
+<div class="perfume-card-inner" style="display:flex;gap:16px;align-items:flex-start;margin-top:0.5rem">
   <div style="flex-shrink:0">{img_tag}</div>
   <div style="flex:1;min-width:0">
     <div class="perfume-name">{dados["name"]}</div>
