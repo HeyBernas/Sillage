@@ -454,11 +454,15 @@ elif texto and len(texto.strip()) >= 2:
         nome  = s.get("naslov", "")
         marca = s.get("dizajner", "")
         thumb = s.get("thumbnail", "")
-        img_html = f'<img src="{thumb}" style="width:34px;height:34px;object-fit:contain;border-radius:4px;vertical-align:middle;margin-right:8px">' if thumb else ""
-        label_html = f'{img_html}<span style="vertical-align:middle">{nome}</span><span style="color:#666;font-size:0.75rem;margin-left:6px;vertical-align:middle">{marca}</span>'
-        if st.button(label_html, key=f"sug_{s['id']}", use_container_width=True):
-            st.session_state["query_confirmada"] = nome
-            st.rerun()
+        cols = st.columns([1, 12])
+        with cols[0]:
+            if thumb:
+                st.image(thumb, width=38)
+        with cols[1]:
+            label = f"{nome}  —  {marca}" if marca else nome
+            if st.button(label, key=f"sug_{s['id']}"):
+                st.session_state["query_confirmada"] = nome
+                st.rerun()
 
 if query:
     with st.spinner("Buscando dados reais no Fragrantica..."):
