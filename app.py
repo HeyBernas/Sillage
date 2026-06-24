@@ -534,7 +534,6 @@ if query:
 """
             card_bottom = f"""
     {meta_html}
-    <div style="font-size:0.72rem;color:#888;margin-bottom:4px">Fonte das notas: {origem}</div>
     <div style="margin-bottom:6px">{tags_html}</div>
     <div class="notes-inline">
       <div>
