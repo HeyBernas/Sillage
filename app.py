@@ -22,7 +22,7 @@ st.markdown("<script>document.title = 'Sillage By Bernas'</script>", unsafe_allo
 st.markdown("""
 <style>
 /* Layout geral */
-.stMainBlockContainer { padding-top: 1rem !important; max-width: 860px !important; }
+.stMainBlockContainer { padding-top: 0.8rem !important; max-width: 860px !important; }
 
 /* Card do perfume */
 .perfume-name  { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.1rem; line-height: 1.2; }
