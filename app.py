@@ -519,7 +519,7 @@ if query:
                 label_p = "Perfumistas" if len(_perfumers) > 1 else "Perfumista"
                 meta_parts.append(f"{label_p}: {', '.join(_perfumers)}")
             meta_html = (
-                "<div style='font-size:0.68rem;color:#666;margin:4px 0 2px'>"
+                "<div style='font-size:0.78rem;color:#666;margin:4px 0 2px'>"
                 + "  ·  ".join(meta_parts)
                 + "</div>"
             ) if meta_parts else ""
