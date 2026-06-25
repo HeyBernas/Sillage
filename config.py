@@ -51,6 +51,8 @@ Ex:
 - Star Anise -> Anis Estrelado
 - Spicy Notes -> Notas Especiadas
 - Spicy -> Especiado
+- Brazilian Rosewood -> Pau-Rosa
+- Rosewood -> Pau-Rosa
 """
 
 NOTAS_NAO_ENCONTRADAS = """
