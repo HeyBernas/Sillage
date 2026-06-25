@@ -85,4 +85,6 @@ REGRAS FINAIS:
 - Um perfume com acordes dominantes Cítrico, Aquático ou Fresco é de primavera/verão e uso diurno.
 - Não classifique como noturno ou outono/inverno sem evidência nos acordes dominantes.
 - concentration e brand devem refletir exatamente o que foi fornecido no contexto.
+- profile: Os acordes são listados em ordem de dominância — o PRIMEIRO da lista é o mais importante. O profile DEVE refletir o primeiro e segundo acordes prioritariamente.
+- Se Âmbar, Ambre ou Amber for o primeiro ou segundo acorde, o profile DEVE conter "Ambarado".
 """
