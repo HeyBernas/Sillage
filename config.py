@@ -49,6 +49,8 @@ Ex:
 - Oakmoss -> Musgo de Carvalho
 - Tonka Bean -> Fava Tonka
 - Star Anise -> Anis Estrelado
+- Spicy Notes -> Notas Especiadas
+- Spicy -> Especiado
 """
 
 NOTAS_NAO_ENCONTRADAS = """
