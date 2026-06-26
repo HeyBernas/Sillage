@@ -266,106 +266,6 @@ def corrigir_nome(dados: dict, nome_busca: str) -> dict:
 
 
 
-
-# ── Easter Egg: De Weich ──────────────────────────────────────────────────────
-DE_WEICH_PERFUMES = {
-    "velours nocturne": {
-        "name": "Velours Nocturne",
-        "brand": "De Weich",
-        "profile": "Oriental Amadeirado Couro",
-        "notes": {
-            "top":   ["Bergamota Italiana", "Toranja", "Yuzu", "Pimenta Rosa", "Cardamomo", "Noz-moscada", "Lavanda"],
-            "heart": ["Rosa Búlgara", "Fumaça", "Cacau", "Sândalo", "Couro", "Groselha Negra"],
-            "base":  ["Âmbar Escuro", "Madeira de Guaiac", "Baunilha Defumada", "Geosmina", "Vetiver Molhado", "Musgo de Carvalho", "Acorde Vínico"]
-        },
-        "occasions": ["Eventos Noturnos", "Uso Noturno"],
-        "seasons": ["Outono", "Inverno"],
-        "_rating": None, "_rating_rounded": None, "_num_reviews": {},
-        "_godina": 2024, "_spol": "Masculino", "_perfumers": ["Bernas"],
-        "_image": "deweich/velours nocturne frasco.png",
-        "_origem": "De Weich (Dados Oficiais)",
-    },
-    "azure hydros": {
-        "name": "Azure Hydros",
-        "brand": "De Weich",
-        "profile": "Aquático Cítrico Fresco",
-        "notes": {
-            "top":   ["Bergamota da Calábria", "Grapefruit", "Mandarina", "Notas Aquáticas", "Notas Ozônicas", "Pimenta Rosa"],
-            "heart": ["Hedione", "Lavanda", "Sálvia", "Alecrim", "Maçã Verde", "Folha de Violeta", "Cipreste"],
-            "base":  ["Vetiver", "Musgo de Carvalho", "Almíscar Branco", "Cedro", "Fava Tonka", "Ambroxan"]
-        },
-        "occasions": ["Uso Diurno", "Eventos Casuais"],
-        "seasons": ["Primavera", "Verão"],
-        "_rating": None, "_rating_rounded": None, "_num_reviews": {},
-        "_godina": 2024, "_spol": "Masculino", "_perfumers": ["Bernas"],
-        "_image": "deweich/azure hydros frasco.png",
-        "_origem": "De Weich (Dados Oficiais)",
-    },
-    "heritage de weich": {
-        "name": "Héritage de Weich",
-        "brand": "De Weich",
-        "profile": "Chypre Oriental Amadeirado",
-        "notes": {
-            "top":   ["Bergamota", "Limão Siciliano", "Mandarina Verde", "Gengibre"],
-            "heart": ["Íris", "Gerânio", "Zimbro", "Camurça", "Flor de Laranjeira"],
-            "base":  ["Vetiver", "Musgo de Carvalho", "Cedro", "Oud", "Almíscar Branco"]
-        },
-        "occasions": ["Eventos Formais", "Uso Noturno"],
-        "seasons": ["Outono", "Inverno"],
-        "_rating": None, "_rating_rounded": None, "_num_reviews": {},
-        "_godina": 2024, "_spol": "Masculino", "_perfumers": ["Bernas"],
-        "_image": "deweich/héritage frasco.png",
-        "_origem": "De Weich (Dados Oficiais)",
-    },
-    "herítage de weich": {  # alias sem acento
-        "name": "Héritage de Weich",
-        "brand": "De Weich",
-        "profile": "Chypre Oriental Amadeirado",
-        "notes": {
-            "top":   ["Bergamota", "Limão Siciliano", "Mandarina Verde", "Gengibre"],
-            "heart": ["Íris", "Gerânio", "Zimbro", "Camurça", "Flor de Laranjeira"],
-            "base":  ["Vetiver", "Musgo de Carvalho", "Cedro", "Oud", "Almíscar Branco"]
-        },
-        "occasions": ["Eventos Formais", "Uso Noturno"],
-        "seasons": ["Outono", "Inverno"],
-        "_rating": None, "_rating_rounded": None, "_num_reviews": {},
-        "_godina": 2024, "_spol": "Masculino", "_perfumers": ["Bernas"],
-        "_image": "deweich/héritage frasco.png",
-        "_origem": "De Weich (Dados Oficiais)",
-    },
-}
-
-DE_WEICH_SUGESTOES = [
-    {"id": "dw001", "naslov": "Velours Nocturne", "dizajner": "De Weich", "thumbnail": "deweich/velours nocturne frasco.png"},
-    {"id": "dw002", "naslov": "Azure Hydros",     "dizajner": "De Weich", "thumbnail": "deweich/azure hydros frasco.png"},
-    {"id": "dw003", "naslov": "Héritage de Weich","dizajner": "De Weich", "thumbnail": "deweich/héritage frasco.png"},
-]
-
-def buscar_deweich(nome: str):
-    """Retorna dados do perfume De Weich se o nome bater, senão None."""
-    chave = nome.strip().lower()
-    # Busca exata
-    if chave in DE_WEICH_PERFUMES:
-        return DE_WEICH_PERFUMES[chave]
-    # Busca parcial
-    for k, v in DE_WEICH_PERFUMES.items():
-        if chave in k or k in chave:
-            return v
-    return None
-
-def autocomplete_deweich(texto: str):
-    """Retorna sugestões De Weich se o texto bater com algum nome ou com 'de weich'."""
-    t = texto.strip().lower()
-    if len(t) < 2:
-        return []
-    matches = []
-    for s in DE_WEICH_SUGESTOES:
-        if (t in s["naslov"].lower() or
-            t in s["dizajner"].lower() or
-            "weich" in t or "velours" in t or "azure" in t or "heritage" in t or "héritage" in t):
-            matches.append(s)
-    return matches
-
 def buscar_perfume(nome: str) -> dict:
     cache_key = nome.strip().lower()
     if cache_key in st.session_state.get("cache_perfumes", {}):
@@ -374,16 +274,6 @@ def buscar_perfume(nome: str) -> dict:
         st.session_state["perfume_image"] = cached.get("_image")
         st.session_state["origem_notas"] = cached.get("_origem")
         return cached
-
-    # Easter egg: De Weich
-    dw = buscar_deweich(nome)
-    if dw:
-        st.session_state["perfume_image"] = dw["_image"]
-        st.session_state["origem_notas"]  = dw["_origem"]
-        if "cache_perfumes" not in st.session_state:
-            st.session_state["cache_perfumes"] = {}
-        st.session_state["cache_perfumes"][cache_key] = dw
-        return dw
 
     client = Groq(api_key=st.secrets.get("GROQ_API_KEY") or os.environ.get("GROQ_API_KEY"))
     scraper = FragranticaScraper()
@@ -562,9 +452,7 @@ query = None
 if query_confirmada:
     query = query_confirmada
 elif texto and len(texto.strip()) >= 2:
-    dw_sugs   = autocomplete_deweich(texto)
-    alg_sugs  = autocomplete_algolia(texto) if not dw_sugs else []
-    sugestoes = dw_sugs + alg_sugs
+    sugestoes = autocomplete_algolia(texto)
     for s in sugestoes:
         nome  = s.get("naslov", "")
         marca = s.get("dizajner", "")
