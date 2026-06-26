@@ -443,7 +443,7 @@ with col_x:
             st.rerun()
 
 # Apagar o campo limpa a busca
-if query_confirmada and not texto.strip():
+if query_confirmada and (not texto.strip() or texto.strip().lower() != query_confirmada.lower()):
     st.session_state["query_confirmada"] = None
     st.rerun()
 
