@@ -19,4 +19,4 @@ jobs:
             -H "Connection: keep-alive" \
             -H "Upgrade-Insecure-Requests: 1" \
             -L \
-            https://https://sillage-app.streamlit.app/
+            https://sillage-app.streamlit.app/
