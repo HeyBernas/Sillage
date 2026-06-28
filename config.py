@@ -73,7 +73,7 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
   "name": "Nome do perfume sem concentração embutida",
   "concentration": "Concentração oficial (use o valor do contexto se fornecido; se não, infira conforme REGRA DE CONCENTRAÇÃO)",
   "brand": "Marca (use o valor do contexto se fornecido, nunca altere)",
-  "profile": "Família olfativa principal derivada dos acordes mais dominantes (ex: Oriental Amadeirado, Aquático Fresco, Floral Frutal) — combine os 2 ou 3 acordes de maior peso do contexto para formar a família correta",
+  "profile": "Família olfativa principal — veja regras abaixo",
   "notes": {
     "top": ["Nota 1", "Nota 2", "Nota 3"],
     "heart": ["Nota 1", "Nota 2", "Nota 3"],
@@ -83,38 +83,51 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
   "seasons": ["Estação 1", "Estação 2"]
 }
 
-REGRAS FINAIS:
-- notes deve ser a parte mais detalhada do JSON.
-- occasions e seasons devem ser inferidos com base nos acordes MAIS DOMINANTES (os primeiros da lista fornecida).
-- concentration e brand devem refletir exatamente o que foi fornecido no contexto.
-- profile: Os acordes são listados em ordem de dominância — o PRIMEIRO da lista é o mais importante. O profile DEVE refletir o primeiro e segundo acordes prioritariamente.
-- Se Âmbar, Ambre ou Amber for o primeiro ou segundo acorde, o profile DEVE conter "Ambarado".
+═══════════════════════════════════════════
+REGRAS DO CAMPO "profile"
+═══════════════════════════════════════════
 
-REGRAS DE SAZONALIDADE E OCASIÃO (siga rigorosamente):
+O profile é a família olfativa principal, formada pelos 2 acordes mais dominantes.
+Os acordes são fornecidos EM ORDEM DE DOMINÂNCIA — o primeiro é o mais importante.
 
-PRIMAVERA / VERÃO / USO DIURNO — quando os acordes dominantes forem:
-  Cítrico, Aquático, Aromático, Especiado Fresco, Verde, Frutal, Floral (leve), Marinho
+REGRA DE CONFLITO — quando os dois primeiros acordes parecem contraditórios
+(ex: "Especiado Quente" + "Especiado Fresco", ou "Floral" + "Couro"):
+→ O PRIMEIRO acorde SEMPRE vence. Use apenas ele + o terceiro acorde para o profile.
+→ NUNCA junte dois acordes opostos no profile (ex: "Especiado Quente Fresco" é INVÁLIDO).
 
-  Exemplos reais:
-  - Aromático + Especiado Fresco → primavera/verão, diurno/versátil (ex: Dior Sauvage)
-  - Cítrico + Aquático → verão, diurno
-  - Floral + Frutal → primavera, diurno
+Exemplos de profile correto:
+- Especiado Quente + Especiado Fresco + Amadeirado → "Oriental Amadeirado Especiado"
+- Aromático + Especiado Fresco + Amadeirado → "Aromático Amadeirado"
+- Floral + Frutal + Almiscarado → "Floral Frutal"
+- Âmbar + Amadeirado + Couro → "Oriental Amadeirado"
+- Cítrico + Aquático + Verde → "Aquático Cítrico"
 
-OUTONO / INVERNO / USO NOTURNO — quando os acordes dominantes forem:
-  Especiado Quente, Oriental/Âmbar, Amadeirado (pesado), Couro, Baunilha, Fumado, Animálico, Atalcado, Balsâmico
+Se Âmbar, Ambre ou Amber for o primeiro ou segundo acorde, o profile DEVE conter "Ambarado".
 
-  Exemplos reais:
-  - Âmbar + Especiado Quente → outono/inverno, noturno (ex: Black Opium, Spicebomb Extreme)
-  - Amadeirado + Couro → outono/inverno, noturno
+═══════════════════════════════════════════
+REGRAS DE SAZONALIDADE E OCASIÃO
+═══════════════════════════════════════════
 
-VERSÁTIL / TODAS AS ESTAÇÕES — quando os acordes forem mistos ou equilibrados:
-  - Aromático + Amadeirado leve → todas as estações, diurno/noturno
-  - Floral + Almiscarado → primavera/verão/outono, versátil
+Use APENAS o primeiro e segundo acorde para definir seasons e occasions.
+Ignore acordes a partir do terceiro para essa decisão.
 
-ATENÇÃO — erros comuns a evitar:
-  - "Especiado Fresco" NÃO é o mesmo que "Especiado Quente". Especiado Fresco → mais leve, diurno.
-  - "Aromático" sozinho indica perfume fresco/diurno, NÃO oriental pesado.
-  - Amadeirado com Cítrico ou Aromático tende a ser mais versátil do que pesado.
-  - Âmbar como acorde SECUNDÁRIO (não dominante) não define sozinho o perfume como noturno.
-  - Scandal Elixir (Jean Paul Gaultier) é um oriental sensual — NÃO é diurno nem de primavera/verão.
+PRIMAVERA / VERÃO / USO DIURNO — primeiro acorde entre:
+  Cítrico, Aquático, Aromático, Especiado Fresco, Verde, Frutal, Floral leve, Marinho
+
+OUTONO / INVERNO / USO NOTURNO — primeiro acorde entre:
+  Especiado Quente, Oriental/Âmbar, Amadeirado pesado, Couro, Baunilha, Fumado, Animálico, Atalcado, Balsâmico
+
+VERSÁTIL / TODAS AS ESTAÇÕES — quando o primeiro acorde for Aromático ou Almiscarado
+  combinado com algo amadeirado leve ou floral.
+
+CASOS ESPECIAIS — memorize estes:
+  - Dior Sauvage (qualquer versão EDT/EDP): Aromático + Especiado Fresco → versátil, diurno/noturno
+  - Dior Sauvage Elixir: Especiado Quente dominante → outono/inverno, noturno
+  - Scandal Elixir (Jean Paul Gaultier): oriental sensual → noturno, outono/inverno
+  - Qualquer perfume com "Elixir" ou "Extrait" no nome tende a ser mais pesado que a versão base
+
+ERROS PROIBIDOS:
+  - NUNCA classifique "Especiado Fresco" igual a "Especiado Quente"
+  - NUNCA junte acordes opostos no profile
+  - NUNCA ignore o primeiro acorde em favor do segundo
 """
