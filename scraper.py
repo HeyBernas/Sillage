@@ -18,63 +18,26 @@ ALGOLIA_PARAMS = {
 }
 
 DICIONARIO_ACORDES = {
-    "amber": "Oriental/Âmbar",
-    "woody": "Amadeirado",
-    "warm spicy": "Especiado Quente",
-    "fresh spicy": "Especiado Fresco",
-    "soft spicy": "Especiado Suave",
-    "citrus": "Cítrico",
-    "aromatic": "Aromático",
-    "powdery": "Atalcado",
-    "vanilla": "Baunilha",
-    "leather": "Couro",
-    "balsamic": "Balsâmico",
-    "sweet": "Doce",
-    "smoky": "Fumado/Defumado",
-    "animalic": "Animálico",
-    "patchouli": "Patchouli",
-    "musky": "Almiscarado",
-    "floral": "Floral",
-    "aquatic": "Aquático",
-    "green": "Verde",
-    "fruity": "Frutal",
-    "earthy": "Terroso",
-    "gourmand": "Gourmand",
-    "caramel": "Caramelo",
-    "lavender": "Lavanda",
-    "rose": "Rosa",
-    "white floral": "Floral Branco",
-    "iris": "Íris",
-    "ozonic": "Ozônico",
-    "marine": "Marinho",
-    "herbal": "Herbal",
-    "mossy": "Musgoso",
-    "resinous": "Resinoso",
-    "spicy": "Especiado",
-    "conifer": "Conífera",
-    "salty": "Salgado",
-    "tropical": "Tropical",
-    "honey": "Mel",
-    "tobacco": "Tabaco",
-    "coffee": "Café",
-    "chocolate": "Chocolate",
-    "âmbar": "Oriental/Âmbar",
-    "amadeirado": "Amadeirado",
-    "especiado quente": "Especiado Quente",
-    "especiado fresco": "Especiado Fresco",
-    "especiado suave": "Especiado Suave",
-    "cítrico": "Cítrico",
-    "aromático": "Aromático",
-    "atalcado": "Atalcado",
-    "gourmand": "Gourmand",
-    "caramelo": "Caramelo",
-    "lavanda": "Lavanda",
+    "amber": "Oriental/Âmbar", "woody": "Amadeirado",
+    "warm spicy": "Especiado Quente", "fresh spicy": "Especiado Fresco",
+    "citrus": "Cítrico", "aromatic": "Aromático", "powdery": "Atalcado",
+    "vanilla": "Baunilha", "leather": "Couro", "balsamic": "Balsâmico",
+    "sweet": "Doce", "smoky": "Fumado/Defumado", "animalic": "Animálico",
+    "patchouli": "Patchouli", "musky": "Almiscarado", "floral": "Floral",
+    "aquatic": "Aquático", "green": "Verde", "fruity": "Frutal", "earthy": "Terroso",
+    "âmbar": "Oriental/Âmbar", "amadeirado": "Amadeirado",
+    "especiado quente": "Especiado Quente", "especiado fresco": "Especiado Fresco",
+    "cítrico": "Cítrico", "atalcado": "Atalcado",
 }
 
 
 # ── Algolia ───────────────────────────────────────────────────────────────────
 
 def autocomplete_algolia(query: str) -> list[dict]:
+    """
+    Retorna lista de sugestões para o autocomplete.
+    Cada item: {"label": "Aventus — Creed", "slug": "Creed/Aventus", "thumbnail": "...", "id": "..."}
+    """
     if not query or len(query.strip()) < 2:
         return []
 
@@ -114,6 +77,19 @@ def autocomplete_algolia(query: str) -> list[dict]:
 
 
 def buscar_perfume_algolia(nome: str) -> dict | None:
+    """
+    Busca o perfume na API Algolia interna do Fragrantica.
+    Retorna dict com: id, slug, thumbnail, nome, url — ou None se não achar.
+
+    A chave e o app ID são públicos (expostos no JS do Fragrantica).
+    URL construída como: fragrantica.com/perfume/{slug}-{id}.html
+    Imagem:              fimgs.net/mdimg/perfume/m.{id}.jpg  (thumbnail Algolia)
+                      ou fimgs.net/mdimg/perfume-thumbs/375x500/{id}.jpg (alta res)
+    """
+    # Faz duas queries em paralelo:
+    # 1. Query original (ex: "creed aventus")
+    # 2. Query só com a última palavra(s) — o nome sem a marca (ex: "aventus")
+    # Isso resolve casos onde a marca não está no naslov do Fragrantica
     palavras = nome.strip().split()
     query_nome = " ".join(palavras[1:]) if len(palavras) > 1 else nome
 
@@ -122,19 +98,25 @@ def buscar_perfume_algolia(nome: str) -> dict | None:
             {
                 "indexName": "fragrantica_perfumes",
                 "query": nome,
-                "params": "hitsPerPage=10&attributesToRetrieve=id,slug,thumbnail,naslov,dizajner,spol,godina,rating,rating_rounded,num_reviews",
+                "params": "hitsPerPage=10&attributesToRetrieve=id,slug,thumbnail,naslov,dizajner,sexo,designerName,topNotes,middleNotes,baseNotes,mainAccords,family,year,rating,rating_rounded,num_reviews",
             },
             {
                 "indexName": "fragrantica_perfumes",
                 "query": query_nome,
-                "params": "hitsPerPage=10&attributesToRetrieve=id,slug,thumbnail,naslov,dizajner,spol,godina,rating,rating_rounded,num_reviews",
+                "params": "hitsPerPage=10&attributesToRetrieve=id,slug,thumbnail,naslov,dizajner,sexo,designerName,topNotes,middleNotes,baseNotes,mainAccords,family,year,rating,rating_rounded,num_reviews",
             },
         ]
     }
     try:
-        resp = requests.post(ALGOLIA_URL, params=ALGOLIA_PARAMS, json=payload, timeout=8)
+        resp = requests.post(
+            ALGOLIA_URL,
+            params=ALGOLIA_PARAMS,
+            json=payload,
+            timeout=8,
+        )
         resp.raise_for_status()
         resultados = resp.json()["results"]
+        # Junta hits das duas queries, removendo duplicatas por objectID
         vistos = set()
         hits = []
         for res in resultados:
@@ -148,6 +130,9 @@ def buscar_perfume_algolia(nome: str) -> dict | None:
             print(f"[Algolia] Nenhum resultado para '{nome}'")
             return None
 
+        # Seleção do hit: qualidade de match + desambiguação de variantes
+        # 1. Descarta hits com matchLevel "none" — nenhuma palavra do usuário bateu
+        # 2. Dentre os válidos, evita variantes não pedidas (for her, intense, noir, etc.)
         VARIANTES = [
             "for her", "for women", "pour femme", "for him", "pour homme",
             "intense", "noir", "blue", "bleu", "gold", "sport", "aqua",
@@ -159,6 +144,7 @@ def buscar_perfume_algolia(nome: str) -> dict | None:
             ml = h.get("_highlightResult", {}).get("naslov", {}).get("matchLevel", "none")
             print(f"[Algolia] hit[{i}] matchLevel={ml} naslov={h.get('naslov')} slug={h.get('slug')}")
 
+        # Filtra hits com pelo menos partial match no naslov OU no dizajner
         hits_validos = [
             h for h in hits
             if h.get("_highlightResult", {}).get("naslov", {}).get("matchLevel", "none") != "none"
@@ -169,10 +155,12 @@ def buscar_perfume_algolia(nome: str) -> dict | None:
             print(f"[Algolia] Nenhum hit relevante para '{nome}' — todos com matchLevel none")
             return None
 
+        # Ordena: full match no naslov > partial > sem match no naslov mas marca bateu
         def score_hit(h):
             hl = h.get("_highlightResult", {})
-            naslov_ml   = hl.get("naslov", {}).get("matchLevel", "none")
+            naslov_ml = hl.get("naslov", {}).get("matchLevel", "none")
             naslov_full = hl.get("naslov", {}).get("fullyHighlighted", False)
+            # Penaliza variantes indesejadas
             naslov = h.get("naslov", "").lower()
             tem_variante = any(v in naslov and v not in nome_lower for v in VARIANTES)
             score = 0
@@ -186,7 +174,7 @@ def buscar_perfume_algolia(nome: str) -> dict | None:
                 score = 10
             if tem_variante:
                 score -= 60
-            return -score
+            return -score  # negativo pra sorted() colocar maior score primeiro
 
         hits_validos.sort(key=score_hit)
         hit = hits_validos[0]
@@ -197,17 +185,18 @@ def buscar_perfume_algolia(nome: str) -> dict | None:
         thumb  = hit.get("thumbnail", "")
         titulo = hit.get("naslov", nome)
 
+        # Imagem: thumbnail da Algolia é menor (m.{id}.jpg)
+        # Preferimos a versão 375x500 que o Fragrantica usa na página
         image_url = f"https://fimgs.net/mdimg/perfume-thumbs/375x500.{pid}.jpg" if pid else thumb
+
+        # URL da página: fragrantica.com/perfume/{slug}-{id}.html
         url = f"https://www.fragrantica.com/perfume/{slug}-{pid}.html" if slug and pid else None
 
         rating         = hit.get("rating")
         rating_rounded = hit.get("rating_rounded")
         num_reviews    = hit.get("num_reviews") or {}
-        godina         = hit.get("godina")
-        GENERO_MAP     = {"male": "Masculino", "female": "Feminino", "unisex": "Unissex"}
-        spol           = GENERO_MAP.get(str(hit.get("spol", "")).lower(), "")
 
-        print(f"[Algolia] id={pid} slug={slug} url={url} rating={rating} ano={godina} genero={spol}")
+        print(f"[Algolia] id={pid} slug={slug} url={url} img={image_url} rating={rating}")
         return {
             "id":             pid,
             "slug":           slug,
@@ -217,8 +206,6 @@ def buscar_perfume_algolia(nome: str) -> dict | None:
             "rating":         rating,
             "rating_rounded": rating_rounded,
             "num_reviews":    num_reviews,
-            "godina":         godina,
-            "spol":           spol,
         }
     except Exception as e:
         print(f"[Algolia] Erro: {e}")
@@ -242,7 +229,8 @@ class FragranticaScraper:
 
             soup = BeautifulSoup(response.text, "html.parser")
 
-            # Marca
+            # Marca — extraída do briefing: div#perfume-description-content > p
+            # Estrutura: <b>NomePerfume</b> " de " <b>Marca</b> " é um perfume..."
             brand = None
             desc_div = soup.find("div", {"id": "perfume-description-content"})
             if desc_div:
@@ -251,6 +239,8 @@ class FragranticaScraper:
                     bold_tags = p.find_all("b")
                     if len(bold_tags) >= 2:
                         brand = bold_tags[1].get_text().strip()
+
+            # Fallback: span[itemprop="name"] (método antigo)
             if not brand:
                 brand_tag = soup.find("span", {"itemprop": "name"})
                 brand = brand_tag.get_text().strip() if brand_tag else None
@@ -266,7 +256,35 @@ class FragranticaScraper:
                 "", name, flags=re.I
             ).strip()
 
-            # Concentração
+            # Concentração — extraída do <title> da página e do slug da URL
+            # O Fragrantica inclui a concentração no title quando faz parte do nome oficial
+            # Ex: "Sauvage Eau de Parfum Dior" → EDP; "Sauvage Dior" → sem info
+            CONCENTRACOES = [
+                "Extrait de Parfum", "Eau de Parfum", "Eau de Toilette",
+                "Eau de Cologne", "Eau Fraîche", "Parfum", "Deo Parfum",
+                "Desodorante Colônia", "Colônia",
+            ]
+            concentration = None
+
+            # 1. Tenta no <title>
+            title_tag = soup.find("title")
+            title_text = title_tag.get_text() if title_tag else ""
+            for conc in CONCENTRACOES:
+                if conc.lower() in title_text.lower():
+                    concentration = conc
+                    break
+
+            # 2. Tenta no slug da URL (ex: .../Sauvage-Eau-de-Parfum-12345.html)
+            if not concentration:
+                slug_part = url.split("/")[-1].replace("-", " ").replace(".html", "")
+                for conc in CONCENTRACOES:
+                    if conc.lower() in slug_part.lower():
+                        concentration = conc
+                        break
+
+            print(f"[Scraper] Concentração extraída: {concentration}")
+
+            # Concentração — extraída do <title> e do slug da URL
             CONCENTRACOES = [
                 "Extrait de Parfum", "Eau de Parfum", "Eau de Toilette",
                 "Eau de Cologne", "Eau Fraîche", "Parfum", "Deo Parfum",
@@ -287,7 +305,7 @@ class FragranticaScraper:
                         break
             print(f"[Scraper] Concentração extraída: {concentration}")
 
-            # Imagem
+            # Imagem (fallback — o app já tem via Algolia)
             img_tag = soup.find("img", {"itemprop": "image"})
             image_url = img_tag["src"] if img_tag else None
 
@@ -304,7 +322,10 @@ class FragranticaScraper:
                 if heart_m: notes["heart"] = [n.strip() for n in re.split(r",| e | and ", heart_m.group(1)) if n.strip()]
                 if base_m:  notes["base"]  = [n.strip() for n in re.split(r",| e | and ", base_m.group(1))  if n.strip()]
 
-            # Fallback: HTML da pirâmide
+            # Fallback: extração de notas via HTML da pirâmide
+            # Cobre dois layouts:
+            # 1. Pirâmide clássica (3 containers) → topo / coração / fundo
+            # 2. Layout flat (1 container, ex: Natura) → tudo no heart, IA distribui
             if not any(notes.values()):
                 def extrair_notas_container(container):
                     resultado = []
@@ -351,7 +372,7 @@ class FragranticaScraper:
 
             # Acordes com peso
             acordes_com_peso = []
-            for span in soup.find_all("span", class_="truncate"):
+            for span in soup.find_all("span", class_=re.compile(r"truncate", re.I)):
                 acc_text = span.get_text().strip()
                 if not acc_text or len(acc_text) > 40:
                     continue
@@ -361,32 +382,21 @@ class FragranticaScraper:
                 w = re.search(r"width\s*:\s*([\d.]+)%", bar_div.get("style", ""))
                 if not w:
                     continue
-                traduzido = DICIONARIO_ACORDES.get(acc_text.lower(), acc_text.title())
+                traduzido = DICIONARIO_ACORDES.get(acc_text.lower(), acc_text)
                 if traduzido not in [a[0] for a in acordes_com_peso]:
                     acordes_com_peso.append((traduzido, float(w.group(1))))
 
             acordes_com_peso.sort(key=lambda x: x[1], reverse=True)
 
-            # Perfumistas
-            perfumers = []
-            for a_tag in soup.find_all("a", href=re.compile(r"/noses/")):
-                nome_p = a_tag.get_text().strip()
-                if nome_p and nome_p not in perfumers and len(nome_p) > 2 and nome_p.lower() != "perfumers":
-                    perfumers.append(nome_p)
-
             print(f"[Scraper] Notas extraídas: {notes}")
             print(f"[Scraper] Marca extraída: {brand}")
-            print(f"[Scraper] Acordes: {acordes_com_peso}")
-            print(f"[Scraper] Perfumistas: {perfumers}")
             return {
                 "notes":          notes,
                 "year":           year,
                 "accords":        [a[0] for a in acordes_com_peso[:6]],
-                "accords_peso":   acordes_com_peso[:6],
                 "classification": classification,
                 "brand":          brand,
                 "concentration":  concentration,
-                "perfumers":      perfumers,
                 "url":            url,
             }
         except Exception as e:
