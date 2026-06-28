@@ -113,6 +113,7 @@ VERSÁTIL / TODAS AS ESTAÇÕES:
   - Aromático + Amadeirado → todas as estações, diurno/noturno
   - Especiado Fresco + Amadeirado → outono/primavera, versátil
 
+ATENÇÃO: Os CASOS ESPECIAIS abaixo têm PRIORIDADE ABSOLUTA sobre qualquer regra de peso. Se o perfume pesquisado corresponder a um caso especial, use o profile definido ali sem exceção.
 CASOS ESPECIAIS — memorize:
   - Dior Sauvage EDT: Especiado Fresco + Aromático → primavera/verão, diurno/versátil, profile "Aromático Especiado Fresco"
   - Dior Sauvage EDP: Aromático + Especiado Fresco → versátil, diurno/noturno
