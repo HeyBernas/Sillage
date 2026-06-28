@@ -18,7 +18,6 @@ ALGOLIA_PARAMS = {
 }
 
 DICIONARIO_ACORDES = {
-    # Inglês → Português
     "amber": "Oriental/Âmbar",
     "woody": "Amadeirado",
     "warm spicy": "Especiado Quente",
@@ -59,7 +58,6 @@ DICIONARIO_ACORDES = {
     "tobacco": "Tabaco",
     "coffee": "Café",
     "chocolate": "Chocolate",
-    # Já em português (passthrough)
     "âmbar": "Oriental/Âmbar",
     "amadeirado": "Amadeirado",
     "especiado quente": "Especiado Quente",
@@ -77,10 +75,6 @@ DICIONARIO_ACORDES = {
 # ── Algolia ───────────────────────────────────────────────────────────────────
 
 def autocomplete_algolia(query: str) -> list[dict]:
-    """
-    Retorna lista de sugestões para o autocomplete.
-    Cada item: {"label": "Aventus — Creed", "slug": "Creed/Aventus", "thumbnail": "...", "id": "..."}
-    """
     if not query or len(query.strip()) < 2:
         return []
 
@@ -355,9 +349,9 @@ class FragranticaScraper:
                         classification = m.group(1).strip()
                     break
 
-            # Acordes com peso — traduzidos via DICIONARIO_ACORDES
+            # Acordes com peso
             acordes_com_peso = []
-            for span in soup.find_all("span", class_=re.compile(r"truncate", re.I)):
+            for span in soup.find_all("span", class_="truncate"):
                 acc_text = span.get_text().strip()
                 if not acc_text or len(acc_text) > 40:
                     continue
@@ -388,6 +382,7 @@ class FragranticaScraper:
                 "notes":          notes,
                 "year":           year,
                 "accords":        [a[0] for a in acordes_com_peso[:6]],
+                "accords_peso":   acordes_com_peso[:6],
                 "classification": classification,
                 "brand":          brand,
                 "concentration":  concentration,
