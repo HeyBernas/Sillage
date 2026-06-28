@@ -14,6 +14,7 @@ from PIL import Image
 st.set_page_config(
     page_title="Sillage By Bernas",
     page_icon=Image.open("images/favicon.png"),
+
     layout="centered"
 )
 
@@ -97,6 +98,7 @@ div[data-testid="stColumns"] div[data-testid="stVerticalBlock"]:last-child butto
 @media (max-width: 640px) {
     .stMainBlockContainer { padding: 1rem 0.5rem !important; }
 
+    /* Card: empilha foto em cima das infos */
     .perfume-card-inner {
         flex-direction: column !important;
         align-items: center !important;
@@ -106,14 +108,17 @@ div[data-testid="stColumns"] div[data-testid="stVerticalBlock"]:last-child butto
         margin-bottom: 0.8rem !important;
     }
 
+    /* Notas: 1 coluna em vez de 3 */
     .notes-inline {
         grid-template-columns: 1fr !important;
         gap: 12px !important;
     }
 
+    /* Fonte maior pra leitura no celular */
     .perfume-name  { font-size: 1.1rem !important; }
     .notes-inline-item { font-size: 0.78rem !important; }
 
+    /* Tags quebram linha melhor */
     .occ-tag { font-size: 0.68rem !important; }
 }
 </style>
@@ -216,9 +221,11 @@ def extrair_metadados_do_html(html: str) -> dict:
 
 
 def corrigir_marca_e_nome(dados: dict, marca_scraper: str | None = None) -> dict:
+    # Se o scraper já extraiu a marca do briefing do Fragrantica, usa ela diretamente
     if marca_scraper:
         dados["brand"] = marca_scraper
         return dados
+    # Fallback: heurísticas por keyword no nome (para quando o scraper não conseguiu)
     nome_lower = dados.get("name", "").lower()
     for kw in ["essencial", "kaiak", "homen", "luna", "ília", "humor", "biografia", "ekos"]:
         if kw in nome_lower:
@@ -250,6 +257,15 @@ def corrigir_nome(dados: dict, nome_busca: str) -> dict:
     return dados
 
 
+    conc = dados.get("concentration", "").strip()
+    if conc in VALID:
+        return dados
+    dados["concentration"] = "Concentração não informada"
+    return dados
+
+
+
+
 def buscar_perfume(nome: str) -> dict:
     cache_key = nome.strip().lower()
     if cache_key in st.session_state.get("cache_perfumes", {}):
@@ -264,8 +280,8 @@ def buscar_perfume(nome: str) -> dict:
 
     # ── 1. Algolia: slug + id + imagem ────────────────────────────────────────
     algolia = buscar_perfume_algolia(nome)
-    frag_url  = algolia["url"]       if algolia else None
-    image_url = algolia["thumbnail"] if algolia else None
+    frag_url   = algolia["url"]       if algolia else None
+    image_url  = algolia["thumbnail"] if algolia else None
     print(f"[DEBUG] Algolia → url={frag_url} | img={image_url}")
 
     # ── 2. Scraping da página (notas, acordes, metadados) ────────────────────
@@ -276,9 +292,11 @@ def buscar_perfume(nome: str) -> dict:
         print(f"[DEBUG] Chamando scraper para: {frag_url}")
         perfume_oficial = scraper.get_perfume_data(frag_url)
         if perfume_oficial:
+            # Imagem da página sobrescreve só se Algolia não trouxe
             if not image_url and perfume_oficial.get("image"):
                 image_url = perfume_oficial["image"]
         else:
+            # Scraper bloqueado — tenta HTML bruto para extrair notas e metadados
             try:
                 page = requests.get(frag_url, timeout=12, headers={
                     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
@@ -288,6 +306,7 @@ def buscar_perfume(nome: str) -> dict:
                 if page.status_code == 200:
                     html_content = page.text
                     print(f"[DEBUG] HTML bruto obtido: {len(html_content)} chars")
+                    # Imagem do HTML como fallback
                     if not image_url:
                         soup_img = BeautifulSoup(html_content, "html.parser")
                         img_tag = soup_img.find("img", {"itemprop": "image"})
@@ -305,7 +324,7 @@ def buscar_perfume(nome: str) -> dict:
     metadados_html = extrair_metadados_do_html(html_para_meta) if html_para_meta else {}
 
     # ── 4. Notas: scraper > HTML bruto > IA ──────────────────────────────────
-    origem_notas   = "IA (Conhecimento Prévio)"
+    origem_notas  = "IA (Conhecimento Prévio)"
     notas_contexto = ""
 
     if perfume_oficial and perfume_oficial.get("notes") and any(perfume_oficial["notes"].values()):
@@ -317,6 +336,7 @@ def buscar_perfume(nome: str) -> dict:
             base= ", ".join(n["base"])  if n["base"]  else "não encontrado",
         )
     elif perfume_oficial and not any(perfume_oficial["notes"].values()):
+        # Scraper retornou 200 mas notas vazias — tenta extrair do HTML bruto
         try:
             page = requests.get(frag_url, timeout=12, headers={
                 "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
@@ -350,10 +370,13 @@ def buscar_perfume(nome: str) -> dict:
     if fonte.get("brand"):          contexto_marca += f"\nMarca oficial: {fonte['brand']}"
     if fonte.get("name"):           contexto_marca += f"\nNome oficial: {fonte['name']}"
     if fonte.get("year"):           contexto_marca += f"\nAno: {fonte['year']}"
-    if fonte.get("accords"):
-        acordes_str = ", ".join(fonte["accords"])
-        contexto_marca += f"\nAcordes em ordem de dominância (do mais para o menos dominante): {acordes_str}"
+    if fonte.get("accords_peso"):
+        acordes_str = ", ".join([f"{n} ({p:.0f}%)" for n, p in fonte["accords_peso"]])
+        contexto_marca += f"\nAcordes com peso percentual (do mais para o menos dominante): {acordes_str}"
+    elif fonte.get("accords"):
+        contexto_marca += f"\nAcordes em ordem de dominância: {', '.join(fonte['accords'])}"
     if fonte.get("classification"): contexto_marca += f"\nClassificação: {fonte['classification']}"
+    # Nome da Algolia como fallback se o scraper não retornou
     if not contexto_marca and algolia and algolia.get("nome"):
         contexto_marca = f"\nNome oficial: {algolia['nome']}"
 
@@ -388,9 +411,9 @@ IMPORTANTE:
         dados["_num_reviews"]    = algolia.get("num_reviews") or {}
         dados["_godina"]         = algolia.get("godina")
         dados["_spol"]           = algolia.get("spol") or ""
-    dados["_perfumers"] = (perfume_oficial or {}).get("perfumers", [])
-    dados["_accords"]   = (perfume_oficial or {}).get("accords", [])  # ← fix: salva acordes no cache
-    dados["_image"]  = image_url
+    dados["_perfumers"]    = (perfume_oficial or {}).get("perfumers", [])
+    dados["_accords_peso"] = (perfume_oficial or {}).get("accords_peso", [])
+    dados["_image"] = image_url
     dados["_origem"] = st.session_state.get("origem_notas")
     if "cache_perfumes" not in st.session_state:
         st.session_state["cache_perfumes"] = {}
@@ -408,6 +431,7 @@ if "query_confirmada" not in st.session_state:
 
 query_confirmada = st.session_state.get("query_confirmada")
 
+# Search bar sempre visível + ✕ ao lado
 col_busca, col_x = st.columns([20, 1])
 with col_busca:
     texto = st.text_input(
@@ -423,6 +447,7 @@ with col_x:
             st.session_state["query_confirmada"] = None
             st.rerun()
 
+# Apagar o campo limpa a busca
 if query_confirmada and not texto.strip():
     st.session_state["query_confirmada"] = None
     st.rerun()
@@ -451,7 +476,6 @@ if query:
     with st.spinner("Buscando dados reais no Fragrantica..."):
         try:
             dados = buscar_perfume(query)
-            st.write(dados.get("_accords", []))
             img_url = st.session_state.get("perfume_image")
             img_tag = f'<img src="{img_url}" style="width:180px;border-radius:6px;object-fit:contain">' if img_url else ""
 
@@ -466,6 +490,7 @@ if query:
             base_notes  = "<br>".join(notas.get("base",  []))
             origem = st.session_state.get("origem_notas", "")
 
+            # Estrelas
             _rating         = dados.get("_rating")
             _rating_rounded = dados.get("_rating_rounded")
             _num_reviews    = dados.get("_num_reviews") or {}
@@ -487,6 +512,7 @@ if query:
             else:
                 estrelas_html = ""
 
+            # Metadados: ano, gênero, perfumista
             _godina    = dados.get("_godina")
             _spol      = dados.get("_spol") or ""
             _perfumers = dados.get("_perfumers") or []
