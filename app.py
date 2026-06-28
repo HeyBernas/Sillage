@@ -22,7 +22,7 @@ st.markdown("<script>document.title = 'Sillage By Bernas'</script>", unsafe_allo
 st.markdown("""
 <style>
 /* Layout geral */
-.stMainBlockContainer { padding-top: 0.5rem !important; max-width: 860px !important; }
+.stMainBlockContainer { padding-top: 2rem !important; max-width: 860px !important; }
 
 /* Card do perfume */
 .perfume-name  { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.1rem; line-height: 1.2; }
@@ -370,11 +370,7 @@ def buscar_perfume(nome: str) -> dict:
     if fonte.get("brand"):          contexto_marca += f"\nMarca oficial: {fonte['brand']}"
     if fonte.get("name"):           contexto_marca += f"\nNome oficial: {fonte['name']}"
     if fonte.get("year"):           contexto_marca += f"\nAno: {fonte['year']}"
-    if fonte.get("accords_peso"):
-        acordes_str = ", ".join([f"{n} ({p:.0f}%)" for n, p in fonte["accords_peso"]])
-        contexto_marca += f"\nAcordes reais do Fragrantica com peso percentual: {acordes_str}. OBRIGATÓRIO: o profile deve combinar os 2 primeiros acordes."
-    elif fonte.get("accords"):
-        contexto_marca += f"\nAcordes em ordem de dominância: {', '.join(fonte['accords'])}"
+    if fonte.get("accords"):        contexto_marca += f"\nAcordes principais: {', '.join(fonte['accords'])}"
     if fonte.get("classification"): contexto_marca += f"\nClassificação: {fonte['classification']}"
     # Nome da Algolia como fallback se o scraper não retornou
     if not contexto_marca and algolia and algolia.get("nome"):
@@ -409,10 +405,6 @@ IMPORTANTE:
         dados["_rating"]         = algolia.get("rating")
         dados["_rating_rounded"] = algolia.get("rating_rounded")
         dados["_num_reviews"]    = algolia.get("num_reviews") or {}
-        dados["_godina"]         = algolia.get("godina")
-        dados["_spol"]           = algolia.get("spol") or ""
-    dados["_perfumers"]    = (perfume_oficial or {}).get("perfumers", [])
-    dados["_accords_peso"] = (perfume_oficial or {}).get("accords_peso", [])
     dados["_image"] = image_url
     dados["_origem"] = st.session_state.get("origem_notas")
     if "cache_perfumes" not in st.session_state:
@@ -512,23 +504,6 @@ if query:
             else:
                 estrelas_html = ""
 
-            # Metadados: ano, gênero, perfumista
-            _godina    = dados.get("_godina")
-            _spol      = dados.get("_spol") or ""
-            _perfumers = dados.get("_perfumers") or []
-
-            meta_parts = []
-            if _spol:     meta_parts.append(_spol)
-            if _godina:   meta_parts.append(f"Lançamento: {_godina}")
-            if _perfumers:
-                label_p = "Perfumistas" if len(_perfumers) > 1 else "Perfumista"
-                meta_parts.append(f"{label_p}: {', '.join(_perfumers)}")
-            meta_html = (
-                "<div style='font-size:0.78rem;color:#F2FOEF;margin:4px 0 2px'>"
-                + "  ·  ".join(meta_parts)
-                + "</div>"
-            ) if meta_parts else ""
-
             card_top = f"""
 <div class="perfume-card-inner" style="display:flex;gap:16px;align-items:flex-start;margin-top:0.5rem">
   <div style="flex-shrink:0">{img_tag}</div>
@@ -538,7 +513,7 @@ if query:
     <span class="profile-badge">{dados["profile"]}</span>
 """
             card_bottom = f"""
-    {meta_html}
+    <div style="font-size:0.72rem;color:#888;margin-bottom:4px">Fonte das notas: {origem}</div>
     <div style="margin-bottom:6px">{tags_html}</div>
     <div class="notes-inline">
       <div>
