@@ -165,7 +165,7 @@ def extrair_notas_do_html(html: str) -> dict | None:
                 container = el.find_next("div")
                 if container:
                     note_links = container.find_all("a", href=re.compile(r"/(notas|notes)/"))
-                    for link in note_links:
+                    for link in note_links: 
                         note_name = link.get_text().strip()
                         if note_name and note_name not in result[current_category] and len(note_name) < 50:
                             result[current_category].append(note_name)
@@ -471,9 +471,7 @@ if query:
     with st.spinner("Buscando dados reais no Fragrantica..."):
         try:
             dados = buscar_perfume(query)
-            st.caption(f"DEBUG: origem={st.session_state.get('origem_notas')}")
-            fonte_debug = st.session_state.get("cache_perfumes", {}).get(query.strip().lower(), {})
-            st.caption(f"DEBUG acordes: {fonte_debug.get('_accords', 'não salvo')}")
+            st.caption(f"DEBUG accordes: {dados.get('_accords')}")
             img_url = st.session_state.get("perfume_image")
             img_tag = f'<img src="{img_url}" style="width:180px;border-radius:6px;object-fit:contain">' if img_url else ""
 
