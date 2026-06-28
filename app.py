@@ -180,7 +180,6 @@ def extrair_notas_do_html(html: str) -> dict | None:
                             clean = item.strip()
                             if 2 < len(clean) < 40 and clean not in result[cat]:
                                 result[cat].append(clean)
-        print(f"[DEBUG] Notas extraídas do HTML: {result}")
         if any(result.values()):
             return result
     except Exception as e:
