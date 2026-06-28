@@ -183,7 +183,6 @@ def extrair_notas_do_html(html: str) -> dict | None:
         if any(result.values()):
             return result
     except Exception as e:
-        print(f"[DEBUG] Erro no parsing de notas: {e}")
     return None
 
 
@@ -450,7 +449,6 @@ if query:
     with st.spinner("Buscando dados reais no Fragrantica..."):
         try:
             dados = buscar_perfume(query)
-            st.caption(f"DEBUG acordes: {dados.get('_accords')}")  # ← remover depois
             img_url = st.session_state.get("perfume_image")
             img_tag = f'<img src="{img_url}" style="width:180px;border-radius:6px;object-fit:contain">' if img_url else ""
 
