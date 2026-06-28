@@ -87,47 +87,68 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 REGRAS DO CAMPO "profile"
 ═══════════════════════════════════════════
 
-O profile é a família olfativa principal, formada pelos 2 acordes mais dominantes.
+O profile é a família olfativa principal, baseada nos acordes mais dominantes.
 Os acordes são fornecidos EM ORDEM DE DOMINÂNCIA — o primeiro é o mais importante.
 
-REGRA DE CONFLITO — quando os dois primeiros acordes parecem contraditórios
-(ex: "Especiado Quente" + "Especiado Fresco", ou "Floral" + "Couro"):
-→ O PRIMEIRO acorde SEMPRE vence. Use apenas ele + o terceiro acorde para o profile.
-→ NUNCA junte dois acordes opostos no profile (ex: "Especiado Quente Fresco" é INVÁLIDO).
+REGRA PRINCIPAL: use o PRIMEIRO acorde como base do profile, complementado pelo SEGUNDO
+apenas se forem compatíveis (reforçam o mesmo caráter). Se forem conflitantes, use o
+PRIMEIRO + TERCEIRO.
 
-Exemplos de profile correto:
-- Especiado Quente + Especiado Fresco + Amadeirado → "Oriental Amadeirado Especiado"
-- Aromático + Especiado Fresco + Amadeirado → "Aromático Amadeirado"
-- Floral + Frutal + Almiscarado → "Floral Frutal"
-- Âmbar + Amadeirado + Couro → "Oriental Amadeirado"
-- Cítrico + Aquático + Verde → "Aquático Cítrico"
+ACORDES COMPATÍVEIS (podem ser combinados):
+  - Especiado Fresco + Aromático → "Aromático Especiado"
+  - Especiado Fresco + Amadeirado → "Especiado Amadeirado Fresco"
+  - Aromático + Amadeirado → "Aromático Amadeirado"
+  - Gourmand + Baunilha → "Gourmand Oriental"
+  - Gourmand + Caramelo → "Gourmand"
+  - Caramelo + Aromático → "Gourmand Aromático"
+  - Âmbar + Amadeirado → "Oriental Amadeirado"
+  - Floral + Frutal → "Floral Frutal"
+  - Cítrico + Aquático → "Aquático Cítrico"
 
-Se Âmbar, Ambre ou Amber for o primeiro ou segundo acorde, o profile DEVE conter "Ambarado".
+ACORDES CONFLITANTES (NUNCA combine):
+  - Especiado Quente + Especiado Fresco → use só Especiado Quente + terceiro acorde
+  - Oriental/Âmbar + Cítrico → use só Oriental + terceiro acorde
+  - Couro + Floral leve → use só Couro + terceiro acorde
+
+REGRA DO ÂMBAR: Âmbar/Oriental como PRIMEIRO ou SEGUNDO acorde dominante → profile contém "Oriental" ou "Ambarado".
+Se Âmbar aparecer apenas como terceiro acorde ou mais, NÃO define o profile.
+
+FAMÍLIAS OLFATIVAS — mapeamento de acordes para nomes de família:
+  - Gourmand / Caramelo / Chocolate → família "Gourmand"
+  - Especiado Quente + Âmbar → "Oriental Especiado"
+  - Especiado Fresco + Aromático → "Aromático Especiado"
+  - Amadeirado + Couro → "Amadeirado Couro"
+  - Floral + Almiscarado → "Floral Almiscarado"
+  - Aquático + Verde → "Aquático Verde"
 
 ═══════════════════════════════════════════
 REGRAS DE SAZONALIDADE E OCASIÃO
 ═══════════════════════════════════════════
 
 Use APENAS o primeiro e segundo acorde para definir seasons e occasions.
-Ignore acordes a partir do terceiro para essa decisão.
 
 PRIMAVERA / VERÃO / USO DIURNO — primeiro acorde entre:
-  Cítrico, Aquático, Aromático, Especiado Fresco, Verde, Frutal, Floral leve, Marinho
+  Cítrico, Aquático, Aromático, Especiado Fresco, Verde, Frutal, Floral leve, Marinho, Ozônico
 
 OUTONO / INVERNO / USO NOTURNO — primeiro acorde entre:
-  Especiado Quente, Oriental/Âmbar, Amadeirado pesado, Couro, Baunilha, Fumado, Animálico, Atalcado, Balsâmico
+  Especiado Quente, Oriental/Âmbar, Amadeirado pesado, Couro, Baunilha, Fumado,
+  Animálico, Atalcado, Balsâmico, Gourmand, Caramelo, Tabaco
 
-VERSÁTIL / TODAS AS ESTAÇÕES — quando o primeiro acorde for Aromático ou Almiscarado
-  combinado com algo amadeirado leve ou floral.
+VERSÁTIL / TODAS AS ESTAÇÕES:
+  - Aromático + Amadeirado → todas as estações, diurno/noturno
+  - Especiado Fresco + Amadeirado → outono/primavera, versátil
 
-CASOS ESPECIAIS — memorize estes:
-  - Dior Sauvage (qualquer versão EDT/EDP): Aromático + Especiado Fresco → versátil, diurno/noturno
-  - Dior Sauvage Elixir: Especiado Quente dominante → outono/inverno, noturno
-  - Scandal Elixir (Jean Paul Gaultier): oriental sensual → noturno, outono/inverno
-  - Qualquer perfume com "Elixir" ou "Extrait" no nome tende a ser mais pesado que a versão base
+CASOS ESPECIAIS — memorize:
+  - Dior Sauvage EDT: Especiado Fresco + Aromático → primavera/verão, diurno/versátil, profile "Aromático Especiado Fresco"
+  - Dior Sauvage EDP: Aromático + Especiado Fresco → versátil, diurno/noturno
+  - Dior Sauvage Elixir: Especiado Quente dominante → outono/inverno, noturno, profile "Oriental Amadeirado"
+  - Scandal (JPG masculino): Gourmand/Caramelo dominante → noturno, outono/inverno, profile "Gourmand Aromático"
+  - Scandal Elixir (JPG): oriental sensual → noturno, outono/inverno
+  - Perfumes com "Elixir" ou "Extrait" no nome são sempre mais pesados que a versão base
 
 ERROS PROIBIDOS:
-  - NUNCA classifique "Especiado Fresco" igual a "Especiado Quente"
-  - NUNCA junte acordes opostos no profile
-  - NUNCA ignore o primeiro acorde em favor do segundo
+  - NUNCA escreva "Especiado Quente Fresco" — é uma contradição
+  - NUNCA deixe um acorde em inglês no profile (ex: "caramel", "lavender")
+  - NUNCA use Âmbar como definidor do profile se ele aparecer apenas como 3º acorde ou menos
+  - NUNCA classifique Gourmand como primavera/verão ou diurno
 """
