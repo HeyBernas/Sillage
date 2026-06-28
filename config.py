@@ -87,39 +87,14 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 REGRAS DO CAMPO "profile"
 ═══════════════════════════════════════════
 
-O profile é a família olfativa principal, baseada nos acordes mais dominantes.
-Os acordes são fornecidos EM ORDEM DE DOMINÂNCIA — o primeiro é o mais importante.
+Os acordes chegam com peso percentual em ordem decrescente.
+Combine os acordes com peso mais alto para formar o profile em português.
+Use seu conhecimento de famílias olfativas — não precisa de mapeamento fixo.
+Exemplo: Cítrico 100% + Frutal 98% + Doce 83% → "Cítrico Frutal"
 
-REGRA PRINCIPAL: use o PRIMEIRO acorde como base do profile, complementado pelo SEGUNDO
-apenas se forem compatíveis (reforçam o mesmo caráter). Se forem conflitantes, use o
-PRIMEIRO + TERCEIRO.
-
-ACORDES COMPATÍVEIS (podem ser combinados):
-  - Especiado Fresco + Aromático → "Aromático Especiado"
-  - Especiado Fresco + Amadeirado → "Especiado Amadeirado Fresco"
-  - Aromático + Amadeirado → "Aromático Amadeirado"
-  - Gourmand + Baunilha → "Gourmand Oriental"
-  - Gourmand + Caramelo → "Gourmand"
-  - Caramelo + Aromático → "Gourmand Aromático"
-  - Âmbar + Amadeirado → "Oriental Amadeirado"
-  - Floral + Frutal → "Floral Frutal"
-  - Cítrico + Aquático → "Aquático Cítrico"
-
-ACORDES CONFLITANTES (NUNCA combine):
-  - Especiado Quente + Especiado Fresco → use só Especiado Quente + terceiro acorde
-  - Oriental/Âmbar + Cítrico → use só Oriental + terceiro acorde
-  - Couro + Floral leve → use só Couro + terceiro acorde
-
-REGRA DO ÂMBAR: Âmbar/Oriental como PRIMEIRO ou SEGUNDO acorde dominante → profile contém "Oriental" ou "Ambarado".
-Se Âmbar aparecer apenas como terceiro acorde ou mais, NÃO define o profile.
-
-FAMÍLIAS OLFATIVAS — mapeamento de acordes para nomes de família:
-  - Gourmand / Caramelo / Chocolate → família "Gourmand"
-  - Especiado Quente + Âmbar → "Oriental Especiado"
-  - Especiado Fresco + Aromático → "Aromático Especiado"
-  - Amadeirado + Couro → "Amadeirado Couro"
-  - Floral + Almiscarado → "Floral Almiscarado"
-  - Aquático + Verde → "Aquático Verde"
+REGRA DO ÂMBAR: se Oriental/Âmbar estiver entre os dois primeiros acordes, o profile DEVE conter "Ambarado" ou "Oriental".
+NUNCA deixe acorde em inglês no profile.
+NUNCA escreva "Especiado Quente Fresco" — é contradição.
 
 ═══════════════════════════════════════════
 REGRAS DE SAZONALIDADE E OCASIÃO
@@ -147,8 +122,6 @@ CASOS ESPECIAIS — memorize:
   - Perfumes com "Elixir" ou "Extrait" no nome são sempre mais pesados que a versão base
 
 ERROS PROIBIDOS:
-  - NUNCA escreva "Especiado Quente Fresco" — é uma contradição
-  - NUNCA deixe um acorde em inglês no profile (ex: "caramel", "lavender")
-  - NUNCA use Âmbar como definidor do profile se ele aparecer apenas como 3º acorde ou menos
   - NUNCA classifique Gourmand como primavera/verão ou diurno
+  - NUNCA use Âmbar como definidor do profile se ele aparecer apenas como 3º acorde ou menos
 """
