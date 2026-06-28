@@ -472,6 +472,8 @@ if query:
         try:
             dados = buscar_perfume(query)
             st.caption(f"DEBUG: origem={st.session_state.get('origem_notas')}")
+            fonte_debug = st.session_state.get("cache_perfumes", {}).get(query.strip().lower(), {})
+            st.caption(f"DEBUG acordes: {fonte_debug.get('_accords', 'não salvo')}")
             img_url = st.session_state.get("perfume_image")
             img_tag = f'<img src="{img_url}" style="width:180px;border-radius:6px;object-fit:contain">' if img_url else ""
 
