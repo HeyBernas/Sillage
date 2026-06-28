@@ -393,7 +393,7 @@ class FragranticaScraper:
             return {
                 "notes":          notes,
                 "year":           year,
-                "accords":        [a[0] for a in acordes_com_peso[:6]],
+                "accords":        [a[0] for a in acordes_com_peso[:8]],
                 "classification": classification,
                 "brand":          brand,
                 "concentration":  concentration,
