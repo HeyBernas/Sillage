@@ -86,9 +86,35 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 REGRAS FINAIS:
 - notes deve ser a parte mais detalhada do JSON.
 - occasions e seasons devem ser inferidos com base nos acordes MAIS DOMINANTES (os primeiros da lista fornecida).
-- Um perfume com acordes dominantes Cítrico, Aquático ou Fresco é de primavera/verão e uso diurno.
-- Não classifique como noturno ou outono/inverno sem evidência nos acordes dominantes.
 - concentration e brand devem refletir exatamente o que foi fornecido no contexto.
 - profile: Os acordes são listados em ordem de dominância — o PRIMEIRO da lista é o mais importante. O profile DEVE refletir o primeiro e segundo acordes prioritariamente.
 - Se Âmbar, Ambre ou Amber for o primeiro ou segundo acorde, o profile DEVE conter "Ambarado".
+
+REGRAS DE SAZONALIDADE E OCASIÃO (siga rigorosamente):
+
+PRIMAVERA / VERÃO / USO DIURNO — quando os acordes dominantes forem:
+  Cítrico, Aquático, Aromático, Especiado Fresco, Verde, Frutal, Floral (leve), Marinho
+
+  Exemplos reais:
+  - Aromático + Especiado Fresco → primavera/verão, diurno/versátil (ex: Dior Sauvage)
+  - Cítrico + Aquático → verão, diurno
+  - Floral + Frutal → primavera, diurno
+
+OUTONO / INVERNO / USO NOTURNO — quando os acordes dominantes forem:
+  Especiado Quente, Oriental/Âmbar, Amadeirado (pesado), Couro, Baunilha, Fumado, Animálico, Atalcado, Balsâmico
+
+  Exemplos reais:
+  - Âmbar + Especiado Quente → outono/inverno, noturno (ex: Black Opium, Spicebomb Extreme)
+  - Amadeirado + Couro → outono/inverno, noturno
+
+VERSÁTIL / TODAS AS ESTAÇÕES — quando os acordes forem mistos ou equilibrados:
+  - Aromático + Amadeirado leve → todas as estações, diurno/noturno
+  - Floral + Almiscarado → primavera/verão/outono, versátil
+
+ATENÇÃO — erros comuns a evitar:
+  - "Especiado Fresco" NÃO é o mesmo que "Especiado Quente". Especiado Fresco → mais leve, diurno.
+  - "Aromático" sozinho indica perfume fresco/diurno, NÃO oriental pesado.
+  - Amadeirado com Cítrico ou Aromático tende a ser mais versátil do que pesado.
+  - Âmbar como acorde SECUNDÁRIO (não dominante) não define sozinho o perfume como noturno.
+  - Scandal Elixir (Jean Paul Gaultier) é um oriental sensual — NÃO é diurno nem de primavera/verão.
 """
