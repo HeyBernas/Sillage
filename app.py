@@ -372,7 +372,7 @@ def buscar_perfume(nome: str) -> dict:
     if fonte.get("year"):           contexto_marca += f"\nAno: {fonte['year']}"
     if fonte.get("accords_peso"):
         acordes_str = ", ".join([f"{n} ({p:.0f}%)" for n, p in fonte["accords_peso"]])
-        contexto_marca += f"\nAcordes com peso percentual (do mais para o menos dominante): {acordes_str}"
+        contexto_marca += f"\nAcordes reais do Fragrantica com peso percentual: {acordes_str}. OBRIGATÓRIO: o profile deve combinar os 2 primeiros acordes."
     elif fonte.get("accords"):
         contexto_marca += f"\nAcordes em ordem de dominância: {', '.join(fonte['accords'])}"
     if fonte.get("classification"): contexto_marca += f"\nClassificação: {fonte['classification']}"
