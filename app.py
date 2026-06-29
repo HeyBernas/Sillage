@@ -371,31 +371,7 @@ def buscar_perfume(nome: str) -> dict:
     if fonte.get("name"):           contexto_marca += f"\nNome oficial: {fonte['name']}"
     if fonte.get("year"):           contexto_marca += f"\nAno: {fonte['year']}"
     if fonte.get("accords"):        contexto_marca += f"\nAcordes principais: {', '.join(fonte['accords'])}"
-    if fonte.get("classification"):
-        TRAD_CLASS = {
-            "woody aquatic": "Amadeirado Aquático",
-            "woody": "Amadeirado",
-            "aquatic": "Aquático",
-            "aromatic aquatic": "Aromático Aquático",
-            "fresh aquatic": "Fresco Aquático",
-            "citrus aquatic": "Cítrico Aquático",
-            "floral aquatic": "Floral Aquático",
-            "floral": "Floral",
-            "oriental": "Oriental",
-            "oriental woody": "Oriental Amadeirado",
-            "fresh spicy": "Especiado Fresco",
-            "warm spicy": "Especiado Quente",
-            "gourmand": "Gourmand",
-            "citrus": "Cítrico",
-            "aromatic": "Aromático",
-            "fruity": "Frutal",
-            "chypre": "Chypre",
-            "leather": "Couro",
-            "fougere": "Fougère",
-        }
-        cl = fonte["classification"].lower().strip()
-        cl_trad = next((v for k, v in TRAD_CLASS.items() if k in cl), fonte["classification"])
-        contexto_marca += f"\nClassificação oficial do Fragrantica: {cl_trad}"
+    if fonte.get("classification"): contexto_marca += f"\nClassificação: {fonte['classification']}"
     # Nome da Algolia como fallback se o scraper não retornou
     if not contexto_marca and algolia and algolia.get("nome"):
         contexto_marca = f"\nNome oficial: {algolia['nome']}"
@@ -431,9 +407,8 @@ IMPORTANTE:
         dados["_num_reviews"]    = algolia.get("num_reviews") or {}
         dados["_godina"]         = algolia.get("godina")
         dados["_spol"]           = algolia.get("spol") or ""
-    dados["_perfumers"]      = (perfume_oficial or {}).get("perfumers", [])
-    dados["_classification"] = (perfume_oficial or {}).get("classification", "")
-    dados["_image"]  = image_url
+    dados["_perfumers"] = (perfume_oficial or {}).get("perfumers", [])
+    dados["_image"] = image_url
     dados["_origem"] = st.session_state.get("origem_notas")
     if "cache_perfumes" not in st.session_state:
         st.session_state["cache_perfumes"] = {}
@@ -549,21 +524,6 @@ if query:
                 + "</div>"
             ) if meta_parts else ""
 
-            _godina    = dados.get("_godina")
-            _spol      = dados.get("_spol") or ""
-            _perfumers = dados.get("_perfumers") or []
-            meta_parts = []
-            if _spol:     meta_parts.append(_spol)
-            if _godina:   meta_parts.append(f"Lançamento: {_godina}")
-            if _perfumers:
-                label_p = "Perfumistas" if len(_perfumers) > 1 else "Perfumista"
-                meta_parts.append(f"{label_p}: {', '.join(_perfumers)}")
-            meta_html = (
-                "<div style='font-size:0.78rem;color:#888;margin:4px 0 6px'>"
-                + "  ·  ".join(meta_parts)
-                + "</div>"
-            ) if meta_parts else ""
-
             card_top = f"""
 <div class="perfume-card-inner" style="display:flex;gap:16px;align-items:flex-start;margin-top:0.5rem">
   <div style="flex-shrink:0">{img_tag}</div>
@@ -573,7 +533,6 @@ if query:
     <span class="profile-badge">{dados["profile"]}</span>
 """
             card_bottom = f"""
-    {meta_html}
     <div style="margin-bottom:6px">{tags_html}</div>
     <div class="notes-inline">
       <div>
