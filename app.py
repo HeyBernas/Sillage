@@ -387,7 +387,7 @@ Contexto:
 {notas_contexto}
 
 IMPORTANTE:
-- Perfil olfativo: Derive a família olfativa combinando os acordes MAIS DOMINANTES (ex: Oriental Amadeirado Especiado, não apenas liste acordes em sequência).
+- Perfil olfativo: Derive a família olfativa combinando os acordes MAIS DOMINANTES (ex: Oriental Amadeirado, não apenas liste acordes em sequência).
 - Use a marca fornecida no contexto.
 - Não altere o nome oficial.
 {JSON_FORMAT_PROMPT}
