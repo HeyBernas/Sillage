@@ -383,7 +383,7 @@ def buscar_perfume(nome: str) -> dict:
             "fruity": "Frutal", "chypre": "Chypre", "leather": "Couro",
             "fougere": "Fougère",
         }
-        cl = fonte["classification"].lower().strip()
+        cl = fonte["classification"].lower().replace("fragrance", "").replace("for men", "").replace("for women", "").strip()
         cl_trad = next((v for k, v in TRAD_CLASS.items() if k in cl), fonte["classification"])
         contexto_marca += f"\nClassificação oficial do Fragrantica: {cl_trad}"
     # Nome da Algolia como fallback se o scraper não retornou
