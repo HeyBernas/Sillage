@@ -22,7 +22,7 @@ st.markdown("<script>document.title = 'Sillage By Bernas'</script>", unsafe_allo
 st.markdown("""
 <style>
 /* Layout geral */
-.stMainBlockContainer { padding-top: 2rem !important; max-width: 860px !important; }
+.stMainBlockContainer { padding-top: 0.5rem !important; max-width: 860px !important; }
 
 /* Card do perfume */
 .perfume-name  { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.1rem; line-height: 1.2; }
@@ -371,7 +371,31 @@ def buscar_perfume(nome: str) -> dict:
     if fonte.get("name"):           contexto_marca += f"\nNome oficial: {fonte['name']}"
     if fonte.get("year"):           contexto_marca += f"\nAno: {fonte['year']}"
     if fonte.get("accords"):        contexto_marca += f"\nAcordes principais: {', '.join(fonte['accords'])}"
-    if fonte.get("classification"): contexto_marca += f"\nClassificação: {fonte['classification']}"
+    if fonte.get("classification"):
+        TRAD_CLASS = {
+            "woody aquatic": "Amadeirado Aquático",
+            "woody": "Amadeirado",
+            "aquatic": "Aquático",
+            "aromatic aquatic": "Aromático Aquático",
+            "fresh aquatic": "Fresco Aquático",
+            "citrus aquatic": "Cítrico Aquático",
+            "floral aquatic": "Floral Aquático",
+            "floral": "Floral",
+            "oriental": "Oriental",
+            "oriental woody": "Oriental Amadeirado",
+            "fresh spicy": "Especiado Fresco",
+            "warm spicy": "Especiado Quente",
+            "gourmand": "Gourmand",
+            "citrus": "Cítrico",
+            "aromatic": "Aromático",
+            "fruity": "Frutal",
+            "chypre": "Chypre",
+            "leather": "Couro",
+            "fougere": "Fougère",
+        }
+        cl = fonte["classification"].lower().strip()
+        cl_trad = next((v for k, v in TRAD_CLASS.items() if k in cl), fonte["classification"])
+        contexto_marca += f"\nClassificação oficial do Fragrantica: {cl_trad}"
     # Nome da Algolia como fallback se o scraper não retornou
     if not contexto_marca and algolia and algolia.get("nome"):
         contexto_marca = f"\nNome oficial: {algolia['nome']}"
@@ -387,7 +411,7 @@ Contexto:
 {notas_contexto}
 
 IMPORTANTE:
-- Perfil olfativo: Derive a família olfativa combinando os acordes MAIS DOMINANTES (ex: Oriental Amadeirado, não apenas liste acordes em sequência).
+- Perfil olfativo: Derive a família olfativa combinando os acordes MAIS DOMINANTES (ex: Oriental Amadeirado Especiado, não apenas liste acordes em sequência).
 - Use a marca fornecida no contexto.
 - Não altere o nome oficial.
 {JSON_FORMAT_PROMPT}
@@ -405,7 +429,11 @@ IMPORTANTE:
         dados["_rating"]         = algolia.get("rating")
         dados["_rating_rounded"] = algolia.get("rating_rounded")
         dados["_num_reviews"]    = algolia.get("num_reviews") or {}
-    dados["_image"] = image_url
+        dados["_godina"]         = algolia.get("godina")
+        dados["_spol"]           = algolia.get("spol") or ""
+    dados["_perfumers"]      = (perfume_oficial or {}).get("perfumers", [])
+    dados["_classification"] = (perfume_oficial or {}).get("classification", "")
+    dados["_image"]  = image_url
     dados["_origem"] = st.session_state.get("origem_notas")
     if "cache_perfumes" not in st.session_state:
         st.session_state["cache_perfumes"] = {}
@@ -504,6 +532,38 @@ if query:
             else:
                 estrelas_html = ""
 
+            # Metadados: ano, gênero, perfumista
+            _godina    = dados.get("_godina")
+            _spol      = dados.get("_spol") or ""
+            _perfumers = dados.get("_perfumers") or []
+
+            meta_parts = []
+            if _spol:     meta_parts.append(_spol)
+            if _godina:   meta_parts.append(f"Lançamento: {_godina}")
+            if _perfumers:
+                label_p = "Perfumistas" if len(_perfumers) > 1 else "Perfumista"
+                meta_parts.append(f"{label_p}: {', '.join(_perfumers)}")
+            meta_html = (
+                "<div style='font-size:0.78rem;color:#F2FOEF;margin:4px 0 2px'>"
+                + "  ·  ".join(meta_parts)
+                + "</div>"
+            ) if meta_parts else ""
+
+            _godina    = dados.get("_godina")
+            _spol      = dados.get("_spol") or ""
+            _perfumers = dados.get("_perfumers") or []
+            meta_parts = []
+            if _spol:     meta_parts.append(_spol)
+            if _godina:   meta_parts.append(f"Lançamento: {_godina}")
+            if _perfumers:
+                label_p = "Perfumistas" if len(_perfumers) > 1 else "Perfumista"
+                meta_parts.append(f"{label_p}: {', '.join(_perfumers)}")
+            meta_html = (
+                "<div style='font-size:0.78rem;color:#888;margin:4px 0 6px'>"
+                + "  ·  ".join(meta_parts)
+                + "</div>"
+            ) if meta_parts else ""
+
             card_top = f"""
 <div class="perfume-card-inner" style="display:flex;gap:16px;align-items:flex-start;margin-top:0.5rem">
   <div style="flex-shrink:0">{img_tag}</div>
@@ -513,7 +573,7 @@ if query:
     <span class="profile-badge">{dados["profile"]}</span>
 """
             card_bottom = f"""
-    <div style="font-size:0.72rem;color:#888;margin-bottom:4px">Fonte das notas: {origem}</div>
+    {meta_html}
     <div style="margin-bottom:6px">{tags_html}</div>
     <div class="notes-inline">
       <div>
@@ -532,7 +592,7 @@ if query:
   </div>
 </div>
 """
-            card_html = card_top + estrelas_html + card_bottom
+            card_html = card_top + estrelas_html + meta_html + card_bottom
             st.markdown(card_html, unsafe_allow_html=True)
         except Exception as e:
             st.error(f"Erro ao processar: {e}")
