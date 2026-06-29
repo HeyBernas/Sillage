@@ -22,7 +22,7 @@ st.markdown("<script>document.title = 'Sillage By Bernas'</script>", unsafe_allo
 st.markdown("""
 <style>
 /* Layout geral */
-.stMainBlockContainer { padding-top: 2rem !important; max-width: 860px !important; }
+.stMainBlockContainer { padding-top: 0.5rem !important; max-width: 860px !important; }
 
 /* Card do perfume */
 .perfume-name  { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.1rem; line-height: 1.2; }
@@ -405,7 +405,11 @@ IMPORTANTE:
         dados["_rating"]         = algolia.get("rating")
         dados["_rating_rounded"] = algolia.get("rating_rounded")
         dados["_num_reviews"]    = algolia.get("num_reviews") or {}
-    dados["_image"] = image_url
+        dados["_godina"]         = algolia.get("godina")
+        dados["_spol"]           = algolia.get("spol") or ""
+    dados["_perfumers"]      = (perfume_oficial or {}).get("perfumers", [])
+    dados["_classification"] = (perfume_oficial or {}).get("classification", "")
+    dados["_image"]  = image_url
     dados["_origem"] = st.session_state.get("origem_notas")
     if "cache_perfumes" not in st.session_state:
         st.session_state["cache_perfumes"] = {}
@@ -468,6 +472,8 @@ if query:
     with st.spinner("Buscando dados reais no Fragrantica..."):
         try:
             dados = buscar_perfume(query)
+            st.write("classification:", dados.get("_classification", ""))
+            st.write("acordes:", dados.get("_accords", []))
             img_url = st.session_state.get("perfume_image")
             img_tag = f'<img src="{img_url}" style="width:180px;border-radius:6px;object-fit:contain">' if img_url else ""
 
@@ -504,6 +510,38 @@ if query:
             else:
                 estrelas_html = ""
 
+            # Metadados: ano, gênero, perfumista
+            _godina    = dados.get("_godina")
+            _spol      = dados.get("_spol") or ""
+            _perfumers = dados.get("_perfumers") or []
+
+            meta_parts = []
+            if _spol:     meta_parts.append(_spol)
+            if _godina:   meta_parts.append(f"Lançamento: {_godina}")
+            if _perfumers:
+                label_p = "Perfumistas" if len(_perfumers) > 1 else "Perfumista"
+                meta_parts.append(f"{label_p}: {', '.join(_perfumers)}")
+            meta_html = (
+                "<div style='font-size:0.78rem;color:#F2FOEF;margin:4px 0 2px'>"
+                + "  ·  ".join(meta_parts)
+                + "</div>"
+            ) if meta_parts else ""
+
+            _godina    = dados.get("_godina")
+            _spol      = dados.get("_spol") or ""
+            _perfumers = dados.get("_perfumers") or []
+            meta_parts = []
+            if _spol:     meta_parts.append(_spol)
+            if _godina:   meta_parts.append(f"Lançamento: {_godina}")
+            if _perfumers:
+                label_p = "Perfumistas" if len(_perfumers) > 1 else "Perfumista"
+                meta_parts.append(f"{label_p}: {', '.join(_perfumers)}")
+            meta_html = (
+                "<div style='font-size:0.78rem;color:#888;margin:4px 0 2px'>"
+                + "  ·  ".join(meta_parts)
+                + "</div>"
+            ) if meta_parts else ""
+
             card_top = f"""
 <div class="perfume-card-inner" style="display:flex;gap:16px;align-items:flex-start;margin-top:0.5rem">
   <div style="flex-shrink:0">{img_tag}</div>
@@ -513,7 +551,7 @@ if query:
     <span class="profile-badge">{dados["profile"]}</span>
 """
             card_bottom = f"""
-    <div style="font-size:0.72rem;color:#888;margin-bottom:4px">Fonte das notas: {origem}</div>
+    {meta_html}
     <div style="margin-bottom:6px">{tags_html}</div>
     <div class="notes-inline">
       <div>
@@ -532,7 +570,7 @@ if query:
   </div>
 </div>
 """
-            card_html = card_top + estrelas_html + card_bottom
+            card_html = card_top + estrelas_html + meta_html + card_bottom
             st.markdown(card_html, unsafe_allow_html=True)
         except Exception as e:
             st.error(f"Erro ao processar: {e}")
