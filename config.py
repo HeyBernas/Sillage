@@ -51,6 +51,7 @@ Ex:
 - Star Anise -> Anis Estrelado
 - Spicy Notes -> Notas Especiadas
 - Spicy -> Especiado
+- Fresh Spicy -> Fresco Especiado
 - Brazilian Rosewood -> Pau-Rosa
 - Rosewood -> Pau-Rosa
 """
@@ -89,7 +90,6 @@ REGRAS FINAIS:
 - occasions e seasons devem ser inferidos com base nos primeiros acordes da lista.
 - Um perfume com acordes dominantes Cítrico, Aquático ou Fresco é de primavera/verão e uso diurno.
 - Não classifique como noturno ou outono/inverno sem evidência nos acordes dominantes.
-- Se Âmbar, Ambre ou Amber estiver entre os dois primeiros acordes, o profile DEVE conter "Ambarado".
 - concentration e brand devem refletir exatamente o que foi fornecido no contexto.
 - NUNCA classifique Gourmand como primavera/verão ou diurno.
 """
