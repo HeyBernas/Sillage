@@ -471,9 +471,6 @@ if query:
     with st.spinner("Buscando dados reais no Fragrantica..."):
         try:
             dados = buscar_perfume(query)
-            st.write("classification:", dados.get("_classification", "VAZIO"))
-            st.write("accords:", dados.get("_accords", []))
-            st.write("fonte:", dados.get("_origem", ""))
             img_url = st.session_state.get("perfume_image")
             img_tag = f'<img src="{img_url}" style="width:180px;border-radius:6px;object-fit:contain">' if img_url else ""
 
