@@ -273,33 +273,27 @@ class FragranticaScraper:
 
             # Classificação
             classification = None
-            regex_pt = r"é um perfume\s+([\w\s/áéíóúâêîôûãõàèìòùäëïöü]+?)\s+(?:Masculino|Feminino|Unissex|Compartilhado)"
-            regex_en = r"is a\s+([\w\s/]+?)\s+(?:fragrance|perfume)(?:\s+for\s+(?:men|women))?"
             for p in soup.find_all("p"):
                 txt = p.get_text()
                 if "é um perfume" in txt or ("is a" in txt and "fragrance" in txt):
-                    m = re.search(regex_pt, txt, re.I) or re.search(regex_en, txt, re.I)
+                    m = re.search(
+                        r"(?:é um perfume|is a)\s+(.*?)\s+(?:Masculino|Feminino|Unissex|for\s+men|for\s+women|Shared)",
+                        txt, re.I
+                    )
                     if m:
                         classification = m.group(1).strip()
                     break
 
-            # Acordes com peso — sobe até 3 níveis pra achar o width
+            # Acordes com peso — usa class_="truncate" (sem regex pra ser preciso)
             acordes_com_peso = []
             for span in soup.find_all("span", class_="truncate"):
                 acc_text = span.get_text().strip()
                 if not acc_text or len(acc_text) > 40:
                     continue
-                w = None
-                parent = span.parent
-                for _ in range(4):
-                    if parent is None:
-                        break
-                    style = parent.get("style", "") if hasattr(parent, "get") else ""
-                    w = re.search(r"width\s*:\s*([\d.]+)%", style)
-                    if w and float(w.group(1)) < 99:  # ignora width:100% que é container
-                        break
-                    w = None
-                    parent = parent.parent
+                bar_div = span.find_parent("div")
+                if not bar_div:
+                    continue
+                w = re.search(r"width\s*:\s*([\d.]+)%", bar_div.get("style", ""))
                 if not w:
                     continue
                 traduzido = DICIONARIO_ACORDES.get(acc_text.lower(), acc_text.title())
