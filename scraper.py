@@ -68,6 +68,54 @@ def autocomplete_algolia(query: str) -> list[dict]:
         return []
 
 
+def buscar_perfume_por_id(pid: str) -> dict | None:
+    """Busca um perfume específico pelo ID do Algolia (objectID).
+    Usado quando o usuário já selecionou um item exato no autocomplete,
+    evitando re-buscar por texto e cair num hit diferente (ex: masc/fem com mesmo nome)."""
+    payload = {
+        "requests": [{
+            "indexName": "fragrantica_perfumes",
+            "query": "",
+            "params": f"hitsPerPage=1&filters=objectID:{pid}&attributesToRetrieve=id,slug,thumbnail,naslov,dizajner,spol,godina,rating,rating_rounded,num_reviews",
+        }]
+    }
+    try:
+        resp = requests.post(ALGOLIA_URL, params=ALGOLIA_PARAMS, json=payload, timeout=8)
+        resp.raise_for_status()
+        hits = resp.json()["results"][0]["hits"]
+        if not hits:
+            print(f"[Algolia] ID {pid} não encontrado")
+            return None
+        hit = hits[0]
+        return _hit_to_dict(hit)
+    except Exception as e:
+        print(f"[Algolia] Erro busca por ID: {e}")
+        return None
+
+
+def _hit_to_dict(hit: dict) -> dict:
+    """Converte um hit do Algolia no dict padronizado do app."""
+    pid    = str(hit.get("id") or hit.get("objectID", ""))
+    slug   = hit.get("slug", "")
+    thumb  = hit.get("thumbnail", "")
+    titulo = hit.get("naslov", "")
+    image_url = f"https://fimgs.net/mdimg/perfume-thumbs/375x500.{pid}.jpg" if pid else thumb
+    url = f"https://www.fragrantica.com/perfume/{slug}-{pid}.html" if slug and pid else None
+
+    rating         = hit.get("rating")
+    rating_rounded = hit.get("rating_rounded")
+    num_reviews    = hit.get("num_reviews") or {}
+    godina         = hit.get("godina")
+    GENERO_MAP     = {"male": "Masculino", "female": "Feminino", "unisex": "Unissex"}
+    spol           = GENERO_MAP.get(str(hit.get("spol", "")).lower(), "")
+
+    return {
+        "id": pid, "slug": slug, "thumbnail": image_url, "nome": titulo,
+        "url": url, "rating": rating, "rating_rounded": rating_rounded,
+        "num_reviews": num_reviews, "godina": godina, "spol": spol,
+    }
+
+
 def buscar_perfume_algolia(nome: str) -> dict | None:
     palavras = nome.strip().split()
     query_nome = " ".join(palavras[1:]) if len(palavras) > 1 else nome
@@ -140,26 +188,8 @@ def buscar_perfume_algolia(nome: str) -> dict | None:
         hits_validos.sort(key=score_hit)
         hit = hits_validos[0]
 
-        pid    = str(hit.get("id") or hit.get("objectID", ""))
-        slug   = hit.get("slug", "")
-        thumb  = hit.get("thumbnail", "")
-        titulo = hit.get("naslov", nome)
-        image_url = f"https://fimgs.net/mdimg/perfume-thumbs/375x500.{pid}.jpg" if pid else thumb
-        url = f"https://www.fragrantica.com/perfume/{slug}-{pid}.html" if slug and pid else None
-
-        rating         = hit.get("rating")
-        rating_rounded = hit.get("rating_rounded")
-        num_reviews    = hit.get("num_reviews") or {}
-        godina         = hit.get("godina")
-        GENERO_MAP     = {"male": "Masculino", "female": "Feminino", "unisex": "Unissex"}
-        spol           = GENERO_MAP.get(str(hit.get("spol", "")).lower(), "")
-
-        print(f"[Algolia] id={pid} slug={slug} url={url} rating={rating} ano={godina}")
-        return {
-            "id": pid, "slug": slug, "thumbnail": image_url, "nome": titulo,
-            "url": url, "rating": rating, "rating_rounded": rating_rounded,
-            "num_reviews": num_reviews, "godina": godina, "spol": spol,
-        }
+        print(f"[Algolia] Hit completo: {hit}")
+        return _hit_to_dict(hit)
     except Exception as e:
         print(f"[Algolia] Erro: {e}")
         return None
@@ -271,20 +301,23 @@ class FragranticaScraper:
             year_m = re.search(r"lançado em (\d{4})", response.text)
             year = year_m.group(1) if year_m else None
 
-            # Classificação
+            # Classificação — três padrões: PT, EN com "is a", EN sem "is a"
             classification = None
+            regex_pt  = r"é um perfume\s+([\w\s/áéíóúâêîôûãõàèìòùäëïöü]+?)\s+(?:Masculino|Feminino|Unissex|Compartilhado)"
+            regex_en1 = r"is a\s+([\w\s/]+?)\s+(?:fragrance|perfume)(?:\s+for\s+(?:men|women))?"
+            regex_en2 = r"^([\w\s/]+?)\s+fragrance"
             for p in soup.find_all("p"):
                 txt = p.get_text()
-                if "é um perfume" in txt or ("is a" in txt and "fragrance" in txt):
-                    m = re.search(
-                        r"(?:é um perfume|is a)\s+(.*?)\s+(?:Masculino|Feminino|Unissex|for\s+men|for\s+women|Shared)",
-                        txt, re.I
-                    )
+                if "é um perfume" in txt or ("is a" in txt and "fragrance" in txt) or txt.strip().lower().endswith("fragrance"):
+                    m = re.search(regex_pt, txt, re.I)
+                    if not m: m = re.search(regex_en1, txt, re.I)
+                    if not m: m = re.search(regex_en2, txt.strip(), re.I)
                     if m:
                         classification = m.group(1).strip()
                     break
+            print(f"[Scraper] Classification: {classification}")
 
-            # Acordes com peso — usa class_="truncate" (sem regex pra ser preciso)
+            # Acordes com peso
             acordes_com_peso = []
             for span in soup.find_all("span", class_="truncate"):
                 acc_text = span.get_text().strip()
