@@ -283,16 +283,23 @@ class FragranticaScraper:
                         classification = m.group(1).strip()
                     break
 
-            # Acordes com peso — usa class_="truncate" (sem regex pra ser preciso)
+            # Acordes com peso — sobe até 3 níveis pra achar o width
             acordes_com_peso = []
             for span in soup.find_all("span", class_="truncate"):
                 acc_text = span.get_text().strip()
                 if not acc_text or len(acc_text) > 40:
                     continue
-                bar_div = span.find_parent("div")
-                if not bar_div:
-                    continue
-                w = re.search(r"width\s*:\s*([\d.]+)%", bar_div.get("style", ""))
+                w = None
+                parent = span.parent
+                for _ in range(4):
+                    if parent is None:
+                        break
+                    style = parent.get("style", "") if hasattr(parent, "get") else ""
+                    w = re.search(r"width\s*:\s*([\d.]+)%", style)
+                    if w and float(w.group(1)) < 99:  # ignora width:100% que é container
+                        break
+                    w = None
+                    parent = parent.parent
                 if not w:
                     continue
                 traduzido = DICIONARIO_ACORDES.get(acc_text.lower(), acc_text.title())
