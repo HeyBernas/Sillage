@@ -283,6 +283,7 @@ def buscar_perfume(nome: str) -> dict:
     frag_url   = algolia["url"]       if algolia else None
     image_url  = algolia["thumbnail"] if algolia else None
     print(f"[DEBUG] Algolia → url={frag_url} | img={image_url}")
+    st.write("URL usada pelo scraper:", frag_url)
 
     # ── 2. Scraping da página (notas, acordes, metadados) ────────────────────
     perfume_oficial = None
