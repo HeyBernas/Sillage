@@ -370,8 +370,8 @@ def buscar_perfume(nome: str) -> dict:
     if fonte.get("brand"):          contexto_marca += f"\nMarca oficial: {fonte['brand']}"
     if fonte.get("name"):           contexto_marca += f"\nNome oficial: {fonte['name']}"
     if fonte.get("year"):           contexto_marca += f"\nAno: {fonte['year']}"
-    if fonte.get("accords"):        contexto_marca += f"\nAcordes principais: {', '.join(fonte['accords'])}"
-    if fonte.get("classification"): contexto_marca += f"\nClassificação: {fonte['classification']}"
+    if fonte.get("accords"):        contexto_marca += f"\nAcordes principais (ordem de peso nas barrinhas do Fragrantica): {', '.join(fonte['accords'])}"
+    if fonte.get("classification"): contexto_marca += f"\nResumo oficial do Fragrantica (frase descritiva do perfume): {fonte['classification']}"
     # Nome da Algolia como fallback se o scraper não retornou
     if not contexto_marca and algolia and algolia.get("nome"):
         contexto_marca = f"\nNome oficial: {algolia['nome']}"
@@ -387,7 +387,10 @@ Contexto:
 {notas_contexto}
 
 IMPORTANTE:
-- Perfil olfativo: Derive a família olfativa combinando os acordes MAIS DOMINANTES (ex: Oriental Amadeirado Especiado, não apenas liste acordes em sequência).
+- Perfil olfativo: você recebeu duas fontes possíveis — os "Acordes principais" (peso das barrinhas) e o "Resumo oficial" (frase descritiva do site). Elas às vezes divergem porque medem coisas diferentes.
+  • Se o Resumo oficial contiver uma família olfativa clara e reconhecível (ex: "Woody Aquatic", "Amadeirado Aquático", "Oriental Spicy"), priorize-o como base do profile — ele é a classificação oficial resumida pelo próprio Fragrantica.
+  • Se o Resumo oficial estiver ausente, vazio, ou for genérico demais (ex: apenas cita a marca, sem indicar família olfativa), monte o profile combinando os Acordes principais mais dominantes.
+  • Em ambos os casos, escreva o profile em português, de forma natural (ex: "Amadeirado Aquático", não apenas liste acordes em sequência).
 - Use a marca fornecida no contexto.
 - Não altere o nome oficial.
 {JSON_FORMAT_PROMPT}
