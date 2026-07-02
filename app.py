@@ -7,7 +7,7 @@ import requests
 from groq import Groq
 from bs4 import BeautifulSoup
 from config import SYSTEM_PROMPT, NOTAS_REAIS_TEMPLATE, NOTAS_NAO_ENCONTRADAS, JSON_FORMAT_PROMPT
-from scraper import FragranticaScraper, buscar_perfume_algolia, autocomplete_algolia
+from scraper import FragranticaScraper, buscar_perfume_algolia, autocomplete_algolia, buscar_perfume_por_id
 from PIL import Image
 
 
@@ -266,8 +266,8 @@ def corrigir_nome(dados: dict, nome_busca: str) -> dict:
 
 
 
-def buscar_perfume(nome: str) -> dict:
-    cache_key = nome.strip().lower()
+def buscar_perfume(nome: str, pid: str | None = None) -> dict:
+    cache_key = f"{nome.strip().lower()}::{pid or ''}"
     if cache_key in st.session_state.get("cache_perfumes", {}):
         print(f"[DEBUG] Cache hit: {nome}")
         cached = st.session_state["cache_perfumes"][cache_key]
@@ -279,10 +279,18 @@ def buscar_perfume(nome: str) -> dict:
     scraper = FragranticaScraper()
 
     # ── 1. Algolia: slug + id + imagem ────────────────────────────────────────
-    algolia = buscar_perfume_algolia(nome)
+    # Se veio um ID exato (usuário clicou numa sugestão específica), busca por ele.
+    # Evita re-buscar por texto e cair num hit diferente (ex: masculino vs feminino
+    # com nome idêntico, onde o score de texto pode empatar ou inverter).
+    if pid:
+        algolia = buscar_perfume_por_id(pid)
+        if not algolia:
+            algolia = buscar_perfume_algolia(nome)
+    else:
+        algolia = buscar_perfume_algolia(nome)
     frag_url   = algolia["url"]       if algolia else None
     image_url  = algolia["thumbnail"] if algolia else None
-    print(f"[DEBUG] Algolia → url={frag_url} | img={image_url}")
+    print(f"[DEBUG] Algolia → url={frag_url} | img={image_url} | pid_usado={pid}")
 
     # ── 2. Scraping da página (notas, acordes, metadados) ────────────────────
     perfume_oficial = None
@@ -443,11 +451,13 @@ with col_x:
     if query_confirmada:
         if st.button("✕", key="btn_limpar"):
             st.session_state["query_confirmada"] = None
+            st.session_state["query_confirmada_id"] = None
             st.rerun()
 
 # Apagar o campo limpa a busca
 if query_confirmada and not texto.strip():
     st.session_state["query_confirmada"] = None
+    st.session_state["query_confirmada_id"] = None
     st.rerun()
 
 query = None
@@ -468,12 +478,14 @@ elif texto and len(texto.strip()) >= 2:
             label = f"{nome}  —  {marca}" if marca else nome
             if st.button(label, key=f"sug_{s['id']}"):
                 st.session_state["query_confirmada"] = nome
+                st.session_state["query_confirmada_id"] = s.get("id")
                 st.rerun()
 
 if query:
     with st.spinner("Buscando dados reais no Fragrantica..."):
         try:
-            dados = buscar_perfume(query)
+            pid_selecionado = st.session_state.get("query_confirmada_id")
+            dados = buscar_perfume(query, pid=pid_selecionado)
             img_url = st.session_state.get("perfume_image")
             img_tag = f'<img src="{img_url}" style="width:180px;border-radius:6px;object-fit:contain">' if img_url else ""
 
