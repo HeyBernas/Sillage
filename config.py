@@ -51,6 +51,7 @@ Ex:
 - Star Anise -> Anis Estrelado
 - Spicy Notes -> Notas Especiadas
 - Spicy -> Especiado
+- Vanilla -> Baunilha
 - Fresh Spicy -> Fresco Especiado
 - Brazilian Rosewood -> Pau-Rosa
 - Rosewood -> Pau-Rosa
