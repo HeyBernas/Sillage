@@ -5,30 +5,6 @@ REGRA DE FIDELIDADE:
 Você deve agir como um espelho dos dados fornecidos.
 Se o contexto diz que um perfume tem 20 notas, você deve listar as 20.
 Omissão de notas é considerado erro grave.
-
-REGRA DE CONCENTRAÇÃO:
-O contexto pode fornecer a concentração oficial extraída do Fragrantica — se fornecida, use-a exatamente.
-Se não houver concentração no contexto, infira pela versão clássica/original mais conhecida da linha,
-usando o segmento da marca como guia:
-
-- Marcas de luxo e nicho (Tom Ford, Dior, Chanel, YSL, Creed, Maison Margiela, etc.):
-  A versão original tende a ser Eau de Parfum.
-
-- Marcas árabes/Dubai (Lattafa, Armaf, Afnan, Al Haramain, etc.):
-  Quase sempre Eau de Parfum.
-
-- Marcas brasileiras populares (O Boticário, Natura, Eudora, Avon BR):
-  Quase sempre Deo Parfum ou Desodorante Colônia. NUNCA classifique como Eau de Parfum.
-
-- Extrait de Parfum:
-  Raro e só deve ser usado se o nome do perfume incluir explicitamente "Extrait".
-
-- Geral:
-  Deo Parfum são comuns na Natura; alguns são Deo Colônia.
-  Perfumes mais frescos como "Kaiak".
-  Os Malbecs em geral são denominados "Deo Colônia".
-
-NUNCA assuma que todo perfume é Eau de Parfum sem evidência.
 """
 
 NOTAS_REAIS_TEMPLATE = """
@@ -92,6 +68,7 @@ REGRAS FINAIS:
 - Perfumes com Muitas notas cítricas na abertura precisam ter o perfil olfativo/profile Cítrico junto dos outros extraídos de "Classification"
 - Um perfume com acordes dominantes Cítrico, Aquático ou Fresco é de primavera/verão e uso diurno.
 - Não classifique como noturno ou outono/inverno sem evidência nos acordes dominantes.
+- Perfumes com muitas notas de frutas, como o erba pura em que existe literalmente a nota ''frutas'' o perfil dele precisa retornar frutado junto de todo o resto do profile
 - concentration e brand devem refletir exatamente o que foi fornecido no contexto.
 - NUNCA classifique Gourmand como primavera/verão ou diurno.
 """
