@@ -266,20 +266,45 @@ def corrigir_nome(dados: dict, nome_busca: str) -> dict:
 
 
 
+def sao_opostos(termo1: str, termo2: str) -> bool:
+    """Detecta pares semanticamente contraditórios que não devem ser combinados."""
+    opostos = [
+        ("fresco", "quente"),
+        ("aquático", "especiado quente"),
+        ("aquático", "oriental"),
+    ]
+    t1, t2 = termo1.lower(), termo2.lower()
+    for a, b in opostos:
+        if (a in t1 and b in t2) or (b in t1 and a in t2):
+            return True
+    return False
+
+
 def montar_classification(classification: str | None, accords: list) -> str:
     """Monta uma classificação enriquecida combinando classification + acordes.
-    Caso 1: classification com 2+ termos → usa como está.
-    Caso 2: classification com 1 termo → acrescenta o acorde dominante diferente.
+    Caso 1: classification com 2+ termos → usa até 2 termos + 1 acorde dominante
+            que ainda não esteja representado (ex: Club de Nuit "Oriental Amadeirado"
+            + Cítrico → "Oriental Amadeirado Cítrico"). Máx. 3 termos no total.
+    Caso 2: classification com 1 termo → acrescenta 1 acorde dominante diferente
+            e não-contraditório (máx. 2 termos no total).
     Caso 3: sem classification → usa os 3 primeiros acordes.
     """
     termos = classification.strip().split() if classification else []
 
     if len(termos) >= 2:
-        return classification
+        base = termos[:2]
+        for acorde in accords:
+            ja_representado = any(
+                acorde.lower() in t.lower() or t.lower() in acorde.lower() for t in base
+            )
+            eh_oposto = any(sao_opostos(t, acorde) for t in base)
+            if not ja_representado and not eh_oposto:
+                return " ".join(base + [acorde])
+        return " ".join(base)
 
     if len(termos) == 1:
         for acorde in accords:
-            if acorde.lower() != termos[0].lower():
+            if acorde.lower() != termos[0].lower() and not sao_opostos(termos[0], acorde):
                 return f"{termos[0]} {acorde}"
         return termos[0]
 
