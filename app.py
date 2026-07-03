@@ -266,6 +266,26 @@ def corrigir_nome(dados: dict, nome_busca: str) -> dict:
 
 
 
+def montar_classification(classification: str | None, accords: list) -> str:
+    """Monta uma classificação enriquecida combinando classification + acordes.
+    Caso 1: classification com 2+ termos → usa como está.
+    Caso 2: classification com 1 termo → acrescenta o acorde dominante diferente.
+    Caso 3: sem classification → usa os 3 primeiros acordes.
+    """
+    termos = classification.strip().split() if classification else []
+
+    if len(termos) >= 2:
+        return classification
+
+    if len(termos) == 1:
+        for acorde in accords:
+            if acorde.lower() != termos[0].lower():
+                return f"{termos[0]} {acorde}"
+        return termos[0]
+
+    return " ".join(accords[:3]) if accords else ""
+
+
 def buscar_perfume(nome: str, pid: str | None = None) -> dict:
     cache_key = f"{nome.strip().lower()}::{pid or ''}"
     if cache_key in st.session_state.get("cache_perfumes", {}):
@@ -378,8 +398,13 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
     if fonte.get("brand"):          contexto_marca += f"\nMarca oficial: {fonte['brand']}"
     if fonte.get("name"):           contexto_marca += f"\nNome oficial: {fonte['name']}"
     if fonte.get("year"):           contexto_marca += f"\nAno: {fonte['year']}"
-    if fonte.get("accords"):        contexto_marca += f"\nAcordes principais (ordem de peso nas barrinhas do Fragrantica): {', '.join(fonte['accords'])}"
-    if fonte.get("classification"): contexto_marca += f"\nResumo oficial do Fragrantica (frase descritiva do perfume): {fonte['classification']}"
+    if fonte.get("accords"):
+        contexto_marca += f"\nAcordes principais (ordem de peso nas barrinhas do Fragrantica): {', '.join(fonte['accords'])}"
+    classification_enriquecida = montar_classification(
+        fonte.get("classification"), fonte.get("accords", [])
+    )
+    if classification_enriquecida:
+        contexto_marca += f"\nResumo oficial do Fragrantica (frase descritiva do perfume): {classification_enriquecida}"
     # Nome da Algolia como fallback se o scraper não retornou
     if not contexto_marca and algolia and algolia.get("nome"):
         contexto_marca = f"\nNome oficial: {algolia['nome']}"
