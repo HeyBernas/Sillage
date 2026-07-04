@@ -461,6 +461,10 @@ IMPORTANTE:
     dados = corrigir_nome(dados, nome)
     marca_scraper = (perfume_oficial or {}).get("brand")
     dados = corrigir_marca_e_nome(dados, marca_scraper)
+    
+    # ── Hardcodes: perfumes com identidade tão marcante que merecem override ──
+    if "erba pura" in dados["name"].lower():
+        dados["profile"] = "Oriental Frutado"
 
     if algolia:
         dados["_rating"]         = algolia.get("rating")
