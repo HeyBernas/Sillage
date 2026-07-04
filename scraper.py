@@ -22,7 +22,7 @@ DICIONARIO_ACORDES = {
     "powdery": "Atalcado", "vanilla": "Baunilha", "leather": "Couro",
     "balsamic": "Balsâmico", "sweet": "Doce", "smoky": "Fumado/Defumado",
     "animalic": "Animálico", "patchouli": "Patchouli", "musky": "Almiscarado",
-    "floral": "Floral", "aquatic": "Aquático", "green": "Verde", "fruity": "Frutal",
+    "floral": "Floral", "aquatic": "Aquático", "green": "Verde", "fruity": "Frutado",
     "earthy": "Terroso", "gourmand": "Gourmand", "caramel": "Caramelo",
     "lavender": "Lavanda", "rose": "Rosa", "white floral": "Floral Branco",
     "iris": "Íris", "ozonic": "Ozônico", "marine": "Marinho", "herbal": "Herbal",
