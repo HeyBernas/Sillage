@@ -182,6 +182,11 @@ def buscar_perfume_algolia(nome: str) -> dict | None:
             elif naslov_ml == "full":               score = 80
             elif naslov_ml == "partial":            score = 50
             else:                                   score = 10
+            # Se a busca tem 2+ palavras (marca + nome), prioriza hits SEM variantes
+            # Exemplo: "creed aventus" deve preferir "Creed Aventus" em vez de "Creed Aventus Intense"
+            palavras_busca = nome.strip().split()
+            if len(palavras_busca) >= 2 and not tem_variante:
+                score += 15  # bonus pra versão "pura"
             if tem_variante: score -= 60
             return -score
 
