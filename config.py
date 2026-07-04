@@ -52,6 +52,7 @@ Ex:
 - Tonka Bean -> Fava Tonka
 - Star Anise -> Anis Estrelado
 - Spicy Notes -> Notas Especiadas
+- Chypre -> Chipre
 - Spicy -> Especiado
 - Vanilla -> Baunilha
 - Fresh Spicy -> Fresco Especiado
