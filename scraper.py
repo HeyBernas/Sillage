@@ -41,19 +41,44 @@ DICIONARIO_ACORDES = {
 def autocomplete_algolia(query: str) -> list[dict]:
     if not query or len(query.strip()) < 2:
         return []
+
     payload = {
         "requests": [{
             "indexName": "fragrantica_perfumes",
             "query": query,
-            "params": "hitsPerPage=8&attributesToRetrieve=id,slug,thumbnail,naslov,dizajner",
+            "params": "hitsPerPage=20&attributesToRetrieve=id,slug,thumbnail,naslov,dizajner",
         }]
     }
     try:
         resp = requests.post(ALGOLIA_URL, params=ALGOLIA_PARAMS, json=payload, timeout=5)
         resp.raise_for_status()
         hits = resp.json()["results"][0]["hits"]
+        
+        # Filtra hits por relevância
+        query_lower = query.strip().lower()
+        palavras_query = query_lower.split()
+        
+        def score_sugestao(h):
+            naslov = h.get("naslov", "").lower()
+            hl = h.get("_highlightResult", {})
+            naslov_ml = hl.get("naslov", {}).get("matchLevel", "none")
+            
+            score = 0
+            if naslov_ml == "full": score = 100
+            elif naslov_ml == "partial": score = 50
+            else: score = 10
+            
+            # Se tem 2+ palavras na busca e o hit contém todas, bonus
+            palavras_match = sum(1 for p in palavras_query if p in naslov)
+            if len(palavras_query) >= 2 and palavras_match == len(palavras_query):
+                score += 30
+            
+            return -score
+        
+        hits.sort(key=score_sugestao)
+        
         sugestoes = []
-        for h in hits:
+        for h in hits[:8]:
             naslov   = h.get("naslov", "")
             dizajner = h.get("dizajner", "")
             pid      = str(h.get("id") or h.get("objectID", ""))
