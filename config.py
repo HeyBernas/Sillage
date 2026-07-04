@@ -55,6 +55,7 @@ Ex:
 - Chypre -> Chipre
 - Spicy -> Especiado
 - Vanilla -> Baunilha
+- Fruity -> Frutado
 - Fresh Spicy -> Fresco Especiado
 - Brazilian Rosewood -> Pau-Rosa
 - Rosewood -> Pau-Rosa
@@ -78,7 +79,7 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
   "name": "Nome do perfume sem concentração embutida",
   "concentration": "Concentração oficial (use o valor do contexto se fornecido; se não, infira conforme REGRA DE CONCENTRAÇÃO)",
   "brand": "Marca (use o valor do contexto se fornecido, nunca altere)",
-  "profile": "Família olfativa principal derivada dos acordes mais dominantes (ex: Oriental Amadeirado, Aquático Fresco, Floral Frutal) — combine os 2 ou 3 acordes de maior peso do contexto para formar a família correta",
+  "profile": "Família olfativa principal derivada dos acordes mais dominantes (ex: Oriental Amadeirado, Aquático Fresco, Floral Frutado) — combine os 2 ou 3 acordes de maior peso do contexto para formar a família correta",
   "notes": {
     "top": ["Nota 1", "Nota 2", "Nota 3"],
     "heart": ["Nota 1", "Nota 2", "Nota 3"],
