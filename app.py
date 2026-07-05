@@ -317,7 +317,7 @@ def eh_gourmand_por_notas(notas: dict) -> bool:
     baunilha sozinha, que não define Gourmand por si só.
     """
     ingredientes_gourmand = [
-        "chocolate", "caramelo", "caramel", "café", "coffee", "mel", "honey",
+        "chocolate", "caramelo", "caramel", "café", "coffee", "toffee", "mel", "honey",
         "praliné", "praline", "biscoito", "cookie", "cacau", "cocoa",
         "creme brulee", "crème brûlée", "rum", "amaretto", "toffee", "nutella",
     ]
