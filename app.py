@@ -311,6 +311,32 @@ def montar_classification(classification: str | None, accords: list) -> str:
     return " ".join(accords[:3]) if accords else ""
 
 
+def eh_gourmand_por_notas(notas: dict) -> bool:
+    """Verifica se as notas reais contêm ingredientes gourmand de verdade
+    (comida/doce comestível como chocolate, caramelo, café), diferente de
+    baunilha sozinha, que não define Gourmand por si só.
+    """
+    ingredientes_gourmand = [
+        "chocolate", "caramelo", "caramel", "café", "coffee", "mel", "honey",
+        "praliné", "praline", "biscoito", "cookie", "cacau", "cocoa",
+        "creme brulee", "crème brûlée", "rum", "amaretto", "toffee", "nutella",
+    ]
+    todas_notas = " ".join(
+        notas.get("top", []) + notas.get("heart", []) + notas.get("base", [])
+    ).lower()
+    return any(ing in todas_notas for ing in ingredientes_gourmand)
+
+
+def ajustar_gourmand(profile: str, notas: dict) -> str:
+    """Corrige 'Doce' para 'Gourmand' no profile quando as notas reais
+    confirmam ingredientes gourmand genuínos (não apenas baunilha).
+    """
+    if "doce" in profile.lower() and "gourmand" not in profile.lower():
+        if eh_gourmand_por_notas(notas):
+            return re.sub(r"[Dd]oce", "Gourmand", profile)
+    return profile
+
+
 def buscar_perfume(nome: str, pid: str | None = None) -> dict:
     cache_key = f"{nome.strip().lower()}::{pid or ''}"
     if cache_key in st.session_state.get("cache_perfumes", {}):
@@ -462,7 +488,10 @@ IMPORTANTE:
     marca_scraper = (perfume_oficial or {}).get("brand")
     dados = corrigir_marca_e_nome(dados, marca_scraper)
     
-    # ── Hardcodes: perfumes com identidade tão marcante que merecem override ──
+    # ── Ajustes de profile pós-IA ──────────────────────────────────────────
+    dados["profile"] = ajustar_gourmand(dados["profile"], dados.get("notes", {}))
+
+    # Hardcodes: perfumes com identidade tão marcante que merecem override
     if "erba pura" in dados["name"].lower():
         dados["profile"] = "Oriental Frutado"
 
