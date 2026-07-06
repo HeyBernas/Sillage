@@ -37,6 +37,37 @@ DICIONARIO_ACORDES = {
     "floral": "Floral", "verde": "Verde", "doce": "Doce",
 }
 
+# Categorias amplas que NUNCA são notas específicas de verdade — apenas
+# acordes genéricos. Usado para filtrar "notas" que na verdade são acordes,
+# problema comum em perfumes recentes cujo Fragrantica ainda não tem a
+# pirâmide de notas completa cadastrada (og:description mistura os dois).
+ACORDES_GENERICOS = {
+    "aquático", "aquatic", "marinho", "marine", "ozônico", "ozonic",
+    "salgado", "salty", "atalcado", "powdery", "amadeirado", "woody",
+    "aromático", "aromatic", "floral", "especiado", "spicy",
+    "especiado quente", "warm spicy", "especiado fresco", "fresh spicy",
+    "especiado suave", "soft spicy", "oriental/âmbar", "amber", "âmbar",
+    "doce", "sweet", "verde", "green", "frutal", "frutado", "fruity",
+    "terroso", "earthy", "gourmand", "musgoso", "mossy", "resinoso",
+    "resinous", "conífera", "conifer", "tropical", "almiscarado", "musky",
+    "animálico", "animalic", "fumado/defumado", "smoky", "balsâmico",
+    "balsamic", "floral branco", "white floral", "herbal",
+}
+
+
+def filtrar_acordes_das_notas(notes: dict) -> dict:
+    """Remove itens que são na verdade acordes genéricos (categorias amplas)
+    da lista de notas específicas. Preserva notas legítimas que coincidem
+    com nomes de acordes mas são ingredientes reais (ex: Baunilha, Chocolate,
+    Café, Rosa) — só remove categorias que nunca são notas de verdade.
+    """
+    resultado = {}
+    for categoria, lista in notes.items():
+        resultado[categoria] = [
+            n for n in lista if n.lower().strip() not in ACORDES_GENERICOS
+        ]
+    return resultado
+
 
 def autocomplete_algolia(query: str) -> list[dict]:
     if not query or len(query.strip()) < 2:
@@ -298,6 +329,9 @@ class FragranticaScraper:
                 if topo_m:  notes["top"]   = [n.strip() for n in re.split(r",| e | and ", topo_m.group(1))  if n.strip()]
                 if heart_m: notes["heart"] = [n.strip() for n in re.split(r",| e | and ", heart_m.group(1)) if n.strip()]
                 if base_m:  notes["base"]  = [n.strip() for n in re.split(r",| e | and ", base_m.group(1))  if n.strip()]
+                # Filtra acordes genéricos que vazaram pra dentro das notas
+                # (comum em perfumes recentes sem pirâmide de notas completa no Fragrantica)
+                notes = filtrar_acordes_das_notas(notes)
 
             # Fallback HTML pirâmide
             if not any(notes.values()):
@@ -325,6 +359,7 @@ class FragranticaScraper:
                     notes["base"] = extrair_notas_container(containers[1])
                 elif len(containers) == 1:
                     notes["heart"] = extrair_notas_container(containers[0])
+                notes = filtrar_acordes_das_notas(notes)
                 print(f"[Scraper] Notas via HTML: {notes}")
 
             # Ano
