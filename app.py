@@ -224,7 +224,8 @@ def corrigir_marca_e_nome(dados: dict, marca_scraper: str | None = None) -> dict
     # Se o scraper já extraiu a marca do briefing do Fragrantica, usa ela diretamente
     if marca_scraper:
         dados["brand"] = marca_scraper
-        return dados
+        print('[DEBUG] buscar_perfume finalizada com sucesso')
+return dados
     # Fallback: heurísticas por keyword no nome (para quando o scraper não conseguiu)
     nome_lower = dados.get("name", "").lower()
     for kw in ["essencial", "kaiak", "homen", "luna", "ília", "humor", "biografia", "ekos"]:
@@ -471,7 +472,8 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
         contexto_marca = f"\nNome oficial: {algolia['nome']}"
 
     # ── 6. Chamada à IA ───────────────────────────────────────────────────────
-    response = client.chat.completions.create(
+    print('[DEBUG] Antes da chamada da IA')
+response = client.chat.completions.create(
         model="openai/gpt-oss-120b",
         messages=[
             {"role": "system", "content": SYSTEM_PROMPT},
@@ -493,8 +495,10 @@ IMPORTANTE:
         temperature=0.1
     )
 
-    dados = extract_json(response.choices[0].message.content)
-    dados = corrigir_nome(dados, nome)
+    print('[DEBUG] Resposta da IA recebida')
+dados = extract_json(response.choices[0].message.content)
+    print('[DEBUG] JSON extraído com sucesso')
+dados = corrigir_nome(dados, nome)
     marca_scraper = (perfume_oficial or {}).get("brand")
     dados = corrigir_marca_e_nome(dados, marca_scraper)
     
