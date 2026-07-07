@@ -24,7 +24,7 @@ st.markdown("""
 /* Layout geral */
 .stMainBlockContainer { padding-top: 0.5rem !important; max-width: 860px !important; }
 
-/* Card do perfume */
+/* Card dos perfumes */
 .perfume-name  { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.1rem; line-height: 1.2; }
 .perfume-brand { color: #888; font-size: 0.82rem; margin-bottom: 0.35rem; }
 
