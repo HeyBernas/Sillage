@@ -24,7 +24,7 @@ st.markdown("""
 /* Layout geral */
 .stMainBlockContainer { padding-top: 0.5rem !important; max-width: 860px !important; }
 
-/* Card dos perfumes */
+/* Card do perfume */
 .perfume-name  { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.1rem; line-height: 1.2; }
 .perfume-brand { color: #888; font-size: 0.82rem; margin-bottom: 0.35rem; }
 
@@ -224,21 +224,17 @@ def corrigir_marca_e_nome(dados: dict, marca_scraper: str | None = None) -> dict
     # Se o scraper já extraiu a marca do briefing do Fragrantica, usa ela diretamente
     if marca_scraper:
         dados["brand"] = marca_scraper
-        print("[DEBUG] Retornando dados")
         return dados
     # Fallback: heurísticas por keyword no nome (para quando o scraper não conseguiu)
     nome_lower = dados.get("name", "").lower()
     for kw in ["essencial", "kaiak", "homen", "luna", "ília", "humor", "biografia", "ekos"]:
         if kw in nome_lower:
             dados["brand"] = "Natura"
-            print("[DEBUG] Retornando dados")
             return dados
     for kw in ["malbec", "lily", "egeo", "quasar", "floratta", "coffee", "insensatez", "arbo"]:
         if kw in nome_lower:
             dados["brand"] = "O Boticário"
-            print("[DEBUG] Retornando dados")
             return dados
-    print("[DEBUG] Retornando dados")
     return dados
 
 
@@ -258,16 +254,13 @@ def corrigir_nome(dados: dict, nome_busca: str) -> dict:
     if not nome or len(nome) < 3:
         nome = nome_busca
     dados["name"] = nome.title()
-    print("[DEBUG] Retornando dados")
     return dados
 
 
     conc = dados.get("concentration", "").strip()
     if conc in VALID:
-        print("[DEBUG] Retornando dados")
         return dados
     dados["concentration"] = "Concentração não informada"
-    print("[DEBUG] Retornando dados")
     return dados
 
 
@@ -354,10 +347,8 @@ def formatar_profile(profile: str) -> str:
     return profile[0].upper() + profile[1:]
 
 
-print("[DEBUG] Entrou em buscar_perfume")
 def buscar_perfume(nome: str, pid: str | None = None) -> dict:
     cache_key = f"{nome.strip().lower()}::{pid or ''}"
-    print("[DEBUG] Verificando cache")
     if cache_key in st.session_state.get("cache_perfumes", {}):
         print(f"[DEBUG] Cache hit: {nome}")
         cached = st.session_state["cache_perfumes"][cache_key]
@@ -373,13 +364,10 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
     # Evita re-buscar por texto e cair num hit diferente (ex: masculino vs feminino
     # com nome idêntico, onde o score de texto pode empatar ou inverter).
     if pid:
-        print("[DEBUG] Busca Algolia por ID")
         algolia = buscar_perfume_por_id(pid)
         if not algolia:
-            print("[DEBUG] Busca Algolia por nome")
             algolia = buscar_perfume_algolia(nome)
     else:
-        print("[DEBUG] Busca Algolia por nome")
         algolia = buscar_perfume_algolia(nome)
     frag_url   = algolia["url"]       if algolia else None
     image_url  = algolia["thumbnail"] if algolia else None
@@ -391,7 +379,6 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
 
     if frag_url:
         print(f"[DEBUG] Chamando scraper para: {frag_url}")
-        print("[DEBUG] Chamando scraper")
         perfume_oficial = scraper.get_perfume_data(frag_url)
         if perfume_oficial:
             # Imagem da página sobrescreve só se Algolia não trouxe
@@ -484,7 +471,6 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
         contexto_marca = f"\nNome oficial: {algolia['nome']}"
 
     # ── 6. Chamada à IA ───────────────────────────────────────────────────────
-    print("[DEBUG] Chamando IA")
     response = client.chat.completions.create(
         model="openai/gpt-oss-120b",
         messages=[
@@ -507,7 +493,6 @@ IMPORTANTE:
         temperature=0.1
     )
 
-    print("[DEBUG] IA respondeu")
     dados = extract_json(response.choices[0].message.content)
     dados = corrigir_nome(dados, nome)
     marca_scraper = (perfume_oficial or {}).get("brand")
@@ -535,7 +520,6 @@ IMPORTANTE:
     if "cache_perfumes" not in st.session_state:
         st.session_state["cache_perfumes"] = {}
     st.session_state["cache_perfumes"][cache_key] = dados
-    print("[DEBUG] Retornando dados")
     return dados
 
 
@@ -594,7 +578,6 @@ elif texto and len(texto.strip()) >= 2:
                 st.rerun()
 
 if query:
-    st.write(f"DEBUG query: {query}")
     with st.spinner("Buscando dados reais no Fragrantica..."):
         try:
             pid_selecionado = st.session_state.get("query_confirmada_id")
