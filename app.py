@@ -337,6 +337,16 @@ def ajustar_gourmand(profile: str, notas: dict) -> str:
     return profile
 
 
+def formatar_profile(profile: str) -> str:
+    """Deixa só a primeira letra maiúscula, resto minúsculo.
+    Ex: 'Amadeirado Especiado Quente' → 'Amadeirado especiado quente'
+    """
+    if not profile:
+        return profile
+    profile = profile.lower()
+    return profile[0].upper() + profile[1:]
+
+
 def buscar_perfume(nome: str, pid: str | None = None) -> dict:
     cache_key = f"{nome.strip().lower()}::{pid or ''}"
     if cache_key in st.session_state.get("cache_perfumes", {}):
@@ -494,6 +504,9 @@ IMPORTANTE:
     # Hardcodes: perfumes com identidade tão marcante que merecem override
     if "erba pura" in dados["name"].lower():
         dados["profile"] = "Oriental Frutado"
+
+    # Formata capitalização: só a primeira palavra com maiúscula
+    dados["profile"] = formatar_profile(dados["profile"])
 
     if algolia:
         dados["_rating"]         = algolia.get("rating")
