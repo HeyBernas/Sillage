@@ -578,6 +578,7 @@ elif texto and len(texto.strip()) >= 2:
                 st.rerun()
 
 if query:
+    st.write(f"DEBUG query: {query}")
     with st.spinner("Buscando dados reais no Fragrantica..."):
         try:
             pid_selecionado = st.session_state.get("query_confirmada_id")
