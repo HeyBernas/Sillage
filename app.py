@@ -444,6 +444,7 @@ with col_busca:
         placeholder="Ex: Sauvage, Tobacco Vanille, Malbec...",
         key="campo_busca",
         label_visibility="collapsed",
+        on_change=None,
     )
 with col_x:
     if query_confirmada:
