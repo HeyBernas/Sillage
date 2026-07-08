@@ -7,7 +7,7 @@ import requests
 from groq import Groq
 from bs4 import BeautifulSoup
 from config import SYSTEM_PROMPT, NOTAS_REAIS_TEMPLATE, NOTAS_NAO_ENCONTRADAS, JSON_FORMAT_PROMPT
-from scraper import FragranticaScraper, buscar_perfume_algolia, autocomplete_algolia, buscar_perfume_por_id
+from scraper import FragranticaScraper, buscar_perfume_algolia, autocomplete_algolia
 from PIL import Image
 
 
@@ -73,9 +73,16 @@ st.markdown("""
 /* Captions menores */
 .stCaptionContainer { font-size: 0.72rem !important; margin: 1px 0 !important; }
 
-/* Remove foco azul dos inputs */
-input:focus { border-color: transparent !important; box-shadow: none !important; outline: none !important; }
-[data-baseweb="input"]:focus-within { border-color: transparent !important; box-shadow: none !important; }
+/* Remove foco vermelho/azul feio dos inputs */
+input:focus,
+input:focus-visible,
+[data-baseweb="input"]:focus-within,
+[data-baseweb="base-input"]:focus-within,
+div[data-baseweb="input"] > div:focus-within {
+    border-color: #444 !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
 
 /* Botão X — sem borda, parece ícone */
 div[data-testid="stColumns"] div[data-testid="stVerticalBlock"]:last-child button {
@@ -266,89 +273,8 @@ def corrigir_nome(dados: dict, nome_busca: str) -> dict:
 
 
 
-def sao_opostos(termo1: str, termo2: str) -> bool:
-    """Detecta pares semanticamente contraditórios que não devem ser combinados."""
-    opostos = [
-        ("fresco", "quente"),
-        ("aquático", "especiado quente"),
-        ("aquático", "oriental"),
-    ]
-    t1, t2 = termo1.lower(), termo2.lower()
-    for a, b in opostos:
-        if (a in t1 and b in t2) or (b in t1 and a in t2):
-            return True
-    return False
-
-
-def montar_classification(classification: str | None, accords: list) -> str:
-    """Monta uma classificação enriquecida combinando classification + acordes.
-    Caso 1: classification com 2+ termos → usa até 2 termos + 1 acorde dominante
-            que ainda não esteja representado (ex: Club de Nuit "Oriental Amadeirado"
-            + Cítrico → "Oriental Amadeirado Cítrico"). Máx. 3 termos no total.
-    Caso 2: classification com 1 termo → acrescenta 1 acorde dominante diferente
-            e não-contraditório (máx. 2 termos no total).
-    Caso 3: sem classification → usa os 3 primeiros acordes.
-    """
-    termos = classification.strip().split() if classification else []
-
-    if len(termos) >= 2:
-        base = termos[:2]
-        for acorde in accords:
-            ja_representado = any(
-                acorde.lower() in t.lower() or t.lower() in acorde.lower() for t in base
-            )
-            eh_oposto = any(sao_opostos(t, acorde) for t in base)
-            if not ja_representado and not eh_oposto:
-                return " ".join(base + [acorde])
-        return " ".join(base)
-
-    if len(termos) == 1:
-        for acorde in accords:
-            if acorde.lower() != termos[0].lower() and not sao_opostos(termos[0], acorde):
-                return f"{termos[0]} {acorde}"
-        return termos[0]
-
-    return " ".join(accords[:3]) if accords else ""
-
-
-def eh_gourmand_por_notas(notas: dict) -> bool:
-    """Verifica se as notas reais contêm ingredientes gourmand de verdade
-    (comida/doce comestível como chocolate, caramelo, café), diferente de
-    baunilha sozinha, que não define Gourmand por si só.
-    """
-    ingredientes_gourmand = [
-        "chocolate", "caramelo", "caramel", "café", "coffee", "toffee", "mel", "honey",
-        "praliné", "praline", "biscoito", "cookie", "cacau", "cocoa",
-        "creme brulee", "crème brûlée", "rum", "amaretto", "toffee", "nutella",
-    ]
-    todas_notas = " ".join(
-        notas.get("top", []) + notas.get("heart", []) + notas.get("base", [])
-    ).lower()
-    return any(ing in todas_notas for ing in ingredientes_gourmand)
-
-
-def ajustar_gourmand(profile: str, notas: dict) -> str:
-    """Corrige 'Doce' para 'Gourmand' no profile quando as notas reais
-    confirmam ingredientes gourmand genuínos (não apenas baunilha).
-    """
-    if "doce" in profile.lower() and "gourmand" not in profile.lower():
-        if eh_gourmand_por_notas(notas):
-            return re.sub(r"[Dd]oce", "Gourmand", profile)
-    return profile
-
-
-def formatar_profile(profile: str) -> str:
-    """Deixa só a primeira letra maiúscula, resto minúsculo.
-    Ex: 'Amadeirado Especiado Quente' → 'Amadeirado especiado quente'
-    """
-    if not profile:
-        return profile
-    profile = profile.lower()
-    return profile[0].upper() + profile[1:]
-
-
-def buscar_perfume(nome: str, pid: str | None = None) -> dict:
-    cache_key = f"{nome.strip().lower()}::{pid or ''}"
+def buscar_perfume(nome: str) -> dict:
+    cache_key = nome.strip().lower()
     if cache_key in st.session_state.get("cache_perfumes", {}):
         print(f"[DEBUG] Cache hit: {nome}")
         cached = st.session_state["cache_perfumes"][cache_key]
@@ -360,18 +286,10 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
     scraper = FragranticaScraper()
 
     # ── 1. Algolia: slug + id + imagem ────────────────────────────────────────
-    # Se veio um ID exato (usuário clicou numa sugestão específica), busca por ele.
-    # Evita re-buscar por texto e cair num hit diferente (ex: masculino vs feminino
-    # com nome idêntico, onde o score de texto pode empatar ou inverter).
-    if pid:
-        algolia = buscar_perfume_por_id(pid)
-        if not algolia:
-            algolia = buscar_perfume_algolia(nome)
-    else:
-        algolia = buscar_perfume_algolia(nome)
+    algolia = buscar_perfume_algolia(nome)
     frag_url   = algolia["url"]       if algolia else None
     image_url  = algolia["thumbnail"] if algolia else None
-    print(f"[DEBUG] Algolia → url={frag_url} | img={image_url} | pid_usado={pid}")
+    print(f"[DEBUG] Algolia → url={frag_url} | img={image_url}")
 
     # ── 2. Scraping da página (notas, acordes, metadados) ────────────────────
     perfume_oficial = None
@@ -459,13 +377,8 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
     if fonte.get("brand"):          contexto_marca += f"\nMarca oficial: {fonte['brand']}"
     if fonte.get("name"):           contexto_marca += f"\nNome oficial: {fonte['name']}"
     if fonte.get("year"):           contexto_marca += f"\nAno: {fonte['year']}"
-    if fonte.get("accords"):
-        contexto_marca += f"\nAcordes principais (ordem de peso nas barrinhas do Fragrantica): {', '.join(fonte['accords'])}"
-    classification_enriquecida = montar_classification(
-        fonte.get("classification"), fonte.get("accords", [])
-    )
-    if classification_enriquecida:
-        contexto_marca += f"\nResumo oficial do Fragrantica (frase descritiva do perfume): {classification_enriquecida}"
+    if fonte.get("accords"):        contexto_marca += f"\nAcordes principais: {', '.join(fonte['accords'])}"
+    if fonte.get("classification"): contexto_marca += f"\nClassificação: {fonte['classification']}"
     # Nome da Algolia como fallback se o scraper não retornou
     if not contexto_marca and algolia and algolia.get("nome"):
         contexto_marca = f"\nNome oficial: {algolia['nome']}"
@@ -481,10 +394,7 @@ Contexto:
 {notas_contexto}
 
 IMPORTANTE:
-- Perfil olfativo: você recebeu duas fontes possíveis — os "Acordes principais" (peso das barrinhas) e o "Resumo oficial" (frase descritiva do site). Elas às vezes divergem porque medem coisas diferentes.
-  • Se o Resumo oficial contiver uma família olfativa clara e reconhecível (ex: "Woody Aquatic", "Amadeirado Aquático", "Oriental Spicy"), priorize-o como base do profile — ele é a classificação oficial resumida pelo próprio Fragrantica.
-  • Se o Resumo oficial estiver ausente, vazio, ou for genérico demais (ex: apenas cita a marca, sem indicar família olfativa), monte o profile combinando os Acordes principais mais dominantes.
-  • Em ambos os casos, escreva o profile em português, de forma natural (ex: "Amadeirado Aquático", não apenas liste acordes em sequência).
+- Perfil olfativo: Derive a família olfativa combinando os acordes MAIS DOMINANTES (ex: Oriental Amadeirado Especiado, não apenas liste acordes em sequência).
 - Use a marca fornecida no contexto.
 - Não altere o nome oficial.
 {JSON_FORMAT_PROMPT}
@@ -497,16 +407,6 @@ IMPORTANTE:
     dados = corrigir_nome(dados, nome)
     marca_scraper = (perfume_oficial or {}).get("brand")
     dados = corrigir_marca_e_nome(dados, marca_scraper)
-    
-    # ── Ajustes de profile pós-IA ──────────────────────────────────────────
-    dados["profile"] = ajustar_gourmand(dados["profile"], dados.get("notes", {}))
-
-    # Hardcodes: perfumes com identidade tão marcante que merecem override
-    if "erba pura" in dados["name"].lower():
-        dados["profile"] = "Oriental Frutado"
-
-    # Formata capitalização: só a primeira palavra com maiúscula
-    dados["profile"] = formatar_profile(dados["profile"])
 
     if algolia:
         dados["_rating"]         = algolia.get("rating")
@@ -530,6 +430,8 @@ st.write("Busque por qualquer perfume para ver sua pirâmide olfativa real.")
 
 if "query_confirmada" not in st.session_state:
     st.session_state["query_confirmada"] = None
+if "query_confirmada_id" not in st.session_state:
+    st.session_state["query_confirmada_id"] = None
 
 query_confirmada = st.session_state.get("query_confirmada")
 
@@ -547,13 +449,11 @@ with col_x:
     if query_confirmada:
         if st.button("✕", key="btn_limpar"):
             st.session_state["query_confirmada"] = None
-            st.session_state["query_confirmada_id"] = None
             st.rerun()
 
 # Apagar o campo limpa a busca
 if query_confirmada and not texto.strip():
     st.session_state["query_confirmada"] = None
-    st.session_state["query_confirmada_id"] = None
     st.rerun()
 
 query = None
@@ -574,14 +474,12 @@ elif texto and len(texto.strip()) >= 2:
             label = f"{nome}  —  {marca}" if marca else nome
             if st.button(label, key=f"sug_{s['id']}"):
                 st.session_state["query_confirmada"] = nome
-                st.session_state["query_confirmada_id"] = s.get("id")
                 st.rerun()
 
 if query:
     with st.spinner("Buscando dados reais no Fragrantica..."):
         try:
-            pid_selecionado = st.session_state.get("query_confirmada_id")
-            dados = buscar_perfume(query, pid=pid_selecionado)
+            dados = buscar_perfume(query)
             img_url = st.session_state.get("perfume_image")
             img_tag = f'<img src="{img_url}" style="width:180px;border-radius:6px;object-fit:contain">' if img_url else ""
 
