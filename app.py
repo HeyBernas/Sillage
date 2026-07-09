@@ -405,8 +405,6 @@ IMPORTANTE:
 
     dados = extract_json(response.choices[0].message.content)
         # ── Hardcodes pós-IA ──────────────────────────────────────────
-    if "nautica voyage" in dados.get("name", "").lower():
-        dados["profile"] = "Amadeirado aquático"
 
     dados = corrigir_nome(dados, nome)
     marca_scraper = (perfume_oficial or {}).get("brand")
