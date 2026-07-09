@@ -33,7 +33,7 @@ DICIONARIO_ACORDES = {
     "especiado quente": "Especiado Quente", "especiado fresco": "Especiado Fresco",
     "cítrico": "Cítrico", "aromático": "Aromático", "atalcado": "Atalcado",
     "gourmand": "Gourmand", "caramelo": "Caramelo", "lavanda": "Lavanda",
-    "aquático": "Aquático", "marinho": "Marinho", "frutal": "Frutal",
+    "aquático": "Aquático", "marinho": "Marinho", "frutado": "Frutado",
     "floral": "Floral", "verde": "Verde", "doce": "Doce",
 }
 
@@ -47,7 +47,7 @@ ACORDES_GENERICOS = {
     "aromático", "aromatic", "floral", "especiado", "spicy",
     "especiado quente", "warm spicy", "especiado fresco", "fresh spicy",
     "especiado suave", "soft spicy", "oriental/âmbar", "amber", "âmbar",
-    "doce", "sweet", "verde", "green", "frutal", "frutado", "fruity",
+    "doce", "sweet", "verde", "green", "frutado", "fruity",
     "terroso", "earthy", "gourmand", "musgoso", "mossy", "resinoso",
     "resinous", "conífera", "conifer", "tropical", "almiscarado", "musky",
     "animálico", "animalic", "fumado/defumado", "smoky", "balsâmico",
