@@ -368,10 +368,10 @@ class FragranticaScraper:
             classification = None
             regex_pt  = r"é um perfume\s+([\w\s/áéíóúâêîôûãõàèìòùäëïöü]+?)\s+(?:Masculino|Feminino|Unissex|Compartilhado)"
             regex_en1 = r"is a\s+([\w\s/]+?)\s+(?:fragrance|perfume)(?:\s+for\s+(?:men|women))?"
-            regex_en2 = r"([\w\s/]+)\s+fragrance"
+            regex_en2 = r"([\w\s/]+?)\s+fragrance"
             for p in soup.find_all("p"):
                 txt = p.get_text()
-                if "é um perfume" in txt or ("is a" in txt and "fragrance" in txt) or txt.strip().lower().endswith("fragrance") or txt.strip().lower().endswith("fragrância"):
+                if "é um perfume" in txt or ("is a" in txt and "fragrance" in txt) or txt.strip().lower().endswith("fragrance"):
                     m = re.search(regex_pt, txt, re.I)
                     if not m: m = re.search(regex_en1, txt, re.I)
                     if not m: m = re.search(regex_en2, txt.strip(), re.I)
