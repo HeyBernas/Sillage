@@ -7,6 +7,19 @@ import requests
 from groq import Groq
 from bs4 import BeautifulSoup
 from config import SYSTEM_PROMPT, NOTAS_REAIS_TEMPLATE, NOTAS_NAO_ENCONTRADAS, JSON_FORMAT_PROMPT
+# Dicionário de tradução de classification (mesmo do scraper)
+TRAD_CLASS = {
+    "woody aquatic": "Amadeirado Aquático", "woody": "Amadeirado",
+    "aquatic": "Aquático", "aromatic aquatic": "Aromático Aquático",
+    "fresh aquatic": "Fresco Aquático", "citrus aquatic": "Cítrico Aquático",
+    "floral aquatic": "Floral Aquático", "floral": "Floral",
+    "oriental": "Oriental", "oriental woody": "Oriental Amadeirado",
+    "fresh spicy": "Especiado Fresco", "warm spicy": "Especiado Quente",
+    "gourmand": "Gourmand", "citrus": "Cítrico", "aromatic": "Aromático",
+    "fruity": "Frutado", "chypre": "Chypre", "leather": "Couro",
+    "fougere": "Fougère",
+}
+
 from scraper import FragranticaScraper, buscar_perfume_algolia, autocomplete_algolia
 from PIL import Image
 
