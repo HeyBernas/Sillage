@@ -51,6 +51,7 @@ Ex:
 - Oakmoss -> Musgo de Carvalho
 - Tonka Bean -> Fava Tonka
 - Star Anise -> Anis Estrelado
+- Fougère -> Fougère
 - Spicy Notes -> Notas Especiadas
 - Chypre -> Chipre
 - Spicy -> Especiado
