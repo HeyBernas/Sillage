@@ -46,7 +46,7 @@ ACORDES_GENERICOS = {
     "salgado", "salty", "atalcado", "powdery", "amadeirado", "woody",
     "aromático", "aromatic", "floral", "especiado", "spicy",
     "especiado quente", "warm spicy", "especiado fresco", "fresh spicy",
-    "especiado suave", "soft spicy", "oriental",
+    "especiado suave", "soft spicy", "oriental", "ambarado",
     "doce", "sweet", "verde", "green", "frutal", "frutado", "fruity",
     "terroso", "earthy", "gourmand", "musgoso", "mossy", "resinoso",
     "resinous", "conífera", "conifer", "tropical", "almiscarado", "musky",
