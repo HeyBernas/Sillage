@@ -55,6 +55,7 @@ Ex:
 - Spicy Notes -> Notas Especiadas
 - Chypre -> Chipre
 - Spicy -> Especiado
+- Animalic -> Animálico
 - Vanilla -> Baunilha
 - Fruity -> Frutado
 - Fresh Spicy -> Fresco Especiado
