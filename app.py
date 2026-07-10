@@ -505,6 +505,14 @@ IMPORTANTE:
     if "erba pura" in dados["name"].lower():
         dados["profile"] = "Oriental Frutado"
 
+    if "secretions magnifiques" in dados["name"].lower():
+        dados["profile"] = "Por que diabos você pesquisaria esse perfume seu louco do caralho"
+        dados["notes"] = {
+            "top":   ["Bom senso"],
+            "heart": ["Ainda dá tempo de fechar essa aba"],
+            "base":  ["Arrependimento eterno"],
+        }
+
     # Formata capitalização: só a primeira palavra com maiúscula
     dados["profile"] = formatar_profile(dados["profile"])
 
