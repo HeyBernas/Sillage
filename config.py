@@ -54,6 +54,7 @@ Ex:
 - Fougère -> Fougère
 - Spicy Notes -> Notas Especiadas
 - Chypre -> Chipre
+- Labdanum -> Ládano
 - Spicy -> Especiado
 - Animalic -> Animálico
 - Vanilla -> Baunilha
