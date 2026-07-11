@@ -87,7 +87,7 @@ def autocomplete_algolia(query: str) -> list[dict]:
         "requests": [{
             "indexName": "fragrantica_perfumes",
             "query": query,
-            "params": "hitsPerPage=20&attributesToRetrieve=id,slug,thumbnail,naslov,dizajner",
+            "params": "hitsPerPage=50&attributesToRetrieve=id,slug,thumbnail,naslov,dizajner",
         }]
     }
     try:
