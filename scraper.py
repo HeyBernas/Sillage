@@ -54,6 +54,16 @@ ACORDES_GENERICOS = {
     "balsamic", "floral branco", "white floral", "herbal",
 }
 
+# Variantes/flankers comuns — usadas pra penalizar hits que não foram
+# pedidos explicitamente na busca (ex: "davidoff cool water" deve preferir
+# o original "Cool Water" sobre "Cool Water Deep" ou "Cool Water Night").
+VARIANTES = [
+    "for her", "for women", "pour femme", "for him", "pour homme",
+    "intense", "noir", "blue", "bleu", "gold", "sport", "aqua",
+    "extrait", "absolu", "privee", "privée", "exclusive", "collector",
+    "deep", "night", "summer", "winter", "platinum", "sky",
+]
+
 
 def filtrar_acordes_das_notas(notes: dict) -> dict:
     """Remove itens que são na verdade acordes genéricos (categorias amplas)
@@ -84,30 +94,39 @@ def autocomplete_algolia(query: str) -> list[dict]:
         resp = requests.post(ALGOLIA_URL, params=ALGOLIA_PARAMS, json=payload, timeout=5)
         resp.raise_for_status()
         hits = resp.json()["results"][0]["hits"]
-        
-        # Filtra hits por relevância
+
         query_lower = query.strip().lower()
         palavras_query = query_lower.split()
-        
+
         def score_sugestao(h):
-            naslov = h.get("naslov", "").lower()
+            naslov   = h.get("naslov", "").lower()
+            dizajner = h.get("dizajner", "").lower()
+            texto_completo = f"{naslov} {dizajner}"  # inclui marca no match
+
             hl = h.get("_highlightResult", {})
             naslov_ml = hl.get("naslov", {}).get("matchLevel", "none")
-            
+
             score = 0
             if naslov_ml == "full": score = 100
             elif naslov_ml == "partial": score = 50
             else: score = 10
-            
-            # Se tem 2+ palavras na busca e o hit contém todas, bonus
-            palavras_match = sum(1 for p in palavras_query if p in naslov)
+
+            # Match de palavras considera nome + marca (ex: "davidoff" bate
+            # na marca mesmo que não esteja no campo nome do perfume)
+            palavras_match = sum(1 for p in palavras_query if p in texto_completo)
             if len(palavras_query) >= 2 and palavras_match == len(palavras_query):
                 score += 30
-            
+
+            # Penaliza flankers/variantes não pedidas explicitamente
+            # (ex: prefere "Cool Water" original sobre "Cool Water Deep")
+            tem_variante = any(v in naslov and v not in query_lower for v in VARIANTES)
+            if tem_variante:
+                score -= 40
+
             return -score
-        
+
         hits.sort(key=score_sugestao)
-        
+
         sugestoes = []
         for h in hits[:8]:
             naslov   = h.get("naslov", "")
@@ -206,11 +225,6 @@ def buscar_perfume_algolia(nome: str) -> dict | None:
             print(f"[Algolia] Nenhum resultado para '{nome}'")
             return None
 
-        VARIANTES = [
-            "for her", "for women", "pour femme", "for him", "pour homme",
-            "intense", "noir", "blue", "bleu", "gold", "sport", "aqua",
-            "extrait", "absolu", "privee", "privée", "exclusive", "collector",
-        ]
         nome_lower = nome.lower()
 
         for i, h in enumerate(hits):
@@ -327,8 +341,6 @@ class FragranticaScraper:
                 if topo_m:  notes["top"]   = [n.strip() for n in re.split(r",| e | and ", topo_m.group(1))  if n.strip()]
                 if heart_m: notes["heart"] = [n.strip() for n in re.split(r",| e | and ", heart_m.group(1)) if n.strip()]
                 if base_m:  notes["base"]  = [n.strip() for n in re.split(r",| e | and ", base_m.group(1))  if n.strip()]
-                # Filtra acordes genéricos que vazaram pra dentro das notas
-                # (comum em perfumes recentes sem pirâmide de notas completa no Fragrantica)
                 notes = filtrar_acordes_das_notas(notes)
 
             # Fallback HTML pirâmide
