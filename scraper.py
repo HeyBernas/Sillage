@@ -20,7 +20,7 @@ DICIONARIO_ACORDES = {
     "warm spicy": "Especiado Quente", "fresh spicy": "Especiado Fresco",
     "soft spicy": "Especiado Suave", "citrus": "Cítrico", "aromatic": "Aromático",
     "powdery": "Atalcado", "vanilla": "Baunilha", "leather": "Couro",
-    "balsamic": "Balsâmico", "sweet": "Doce", "smoky": "Fumado/Defumado",
+    "balsamic": "Balsâmico", "sweet": "Doce", "smoky": "Defumado",
     "animalic": "Animálico", "patchouli": "Patchouli", "musky": "Almiscarado",
     "floral": "Floral", "aquatic": "Aquático", "green": "Verde", "fruity": "Frutado",
     "earthy": "Terroso", "gourmand": "Gourmand", "caramel": "Caramelo",
