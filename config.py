@@ -44,8 +44,11 @@ INSTRUÇÃO OBRIGATÓRIA:
 2. Mantenha cada nota em sua fase correta.
 3. Se o contexto acima tiver muitas notas, o JSON DEVE ser longo.
 4. Traduza termos técnicos para o português.
-5. Se não houver distinção entre notas de topo, notas de coração, e notas de base, e tudo estiver numa única linha, você não vai dividir também, vai só mostrar todas as notas juntas
-- Oakmoss -> Musgo de Carvalho
+5. Se TOPO e FUNDO estiverem vazios e só CORAÇÃO tiver notas, significa que o Fragrantica não divide este perfume em pirâmide formal. Nesse caso distribua as notas do CORAÇÃO entre topo, coração e fundo usando seu conhecimento técnico de cada ingrediente.
+NUNCA invente notas que não estejam na lista fornecida.
+
+Ex:
+- Oakmoss -> Musgo de carvalho
 - Tonka Bean -> Fava Tonka
 - Star Anise -> Anis Estrelado
 - Fougère -> Fougère
