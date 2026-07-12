@@ -108,10 +108,10 @@ div[data-testid="stColumns"] div[data-testid="stVerticalBlock"]:last-child butto
         margin-bottom: 0.8rem !important;
     }
 
-    /* Notas: 1 coluna em vez de 3 */
+    /* Notas: mantém 3 colunas mesmo no mobile, só aperta o gap */
     .notes-inline {
-        grid-template-columns: 1fr !important;
-        gap: 12px !important;
+        grid-template-columns: 1fr 1fr 1fr !important;
+        gap: 6px !important;
     }
 
     /* Fonte maior pra leitura no celular */
@@ -490,7 +490,7 @@ IMPORTANTE:
 {JSON_FORMAT_PROMPT}
 """}
         ],
-        temperature=0
+        temperature=0.1
     )
 
     dados = extract_json(response.choices[0].message.content)
