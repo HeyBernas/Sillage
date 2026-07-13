@@ -330,10 +330,7 @@ class FragranticaScraper:
             image_url = img_tag["src"] if img_tag else None
 
             # Notas via og:description
-            # Chave "unified" guarda notas sem divisão topo/coração/fundo,
-            # usada quando o Fragrantica não categoriza (perfumes com poucas
-            # notas cadastradas, tipo Essencial Sentir).
-            notes = {"top": [], "heart": [], "base": [], "unified": []}
+            notes = {"top": [], "heart": [], "base": []}
             og_desc = soup.find("meta", property="og:description")
             print(f"[Scraper] og:desc: {og_desc.get('content', '')[:300] if og_desc else 'NAO ENCONTRADO'}")
             if og_desc:
@@ -371,10 +368,7 @@ class FragranticaScraper:
                     notes["top"]  = extrair_notas_container(containers[0])
                     notes["base"] = extrair_notas_container(containers[1])
                 elif len(containers) == 1:
-                    # Perfume com poucas notas — Fragrantica não divide em
-                    # topo/coração/fundo. Guarda como lista única, sem inventar
-                    # divisão que a IA teria que "adivinhar" sem fundamento.
-                    notes["unified"] = extrair_notas_container(containers[0])
+                    notes["heart"] = extrair_notas_container(containers[0])
                 notes = filtrar_acordes_das_notas(notes)
                 print(f"[Scraper] Notas via HTML: {notes}")
 
