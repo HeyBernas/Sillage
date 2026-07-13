@@ -70,11 +70,6 @@ st.markdown("""
     line-height: 1.3;
 }
 
-/* Notas sem divisão (perfumes com poucas notas catalogadas) */
-.notes-single {
-    margin-top: 0.4rem;
-}
-
 /* Captions menores */
 .stCaptionContainer { font-size: 0.72rem !important; margin: 1px 0 !important; }
 
@@ -101,7 +96,7 @@ div[data-testid="stColumns"] div[data-testid="stVerticalBlock"]:last-child butto
 
 /* ── Responsivo mobile ── */
 @media (max-width: 640px) {
-    .stMainBlockContainer { padding: 1rem 0.25rem !important; }
+    .stMainBlockContainer { padding: 1rem 0.5rem !important; }
 
     /* Card: empilha foto em cima das infos */
     .perfume-card-inner {
@@ -327,7 +322,7 @@ def eh_gourmand_por_notas(notas: dict) -> bool:
         "creme brulee", "crème brûlée", "rum", "amaretto", "toffee", "nutella",
     ]
     todas_notas = " ".join(
-        notas.get("top", []) + notas.get("heart", []) + notas.get("base", []) + notas.get("unified", [])
+        notas.get("top", []) + notas.get("heart", []) + notas.get("base", [])
     ).lower()
     return any(ing in todas_notas for ing in ingredientes_gourmand)
 
@@ -350,32 +345,6 @@ def formatar_profile(profile: str) -> str:
         return profile
     profile = profile.lower()
     return profile[0].upper() + profile[1:]
-
-
-def tem_aquatico_na_fonte(classification: str | None, accords: list) -> bool:
-    """Verifica se 'aquático' aparece no classification bruto (PT ou EN,
-    ex: 'Woody Aquatic') ou nos acordes já traduzidos do scraper."""
-    if classification and "aquat" in classification.lower():
-        return True
-    if any("aquát" in a.lower() or "aquat" in a.lower() for a in accords):
-        return True
-    return False
-
-
-def garantir_aquatico(profile: str, tem_aquatico: bool) -> str:
-    """Se aquático aparece na fonte real (classification ou acordes) mas
-    não está representado no profile final da IA, adiciona ele
-    obrigatoriamente, respeitando o limite de 3 termos no total.
-    """
-    if not tem_aquatico:
-        return profile
-    if "aquát" in profile.lower():
-        return profile  # já está presente, nada a fazer
-    termos = profile.split()
-    if len(termos) >= 3:
-        termos = termos[:2]  # corta pra caber o Aquático dentro do limite
-    termos.append("Aquático")
-    return " ".join(termos)
 
 
 def buscar_perfume(nome: str, pid: str | None = None) -> dict:
@@ -521,7 +490,7 @@ IMPORTANTE:
 {JSON_FORMAT_PROMPT}
 """}
         ],
-        temperature=0
+        temperature=0.1
     )
 
     dados = extract_json(response.choices[0].message.content)
@@ -531,13 +500,6 @@ IMPORTANTE:
     
     # ── Ajustes de profile pós-IA ──────────────────────────────────────────
     dados["profile"] = ajustar_gourmand(dados["profile"], dados.get("notes", {}))
-
-    # Garante que 'Aquático' apareça sempre que estiver presente na fonte
-    # (classification ou acordes reais), independente do que a IA priorizou.
-    aquatico_presente = tem_aquatico_na_fonte(
-        fonte.get("classification"), fonte.get("accords", [])
-    )
-    dados["profile"] = garantir_aquatico(dados["profile"], aquatico_presente)
 
     # Hardcodes: perfumes com identidade tão marcante que merecem override
     if "erba pura" in dados["name"].lower():
@@ -549,7 +511,6 @@ IMPORTANTE:
             "top":   ["Bom senso"],
             "heart": ["Ainda dá tempo de fechar essa aba"],
             "base":  ["Arrependimento eterno"],
-            "unified": [],
         }
 
     # Formata capitalização: só a primeira palavra com maiúscula
@@ -638,7 +599,6 @@ if query:
             ])
 
             notas = dados["notes"]
-            unified_list = notas.get("unified", [])
             top_notes   = "<br>".join(notas.get("top",   []))
             heart_notes = "<br>".join(notas.get("heart", []))
             base_notes  = "<br>".join(notas.get("base",  []))
@@ -691,19 +651,9 @@ if query:
     <div class="perfume-brand">{dados["brand"]}</div>
     <span class="profile-badge">{dados["profile"]}</span>
 """
-            # Notas: lista única quando não há divisão topo/coração/fundo
-            # (perfumes com poucas notas catalogadas no Fragrantica), senão
-            # as 3 colunas normais.
-            if unified_list and not (notas.get("top") or notas.get("heart") or notas.get("base")):
-                unified_html = "<br>".join(unified_list)
-                notes_section = f"""
-    <div class="notes-single">
-      <div class="notes-inline-title">Notas</div>
-      <div class="notes-inline-item">{unified_html}</div>
-    </div>
-"""
-            else:
-                notes_section = f"""
+            card_bottom = f"""
+    {meta_html}
+    <div style="margin-bottom:6px">{tags_html}</div>
     <div class="notes-inline">
       <div>
         <div class="notes-inline-title">Topo</div>
@@ -718,12 +668,6 @@ if query:
         <div class="notes-inline-item">{base_notes}</div>
       </div>
     </div>
-"""
-
-            card_bottom = f"""
-    {meta_html}
-    <div style="margin-bottom:6px">{tags_html}</div>
-    {notes_section}
   </div>
 </div>
 """
