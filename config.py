@@ -56,6 +56,7 @@ Ex:
 - Chypre -> Chipre
 - Labdanum -> Ládano
 - Spicy -> Especiado
+- Mahonial -> Mahonial
 - Animalic -> Animálico
 - Vanilla -> Baunilha
 - Fruity -> Frutado
