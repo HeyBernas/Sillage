@@ -356,6 +356,27 @@ def profile_aquatico_do_classification(classification_raw: str | None, accords: 
     return " ".join(resultado[:3])
 
 
+def garantir_aquatico_por_acordes(profile: str, accords: list) -> str:
+    """Fallback quando o classification não menciona aquático: só
+    considera aquático se estiver entre os 3 primeiros acordes (peso
+    alto), evitando falso positivo tipo Malbec Noir (aquático em posição
+    baixa/irrelevante nas barrinhas). Cobre casos como Quasar Rush, que
+    é aquático de verdade mas o classification oficial é só "Fougere
+    Aromatic" sem menção a isso.
+    """
+    top3 = accords[:3]
+    tem_aquatico_top3 = any("aquát" in a.lower() or "aquat" in a.lower() for a in top3)
+    if not tem_aquatico_top3:
+        return profile
+    if "aquát" in profile.lower():
+        return profile
+    termos = profile.split()
+    if len(termos) >= 3:
+        termos = termos[:2]
+    termos.append("Aquático")
+    return " ".join(termos)
+
+
 def buscar_perfume(nome: str, pid: str | None = None) -> dict:
     cache_key = f"{nome.strip().lower()}::{pid or ''}"
     if cache_key in st.session_state.get("cache_perfumes", {}):
@@ -495,13 +516,16 @@ IMPORTANTE:
 
     dados["profile"] = ajustar_gourmand(dados["profile"], dados.get("notes", {}))
 
-    # Aquático obrigatório: só via classification oficial (não acordes soltos,
-    # que causavam falso positivo tipo Malbec Noir)
+    # Aquático obrigatório: prioridade 1 via classification oficial.
+    # Se não disparar, fallback: aquático entre os 3 primeiros acordes
+    # (peso alto), evitando falso positivo tipo Malbec Noir.
     profile_aquatico = profile_aquatico_do_classification(
         fonte.get("classification"), fonte.get("accords", [])
     )
     if profile_aquatico:
         dados["profile"] = profile_aquatico
+    else:
+        dados["profile"] = garantir_aquatico_por_acordes(dados["profile"], fonte.get("accords", []))
 
     if "erba pura" in dados["name"].lower():
         dados["profile"] = "Oriental Frutado"
