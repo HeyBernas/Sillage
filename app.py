@@ -291,6 +291,25 @@ def montar_classification(classification: str | None, accords: list) -> str:
     return " ".join(accords[:3]) if accords else ""
 
 
+def eh_gourmand_por_notas(notas: dict) -> bool:
+    ingredientes_gourmand = [
+        "chocolate", "caramelo", "caramel", "café", "coffee", "toffee", "mel", "honey",
+        "praliné", "praline", "biscoito", "cookie", "cacau", "cocoa",
+        "creme brulee", "crème brûlée", "rum", "amaretto", "toffee", "nutella",
+    ]
+    todas_notas = " ".join(
+        notas.get("top", []) + notas.get("heart", []) + notas.get("base", []) + notas.get("unified", [])
+    ).lower()
+    return any(ing in todas_notas for ing in ingredientes_gourmand)
+
+
+def ajustar_gourmand(profile: str, notas: dict) -> str:
+    if "doce" in profile.lower() and "gourmand" not in profile.lower():
+        if eh_gourmand_por_notas(notas):
+            return re.sub(r"[Dd]oce", "Gourmand", profile)
+    return profile
+
+
 def formatar_profile(profile: str) -> str:
     if not profile:
         return profile
@@ -495,6 +514,8 @@ IMPORTANTE:
     marca_scraper = (perfume_oficial or {}).get("brand")
     dados = corrigir_marca_e_nome(dados, marca_scraper)
 
+    dados["profile"] = ajustar_gourmand(dados["profile"], dados.get("notes", {}))
+
     # Aquático obrigatório: prioridade 1 via classification oficial.
     # Se não disparar, fallback: aquático entre os 3 primeiros acordes
     # (peso alto), evitando falso positivo tipo Malbec Noir.
@@ -644,6 +665,9 @@ if query:
                 + "</div>"
             ) if meta_parts else ""
 
+            # Notas: lista única (sem quebra de linha real na string, pra não
+            # confundir o parser de markdown do Streamlit) quando não há
+            # divisão topo/coração/fundo; senão as 3 colunas normais.
             if unified_list and not (notas.get("top") or notas.get("heart") or notas.get("base")):
                 unified_html = "<br>".join(unified_list)
                 notes_section = (
