@@ -310,6 +310,23 @@ def ajustar_gourmand(profile: str, notas: dict) -> str:
     return profile
 
 
+def garantir_gourmand_do_classification(profile: str, classification_raw: str | None) -> str:
+    """Se o classification oficial do Fragrantica contém 'gourmand' mas o
+    profile final não menciona isso (porque montar_classification só pega
+    os 2 primeiros termos do classification, então 'gourmand' pode ficar
+    de fora se vier em 3º lugar ou depois), garante que apareça.
+    """
+    if not classification_raw or "gourmand" not in classification_raw.lower():
+        return profile
+    if "gourmand" in profile.lower():
+        return profile
+    termos = profile.split()
+    if len(termos) >= 3:
+        termos = termos[:2]
+    termos.append("Gourmand")
+    return " ".join(termos)
+
+
 def formatar_profile(profile: str) -> str:
     if not profile:
         return profile
@@ -515,6 +532,7 @@ IMPORTANTE:
     dados = corrigir_marca_e_nome(dados, marca_scraper)
 
     dados["profile"] = ajustar_gourmand(dados["profile"], dados.get("notes", {}))
+    dados["profile"] = garantir_gourmand_do_classification(dados["profile"], fonte.get("classification"))
 
     # Aquático obrigatório: prioridade 1 via classification oficial.
     # Se não disparar, fallback: aquático entre os 3 primeiros acordes
@@ -665,9 +683,6 @@ if query:
                 + "</div>"
             ) if meta_parts else ""
 
-            # Notas: lista única (sem quebra de linha real na string, pra não
-            # confundir o parser de markdown do Streamlit) quando não há
-            # divisão topo/coração/fundo; senão as 3 colunas normais.
             if unified_list and not (notas.get("top") or notas.get("heart") or notas.get("base")):
                 unified_html = "<br>".join(unified_list)
                 notes_section = (
