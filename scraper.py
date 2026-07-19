@@ -83,17 +83,42 @@ def autocomplete_algolia(query: str) -> list[dict]:
     if not query or len(query.strip()) < 2:
         return []
 
+    palavras = query.strip().split()
+    # Segunda query sem a primeira palavra (marca): quando a linha de
+    # produtos tem muitas edições especiais (ex: Cool Water da Davidoff
+    # tem dezenas de "Coral Reef Edition", "Ice Fresh", etc), o Algolia
+    # pode não trazer o clássico entre os hits da busca completa. Buscar
+    # sem a marca aumenta muito a chance do nome exato aparecer com
+    # matchLevel=full.
+    query_sem_marca = " ".join(palavras[1:]) if len(palavras) > 1 else query
+
     payload = {
-        "requests": [{
-            "indexName": "fragrantica_perfumes",
-            "query": query,
-            "params": "hitsPerPage=50&attributesToRetrieve=id,slug,thumbnail,naslov,dizajner",
-        }]
+        "requests": [
+            {
+                "indexName": "fragrantica_perfumes",
+                "query": query,
+                "params": "hitsPerPage=50&attributesToRetrieve=id,slug,thumbnail,naslov,dizajner",
+            },
+            {
+                "indexName": "fragrantica_perfumes",
+                "query": query_sem_marca,
+                "params": "hitsPerPage=50&attributesToRetrieve=id,slug,thumbnail,naslov,dizajner",
+            },
+        ]
     }
     try:
         resp = requests.post(ALGOLIA_URL, params=ALGOLIA_PARAMS, json=payload, timeout=5)
         resp.raise_for_status()
-        hits = resp.json()["results"][0]["hits"]
+        resultados = resp.json()["results"]
+
+        vistos = set()
+        hits = []
+        for res in resultados:
+            for h in res.get("hits", []):
+                oid = h.get("objectID")
+                if oid not in vistos:
+                    vistos.add(oid)
+                    hits.append(h)
 
         query_lower = query.strip().lower()
         palavras_query = query_lower.split()
