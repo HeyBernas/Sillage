@@ -294,7 +294,7 @@ def montar_classification(classification: str | None, accords: list) -> str:
 def eh_gourmand_por_notas(notas: dict) -> bool:
     ingredientes_gourmand = [
         "chocolate", "caramelo", "caramel", "café", "coffee", "toffee", "mel", "honey",
-        "praliné", "praline", "biscoito", "cookie", "cacau", "cocoa",
+        "praliné", "praline", "Creme Brulée", "biscoito", "cookie", "cacau", "cocoa",
         "creme brulee", "crème brûlée", "rum", "amaretto", "toffee", "nutella",
     ]
     todas_notas = " ".join(
