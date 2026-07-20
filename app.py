@@ -291,26 +291,6 @@ def montar_classification(classification: str | None, accords: list) -> str:
     return " ".join(accords[:3]) if accords else ""
 
 
-def eh_gourmand_por_notas(notas: dict) -> bool:
-    ingredientes_gourmand = [
-        "chocolate", "caramelo", "caramel", "café", "coffee", "toffee", "mel", "honey", 
-        "praliné", "praline", "Creme Brulée", "Gourmand Accord", "Acorde Gourmand",
-        "biscoito", "cookie", "cacau", "cocoa",
-        "creme brulee", "crème brûlée", "rum", "amaretto", "toffee", "nutella",
-    ]
-    todas_notas = " ".join(
-        notas.get("top", []) + notas.get("heart", []) + notas.get("base", []) + notas.get("unified", [])
-    ).lower()
-    return any(ing in todas_notas for ing in ingredientes_gourmand)
-
-
-def ajustar_gourmand(profile: str, notas: dict) -> str:
-    if "doce" in profile.lower() and "gourmand" not in profile.lower():
-        if eh_gourmand_por_notas(notas):
-            return re.sub(r"[Dd]oce", "Gourmand", profile)
-    return profile
-
-
 def garantir_gourmand_do_classification(profile: str, classification_raw: str | None) -> str:
     """Se o classification oficial do Fragrantica contém 'gourmand' mas o
     profile final não menciona isso (porque montar_classification só pega
@@ -524,7 +504,7 @@ IMPORTANTE:
 {JSON_FORMAT_PROMPT}
 """}
         ],
-        temperature=0
+        temperature=0.1
     )
 
     dados = extract_json(response.choices[0].message.content)
@@ -532,7 +512,6 @@ IMPORTANTE:
     marca_scraper = (perfume_oficial or {}).get("brand")
     dados = corrigir_marca_e_nome(dados, marca_scraper)
 
-    dados["profile"] = ajustar_gourmand(dados["profile"], dados.get("notes", {}))
     dados["profile"] = garantir_gourmand_do_classification(dados["profile"], fonte.get("classification"))
 
     # Aquático obrigatório: prioridade 1 via classification oficial.
