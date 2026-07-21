@@ -504,7 +504,7 @@ IMPORTANTE:
 {JSON_FORMAT_PROMPT}
 """}
         ],
-        temperature=0
+        temperature=0.1
     )
 
     dados = extract_json(response.choices[0].message.content)
