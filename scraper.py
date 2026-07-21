@@ -142,6 +142,15 @@ def autocomplete_algolia(query: str) -> list[dict]:
             if len(palavras_query) >= 2 and palavras_match == len(palavras_query):
                 score += 30
 
+            # Bonus (não penalidade) quando a primeira palavra da busca bate
+            # com a marca real do hit — sobe o original sem derrubar outros.
+            # Ex: "creed aventus" dá +50 pro Creed Aventus real, sem
+            # penalizar "aventus" buscado sozinho.
+            if len(palavras_query) >= 2:
+                marca_pedida = palavras_query[0]
+                if marca_pedida in dizajner:
+                    score += 50
+
             # Penaliza flankers/variantes não pedidas explicitamente
             # (ex: prefere "Cool Water" original sobre "Cool Water Deep")
             tem_variante = any(v in naslov and v not in query_lower for v in VARIANTES)
