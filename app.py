@@ -330,7 +330,7 @@ def profile_aquatico_do_classification(classification_raw: str | None, accords: 
         "woody": "Amadeirado", "oriental": "Oriental", "floral": "Floral",
         "fresh": "Fresco", "spicy": "Especiado", "citrus": "Cítrico",
         "aromatic": "Aromático", "green": "Verde", "fruity": "Frutado",
-        "gourmand": "Gourmand", "chypre": "Chipre", "leather": "Couro",
+        "gourmand": "Gourmand", "chypre": "Chypre", "leather": "Couro",
         "aquatic": "Aquático", "amber": "Âmbar", "warm": "Quente",
         "soft": "Suave",
     }
@@ -359,7 +359,7 @@ def garantir_aquatico_por_acordes(profile: str, accords: list) -> str:
     considera aquático se estiver entre os 3 primeiros acordes (peso
     alto), evitando falso positivo tipo Malbec Noir (aquático em posição
     baixa/irrelevante nas barrinhas). Cobre casos como Quasar Rush, que
-    é aquático de verdade mas o classification oficial é só "Fougère
+    é aquático de verdade mas o classification oficial é só "Fougere
     Aromatic" sem menção a isso.
     """
     top3 = accords[:3]
@@ -485,6 +485,21 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
     if not contexto_marca and algolia and algolia.get("nome"):
         contexto_marca = f"\nNome oficial: {algolia['nome']}"
 
+    # Se não tem contexto mínimo (scraper falhou e Algolia não trouxe dados),
+    # não chama a IA — ela ia alucinar marca, notas e profile sem base real.
+    tem_dados_reais = bool(
+        perfume_oficial and (
+            perfume_oficial.get("accords") or
+            any(perfume_oficial.get("notes", {}).values()) or
+            perfume_oficial.get("classification")
+        )
+    )
+    if not tem_dados_reais:
+        raise ValueError(
+            "Não foi possível obter dados do Fragrantica para este perfume. "
+            "O site pode estar bloqueando temporariamente. Tente novamente em alguns segundos."
+        )
+
     response = client.chat.completions.create(
         model="openai/gpt-oss-120b",
         messages=[
@@ -500,4 +515,204 @@ IMPORTANTE:
   • Se o Resumo oficial estiver ausente, vazio, ou for genérico demais (ex: apenas cita a marca, sem indicar família olfativa), monte o profile combinando os Acordes principais mais dominantes.
   • Em ambos os casos, escreva o profile em português, de forma natural (ex: "Amadeirado Aquático", não apenas liste acordes em sequência).
 - Use a marca fornecida no contexto.
-- Não altere o nome ofic
+- Não altere o nome oficial.
+{JSON_FORMAT_PROMPT}
+"""}
+        ],
+        temperature=0.1
+    )
+
+    dados = extract_json(response.choices[0].message.content)
+    dados = corrigir_nome(dados, nome)
+    marca_scraper = (perfume_oficial or {}).get("brand")
+    dados = corrigir_marca_e_nome(dados, marca_scraper)
+
+    dados["profile"] = garantir_gourmand_do_classification(dados["profile"], fonte.get("classification"))
+
+    # Aquático obrigatório: prioridade 1 via classification oficial.
+    # Se não disparar, fallback: aquático entre os 3 primeiros acordes
+    # (peso alto), evitando falso positivo tipo Malbec Noir.
+    profile_aquatico = profile_aquatico_do_classification(
+        fonte.get("classification"), fonte.get("accords", [])
+    )
+    if profile_aquatico:
+        dados["profile"] = profile_aquatico
+    else:
+        dados["profile"] = garantir_aquatico_por_acordes(dados["profile"], fonte.get("accords", []))
+
+    if "erba pura" in dados["name"].lower():
+        dados["profile"] = "Oriental Frutado"
+
+    if "secretions magnifiques" in dados["name"].lower():
+        dados["profile"] = "Por que diabos você pesquisaria esse perfume seu louco do caralho"
+        dados["notes"] = {
+            "top":   ["Bom senso"],
+            "heart": ["Ainda dá tempo de fechar essa aba"],
+            "base":  ["Arrependimento eterno"],
+            "unified": [],
+        }
+
+    dados["profile"] = formatar_profile(dados["profile"])
+
+    if algolia:
+        dados["_rating"]         = algolia.get("rating")
+        dados["_rating_rounded"] = algolia.get("rating_rounded")
+        dados["_num_reviews"]    = algolia.get("num_reviews") or {}
+        dados["_godina"]         = algolia.get("godina")
+        dados["_spol"]           = algolia.get("spol") or ""
+    dados["_perfumers"] = (perfume_oficial or {}).get("perfumers", [])
+    dados["_image"] = image_url
+    dados["_origem"] = st.session_state.get("origem_notas")
+    if "cache_perfumes" not in st.session_state:
+        st.session_state["cache_perfumes"] = {}
+    st.session_state["cache_perfumes"][cache_key] = dados
+    return dados
+
+
+# ── UI ─────────────────────────────────────────────────────────────────────────
+
+st.title("✦ Sillage By Bernas")
+st.write("Busque por qualquer perfume para ver sua pirâmide olfativa real.")
+
+if "query_confirmada" not in st.session_state:
+    st.session_state["query_confirmada"] = None
+
+query_confirmada = st.session_state.get("query_confirmada")
+
+col_busca, col_x = st.columns([20, 1])
+with col_busca:
+    texto = st.text_input(
+        "Busca",
+        value=query_confirmada or "",
+        placeholder="Ex: Sauvage, Tobacco Vanille, Malbec...",
+        key="campo_busca",
+        label_visibility="collapsed",
+    )
+with col_x:
+    if query_confirmada:
+        if st.button("✕", key="btn_limpar"):
+            st.session_state["query_confirmada"] = None
+            st.session_state["query_confirmada_id"] = None
+            st.rerun()
+
+if query_confirmada and not texto.strip():
+    st.session_state["query_confirmada"] = None
+    st.session_state["query_confirmada_id"] = None
+    st.rerun()
+
+query = None
+
+if query_confirmada:
+    query = query_confirmada
+elif texto and len(texto.strip()) >= 2:
+    sugestoes = autocomplete_algolia(texto)
+    for s in sugestoes:
+        nome  = s.get("naslov", "")
+        marca = s.get("dizajner", "")
+        thumb = s.get("thumbnail", "")
+        cols = st.columns([1, 12])
+        with cols[0]:
+            if thumb:
+                st.image(thumb, width=38)
+        with cols[1]:
+            label = f"{nome}  —  {marca}" if marca else nome
+            if st.button(label, key=f"sug_{s['id']}"):
+                st.session_state["query_confirmada"] = nome
+                st.session_state["query_confirmada_id"] = s.get("id")
+                st.rerun()
+
+if query:
+    with st.spinner("Buscando dados reais no Fragrantica..."):
+        try:
+            pid_selecionado = st.session_state.get("query_confirmada_id")
+            dados = buscar_perfume(query, pid=pid_selecionado)
+            img_url = st.session_state.get("perfume_image")
+            img_tag = f'<img src="{img_url}" style="width:180px;border-radius:6px;object-fit:contain">' if img_url else ""
+
+            tags_html = "".join([
+                f'<span class="occ-tag">{t}</span>'
+                for t in dados.get("occasions", []) + dados.get("seasons", [])
+            ])
+
+            notas = dados["notes"]
+            unified_list = notas.get("unified", [])
+            top_notes   = "<br>".join(notas.get("top",   []))
+            heart_notes = "<br>".join(notas.get("heart", []))
+            base_notes  = "<br>".join(notas.get("base",  []))
+            origem = st.session_state.get("origem_notas", "")
+
+            _rating         = dados.get("_rating")
+            _rating_rounded = dados.get("_rating_rounded")
+            _num_reviews    = dados.get("_num_reviews") or {}
+            if _rating_rounded is not None:
+                _full  = int(_rating_rounded)
+                _half  = 1 if (_rating_rounded - _full) >= 0.5 else 0
+                _empty = 5 - _full - _half
+                _estrelas  = "★" * _full + ("½" if _half else "") + "☆" * _empty
+                _total     = sum(_num_reviews.values()) if isinstance(_num_reviews, dict) else 0
+                _total_str = f"{_total:,}".replace(",", ".") if _total else ""
+                _avs       = f"({_total_str} avaliações)" if _total_str else ""
+                estrelas_html = (
+                    f'<div style="margin:3px 0 6px">'
+                    f'<span style="color:#f0c040;font-size:0.9rem;letter-spacing:1px">{_estrelas}</span>'
+                    f'<span style="color:#888;font-size:0.75rem;margin-left:6px">{_rating:.1f}/5</span>'
+                    f'<span style="color:#555;font-size:0.65rem;margin-left:4px">{_avs}</span>'
+                    f'</div>'
+                )
+            else:
+                estrelas_html = ""
+
+            _godina    = dados.get("_godina")
+            _spol      = dados.get("_spol") or ""
+            _perfumers = dados.get("_perfumers") or []
+
+            meta_parts = []
+            if _spol:     meta_parts.append(_spol)
+            if _godina:   meta_parts.append(f"Lançamento: {_godina}")
+            if _perfumers:
+                label_p = "Perfumistas" if len(_perfumers) > 1 else "Perfumista"
+                meta_parts.append(f"{label_p}: {', '.join(_perfumers)}")
+            meta_html = (
+                "<div style='font-size:0.78rem;color:#F2FOEF;margin:4px 0 2px'>"
+                + "  ·  ".join(meta_parts)
+                + "</div>"
+            ) if meta_parts else ""
+
+            if unified_list and not (notas.get("top") or notas.get("heart") or notas.get("base")):
+                unified_html = "<br>".join(unified_list)
+                notes_section = (
+                    f'<div class="notes-single">'
+                    f'<div class="notes-inline-title">Notas</div>'
+                    f'<div class="notes-inline-item">{unified_html}</div>'
+                    f'</div>'
+                )
+            else:
+                notes_section = (
+                    f'<div class="notes-inline">'
+                    f'<div><div class="notes-inline-title">Topo</div><div class="notes-inline-item">{top_notes}</div></div>'
+                    f'<div><div class="notes-inline-title">Coração</div><div class="notes-inline-item">{heart_notes}</div></div>'
+                    f'<div><div class="notes-inline-title">Fundo</div><div class="notes-inline-item">{base_notes}</div></div>'
+                    f'</div>'
+                )
+
+            card_top = (
+                f'<div class="perfume-card-inner" style="display:flex;gap:16px;align-items:flex-start;margin-top:0.5rem">'
+                f'<div style="flex-shrink:0">{img_tag}</div>'
+                f'<div style="flex:1;min-width:0">'
+                f'<div class="perfume-name">{dados["name"]}</div>'
+                f'<div class="perfume-brand">{dados["brand"]}</div>'
+                f'<span class="profile-badge">{dados["profile"]}</span>'
+            )
+
+            card_bottom = (
+                f'{meta_html}'
+                f'<div style="margin-bottom:6px">{tags_html}</div>'
+                f'{notes_section}'
+                f'</div>'
+                f'</div>'
+            )
+
+            card_html = card_top + estrelas_html + card_bottom
+            st.markdown(card_html, unsafe_allow_html=True)
+        except Exception as e:
+            st.error(f"Erro ao processar: {e}")
