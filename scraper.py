@@ -11,7 +11,7 @@ HEADERS_FRAG = {
 ALGOLIA_URL = "https://fgvi612dfz-dsn.algolia.net/1/indexes/*/queries"
 ALGOLIA_PARAMS = {
     "x-algolia-agent": "Algolia for JavaScript (4.14.2); Browser (lite)",
-    "x-algolia-api-key": "NmNkN2Q4NWRiYTIwMTZjODhiZDEyNTI5YmE2ZGFhYjJlNTBiMTMwOWNlZDkwOTQ5MjUwYWI5ODNhOWMzY2ZkMnZhbGlkVW50aWw9MTc4NjM4NTIyOQ==",
+    "x-algolia-api-key": "ODFiNTUyMTIwMWNjYTg1ODJhZWUzOWUSODIwMWZjNTg0ODdlNTkzZmRmMTFhZjhkYWY5NmQ0YjFINTAyMjQzMnZhbGlkVW50aWw9MTc4NjM4ODk4OA==",
     "x-algolia-application-id": "FGVI612DFZ",
 }
 
@@ -175,9 +175,7 @@ def autocomplete_algolia(query: str) -> list[dict]:
                                "slug": slug, "thumbnail": thumb, "id": pid})
         return sugestoes
     except Exception as e:
-        import traceback
         print(f"[Autocomplete] Erro: {e}")
-        print(traceback.format_exc())
         return []
 
 
