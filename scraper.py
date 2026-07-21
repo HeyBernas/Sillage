@@ -10,9 +10,15 @@ HEADERS_FRAG = {
 
 ALGOLIA_URL = "https://fgvi612dfz-dsn.algolia.net/1/indexes/*/queries"
 ALGOLIA_PARAMS = {
-    "x-algolia-agent": "Algolia for JavaScript (4.14.2); Browser (lite)",
-    "x-algolia-api-key": "ODHjNWY5ZTE1NGFkYTYxNDA2OTc4YWMzZjAxOGMzMGE5M2YzZTljYmY4M2Q5YjNmYzM1YWFlZmJiMWYyNjg0ZHZhbGlkVW50aWw9MTc4NjM4OTQ4MA==",
+    "x-algolia-agent": "Algolia for JavaScript (4.26.0); Browser (lite); autocomplete-core (1.17.4); autocomplete-js (1.17.4)",
+    "x-algolia-api-key": "YTZmNDI0NmZmY2IxZTc2NjlkNmYxZTJkYzMwMTBkY2FiODU1YzEwM2Q3YmRmMDc4NmNjZjg4Zjc3OTNhYzNkOXZhbGlkVW50aWw9MTc4NjM5ODcxNw==",
     "x-algolia-application-id": "FGVI612DFZ",
+}
+
+ALGOLIA_HEADERS = {
+    "Content-Type": "application/json",
+    "Origin": "https://www.fragrantica.com",
+    "Referer": "https://www.fragrantica.com/",
 }
 
 DICIONARIO_ACORDES = {
@@ -109,7 +115,7 @@ def autocomplete_algolia(query: str) -> list[dict]:
         ]
     }
     try:
-        resp = requests.post(ALGOLIA_URL, params=ALGOLIA_PARAMS, json=payload, timeout=5)
+        resp = requests.post(ALGOLIA_URL, params=ALGOLIA_PARAMS, json=payload, headers=ALGOLIA_HEADERS, timeout=5)
         resp.raise_for_status()
         resultados = resp.json()["results"]
 
@@ -191,7 +197,7 @@ def buscar_perfume_por_id(pid: str) -> dict | None:
         }]
     }
     try:
-        resp = requests.post(ALGOLIA_URL, params=ALGOLIA_PARAMS, json=payload, timeout=8)
+        resp = requests.post(ALGOLIA_URL, params=ALGOLIA_PARAMS, json=payload, headers=ALGOLIA_HEADERS, timeout=8)
         resp.raise_for_status()
         hits = resp.json()["results"][0]["hits"]
         if not hits:
@@ -245,7 +251,7 @@ def buscar_perfume_algolia(nome: str) -> dict | None:
         ]
     }
     try:
-        resp = requests.post(ALGOLIA_URL, params=ALGOLIA_PARAMS, json=payload, timeout=8)
+        resp = requests.post(ALGOLIA_URL, params=ALGOLIA_PARAMS, json=payload, headers=ALGOLIA_HEADERS, timeout=8)
         resp.raise_for_status()
         resultados = resp.json()["results"]
         vistos = set()
