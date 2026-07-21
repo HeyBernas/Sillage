@@ -361,7 +361,6 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
         perfume_oficial = scraper.get_perfume_data(frag_url)
         # ── DEBUG: salva status do scraper pro caption na UI ──
         st.session_state["_debug_frag_url"] = frag_url
-        st.session_state["_debug_scraper_ok"] = perfume_oficial is not None
         if perfume_oficial:
             if not image_url and perfume_oficial.get("image"):
                 image_url = perfume_oficial["image"]
@@ -387,7 +386,6 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
                 print(f"[DEBUG] Erro HTML bruto: {e}")
     else:
         st.session_state["_debug_frag_url"] = None
-        st.session_state["_debug_scraper_ok"] = False
 
     st.session_state["perfume_image"] = image_url
 
@@ -429,6 +427,8 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
 
     if not notas_contexto:
         notas_contexto = NOTAS_NAO_ENCONTRADAS
+        if not perfume_oficial:
+            notas_contexto += "\n\nATENÇÃO: Fragrantica bloqueou o acesso. NÃO INVENTE notas. Deixe top, heart e base como listas VAZIAS []."
 
     st.session_state["origem_notas"] = origem_notas
 
