@@ -175,7 +175,9 @@ def autocomplete_algolia(query: str) -> list[dict]:
                                "slug": slug, "thumbnail": thumb, "id": pid})
         return sugestoes
     except Exception as e:
+        import traceback
         print(f"[Autocomplete] Erro: {e}")
+        print(traceback.format_exc())
         return []
 
 
