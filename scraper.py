@@ -62,6 +62,8 @@ VARIANTES = [
     "intense", "noir", "blue", "bleu", "gold", "sport", "aqua",
     "extrait", "absolu", "privee", "privée", "exclusive", "collector",
     "deep", "night", "summer", "winter", "platinum", "sky",
+    "edition", "reef", "geographic", "pristine", "seas", "dive",
+    "caribbean", "ice",
 ]
 
 
