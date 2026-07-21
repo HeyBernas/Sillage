@@ -359,7 +359,7 @@ def garantir_aquatico_por_acordes(profile: str, accords: list) -> str:
     considera aquático se estiver entre os 3 primeiros acordes (peso
     alto), evitando falso positivo tipo Malbec Noir (aquático em posição
     baixa/irrelevante nas barrinhas). Cobre casos como Quasar Rush, que
-    é aquático de verdade mas o classification oficial é só "Fougere
+    é aquático de verdade mas o classification oficial é só "Fougère
     Aromatic" sem menção a isso.
     """
     top3 = accords[:3]
