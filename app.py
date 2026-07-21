@@ -330,7 +330,7 @@ def profile_aquatico_do_classification(classification_raw: str | None, accords: 
         "woody": "Amadeirado", "oriental": "Oriental", "floral": "Floral",
         "fresh": "Fresco", "spicy": "Especiado", "citrus": "Cítrico",
         "aromatic": "Aromático", "green": "Verde", "fruity": "Frutado",
-        "gourmand": "Gourmand", "chypre": "Chypre", "leather": "Couro",
+        "gourmand": "Gourmand", "chypre": "Chipre", "leather": "Couro",
         "aquatic": "Aquático", "amber": "Âmbar", "warm": "Quente",
         "soft": "Suave",
     }
