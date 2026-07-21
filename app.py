@@ -611,6 +611,7 @@ if query:
         try:
             pid_selecionado = st.session_state.get("query_confirmada_id")
             dados = buscar_perfume(query, pid=pid_selecionado)
+            st.caption(f"DEBUG: origem={st.session_state.get('origem_notas')} | url={st.session_state.get('perfume_image', '')[:50]}")
             img_url = st.session_state.get("perfume_image")
             img_tag = f'<img src="{img_url}" style="width:180px;border-radius:6px;object-fit:contain">' if img_url else ""
 
