@@ -10,11 +10,9 @@ from config import SYSTEM_PROMPT, NOTAS_REAIS_TEMPLATE, NOTAS_NAO_ENCONTRADAS, J
 from scraper import FragranticaScraper, buscar_perfume_algolia, autocomplete_algolia, buscar_perfume_por_id
 from PIL import Image
 
-
 st.set_page_config(
     page_title="Sillage By Bernas",
     page_icon=Image.open("images/favicon.png"),
-
     layout="centered"
 )
 
@@ -23,11 +21,9 @@ st.markdown("""
 <style>
 /* Layout geral */
 .stMainBlockContainer { padding-top: 0.5rem !important; max-width: 860px !important; }
-
 /* Card do perfume */
 .perfume-name  { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.1rem; line-height: 1.2; }
 .perfume-brand { color: #888; font-size: 0.82rem; margin-bottom: 0.35rem; }
-
 .profile-badge {
     display: inline-block;
     background: #e8f0fe;
@@ -37,7 +33,6 @@ st.markdown("""
     font-size: 0.75rem;
     margin-bottom: 0.4rem;
 }
-
 /* Tags ocasião/estação */
 .occ-tag {
     display: inline-block;
@@ -48,7 +43,6 @@ st.markdown("""
     margin: 2px;
     color: #ccc;
 }
-
 /* Pirâmide de notas */
 .notes-inline {
     margin-top: 0.4rem;
@@ -69,17 +63,13 @@ st.markdown("""
     color: #bbb;
     line-height: 1.3;
 }
-
 /* Notas sem divisão (perfumes com poucas notas catalogadas) */
 .notes-single { margin-top: 0.4rem; }
-
 /* Captions menores */
 .stCaptionContainer { font-size: 0.72rem !important; margin: 1px 0 !important; }
-
 /* Remove foco azul dos inputs */
 input:focus { border-color: transparent !important; box-shadow: none !important; outline: none !important; }
 [data-baseweb="input"]:focus-within { border-color: transparent !important; box-shadow: none !important; }
-
 /* Botão X — sem borda, parece ícone */
 div[data-testid="stColumns"] div[data-testid="stVerticalBlock"]:last-child button {
     background: transparent !important;
@@ -96,12 +86,9 @@ div[data-testid="stColumns"] div[data-testid="stVerticalBlock"]:last-child butto
     color: #ccc !important;
     background: transparent !important;
 }
-
 /* ── Responsivo mobile ── */
 @media (max-width: 640px) {
     .stMainBlockContainer { padding: 1rem 0.5rem !important; }
-
-    /* Card: empilha foto em cima das infos */
     .perfume-card-inner {
         flex-direction: column !important;
         align-items: center !important;
@@ -110,18 +97,12 @@ div[data-testid="stColumns"] div[data-testid="stVerticalBlock"]:last-child butto
         width: 140px !important;
         margin-bottom: 0.8rem !important;
     }
-
-    /* Notas: mantém 3 colunas mesmo no mobile, só aperta o gap */
     .notes-inline {
         grid-template-columns: 1fr 1fr 1fr !important;
         gap: 6px !important;
     }
-
-    /* Fonte maior pra leitura no celular */
     .perfume-name  { font-size: 1.1rem !important; }
     .notes-inline-item { font-size: 0.78rem !important; }
-
-    /* Tags quebram linha melhor */
     .occ-tag { font-size: 0.68rem !important; }
 }
 </style>
@@ -206,11 +187,9 @@ def extrair_metadados_do_html(html: str) -> dict:
         title_tag = soup.find("title")
         if title_tag:
             title_text = title_tag.get_text()
-            print(f"[DEBUG] Title da página: {title_text}")
             for conc in ["Eau de Parfum", "Eau de Toilette", "Eau de Cologne", "Parfum", "Extrait de Parfum", "Eau Fraîche"]:
                 if conc.lower() in title_text.lower():
                     resultado["concentration"] = conc
-                    print(f"[DEBUG] Concentração encontrada no title: {conc}")
                     break
         accord_divs = soup.find_all("div", class_=re.compile(r"accord-box|main-accord|accord-bar", re.I))
         for div in accord_divs:
@@ -292,11 +271,6 @@ def montar_classification(classification: str | None, accords: list) -> str:
 
 
 def garantir_gourmand_do_classification(profile: str, classification_raw: str | None) -> str:
-    """Se o classification oficial do Fragrantica contém 'gourmand' mas o
-    profile final não menciona isso (porque montar_classification só pega
-    os 2 primeiros termos do classification, então 'gourmand' pode ficar
-    de fora se vier em 3º lugar ou depois), garante que apareça.
-    """
     if not classification_raw or "gourmand" not in classification_raw.lower():
         return profile
     if "gourmand" in profile.lower():
@@ -316,16 +290,8 @@ def formatar_profile(profile: str) -> str:
 
 
 def profile_aquatico_do_classification(classification_raw: str | None, accords: list) -> str | None:
-    """Se o classification BRUTO (a frase oficial do Fragrantica, não os
-    acordes soltos que podem ter peso baixo) contém 'aquatic'/'aquático',
-    monta o profile como Aquático + resto do classification + 1 acorde
-    diferente. Retorna None se não for esse caso — evita falsos positivos
-    tipo Malbec Noir, que tem Aquático como acorde secundário de peso baixo
-    mas não é um perfume aquático de verdade.
-    """
     if not classification_raw or "aquat" not in classification_raw.lower():
         return None
-
     trad_simples = {
         "woody": "Amadeirado", "oriental": "Oriental", "floral": "Floral",
         "fresh": "Fresco", "spicy": "Especiado", "citrus": "Cítrico",
@@ -342,26 +308,16 @@ def profile_aquatico_do_classification(classification_raw: str | None, accords: 
         traduzido = trad_simples.get(p, p.capitalize())
         if traduzido not in resto:
             resto.append(traduzido)
-
     resultado = ["Aquático"] + resto[:1]
-
     for acorde in accords:
         ja_tem = any(acorde.lower() == r.lower() for r in resultado)
         if not ja_tem:
             resultado.append(acorde)
             break
-
     return " ".join(resultado[:3])
 
 
 def garantir_aquatico_por_acordes(profile: str, accords: list) -> str:
-    """Fallback quando o classification não menciona aquático: só
-    considera aquático se estiver entre os 3 primeiros acordes (peso
-    alto), evitando falso positivo tipo Malbec Noir (aquático em posição
-    baixa/irrelevante nas barrinhas). Cobre casos como Quasar Rush, que
-    é aquático de verdade mas o classification oficial é só "Fougère
-    Aromatic" sem menção a isso.
-    """
     top3 = accords[:3]
     tem_aquatico_top3 = any("aquát" in a.lower() or "aquat" in a.lower() for a in top3)
     if not tem_aquatico_top3:
@@ -393,8 +349,8 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
             algolia = buscar_perfume_algolia(nome)
     else:
         algolia = buscar_perfume_algolia(nome)
-    frag_url   = algolia["url"]       if algolia else None
-    image_url  = algolia["thumbnail"] if algolia else None
+    frag_url  = algolia["url"]       if algolia else None
+    image_url = algolia["thumbnail"] if algolia else None
     print(f"[DEBUG] Algolia → url={frag_url} | img={image_url} | pid_usado={pid}")
 
     perfume_oficial = None
@@ -403,6 +359,9 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
     if frag_url:
         print(f"[DEBUG] Chamando scraper para: {frag_url}")
         perfume_oficial = scraper.get_perfume_data(frag_url)
+        # ── DEBUG: salva status do scraper pro caption na UI ──
+        st.session_state["_debug_frag_url"] = frag_url
+        st.session_state["_debug_scraper_ok"] = perfume_oficial is not None
         if perfume_oficial:
             if not image_url and perfume_oficial.get("image"):
                 image_url = perfume_oficial["image"]
@@ -413,9 +372,9 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
                     "Accept-Language": "pt-BR,pt;q=0.9",
                     "Referer": "https://www.google.com/"
                 })
+                st.session_state["_debug_status"] = page.status_code
                 if page.status_code == 200:
                     html_content = page.text
-                    print(f"[DEBUG] HTML bruto obtido: {len(html_content)} chars")
                     if not image_url:
                         soup_img = BeautifulSoup(html_content, "html.parser")
                         img_tag = soup_img.find("img", {"itemprop": "image"})
@@ -424,14 +383,18 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
                 else:
                     print(f"[DEBUG] Fragrantica bloqueou: {page.status_code}")
             except Exception as e:
+                st.session_state["_debug_status"] = str(e)
                 print(f"[DEBUG] Erro HTML bruto: {e}")
+    else:
+        st.session_state["_debug_frag_url"] = None
+        st.session_state["_debug_scraper_ok"] = False
 
     st.session_state["perfume_image"] = image_url
 
     html_para_meta = html_content
     metadados_html = extrair_metadados_do_html(html_para_meta) if html_para_meta else {}
 
-    origem_notas  = "IA (Conhecimento Prévio)"
+    origem_notas   = "IA (Conhecimento Prévio)"
     notas_contexto = ""
 
     if perfume_oficial and perfume_oficial.get("notes") and any(perfume_oficial["notes"].values()):
@@ -452,7 +415,6 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
             if page.status_code == 200:
                 html_content = page.text
                 og = BeautifulSoup(html_content, "html.parser").find("meta", property="og:description")
-                print(f"[DEBUG] og:description: {og.get('content', '')[:400] if og else 'NAO ENCONTRADO'}")
                 notas_reais = extrair_notas_do_html(html_content)
                 if notas_reais and any(notas_reais.values()):
                     origem_notas = "Fragrantica (Dados Reais)"
@@ -472,9 +434,9 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
 
     contexto_marca = ""
     fonte = perfume_oficial or {}
-    if fonte.get("brand"):          contexto_marca += f"\nMarca oficial: {fonte['brand']}"
-    if fonte.get("name"):           contexto_marca += f"\nNome oficial: {fonte['name']}"
-    if fonte.get("year"):           contexto_marca += f"\nAno: {fonte['year']}"
+    if fonte.get("brand"):   contexto_marca += f"\nMarca oficial: {fonte['brand']}"
+    if fonte.get("name"):    contexto_marca += f"\nNome oficial: {fonte['name']}"
+    if fonte.get("year"):    contexto_marca += f"\nAno: {fonte['year']}"
     if fonte.get("accords"):
         contexto_marca += f"\nAcordes principais (ordem de peso nas barrinhas do Fragrantica): {', '.join(fonte['accords'])}"
     classification_enriquecida = montar_classification(
@@ -513,10 +475,6 @@ IMPORTANTE:
     dados = corrigir_marca_e_nome(dados, marca_scraper)
 
     dados["profile"] = garantir_gourmand_do_classification(dados["profile"], fonte.get("classification"))
-
-    # Aquático obrigatório: prioridade 1 via classification oficial.
-    # Se não disparar, fallback: aquático entre os 3 primeiros acordes
-    # (peso alto), evitando falso positivo tipo Malbec Noir.
     profile_aquatico = profile_aquatico_do_classification(
         fonte.get("classification"), fonte.get("accords", [])
     )
@@ -546,7 +504,7 @@ IMPORTANTE:
         dados["_godina"]         = algolia.get("godina")
         dados["_spol"]           = algolia.get("spol") or ""
     dados["_perfumers"] = (perfume_oficial or {}).get("perfumers", [])
-    dados["_image"] = image_url
+    dados["_image"]  = image_url
     dados["_origem"] = st.session_state.get("origem_notas")
     if "cache_perfumes" not in st.session_state:
         st.session_state["cache_perfumes"] = {}
@@ -611,7 +569,14 @@ if query:
         try:
             pid_selecionado = st.session_state.get("query_confirmada_id")
             dados = buscar_perfume(query, pid=pid_selecionado)
-            st.caption(f"DEBUG: origem={st.session_state.get('origem_notas')} | url={st.session_state.get('perfume_image', '')[:50]}")
+
+            # ── DEBUG temporário ──
+            st.caption(
+                f"DEBUG: scraper_ok={st.session_state.get('_debug_scraper_ok')} | "
+                f"status={st.session_state.get('_debug_status', 'N/A')} | "
+                f"url={str(st.session_state.get('_debug_frag_url', ''))[-40:]}"
+            )
+
             img_url = st.session_state.get("perfume_image")
             img_tag = f'<img src="{img_url}" style="width:180px;border-radius:6px;object-fit:contain">' if img_url else ""
 
@@ -625,7 +590,6 @@ if query:
             top_notes   = "<br>".join(notas.get("top",   []))
             heart_notes = "<br>".join(notas.get("heart", []))
             base_notes  = "<br>".join(notas.get("base",  []))
-            origem = st.session_state.get("origem_notas", "")
 
             _rating         = dados.get("_rating")
             _rating_rounded = dados.get("_rating_rounded")
