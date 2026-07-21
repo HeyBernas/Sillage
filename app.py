@@ -330,7 +330,7 @@ def profile_aquatico_do_classification(classification_raw: str | None, accords: 
         "woody": "Amadeirado", "oriental": "Oriental", "floral": "Floral",
         "fresh": "Fresco", "spicy": "Especiado", "citrus": "Cítrico",
         "aromatic": "Aromático", "green": "Verde", "fruity": "Frutado",
-        "gourmand": "Gourmand", "chypre": "Chypre", "leather": "Couro",
+        "gourmand": "Gourmand", "chypre": "Chipre", "leather": "Couro",
         "aquatic": "Aquático", "amber": "Âmbar", "warm": "Quente",
         "soft": "Suave",
     }
@@ -359,7 +359,7 @@ def garantir_aquatico_por_acordes(profile: str, accords: list) -> str:
     considera aquático se estiver entre os 3 primeiros acordes (peso
     alto), evitando falso positivo tipo Malbec Noir (aquático em posição
     baixa/irrelevante nas barrinhas). Cobre casos como Quasar Rush, que
-    é aquático de verdade mas o classification oficial é só "Fougere
+    é aquático de verdade mas o classification oficial é só "Fougère
     Aromatic" sem menção a isso.
     """
     top3 = accords[:3]
@@ -485,21 +485,6 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
     if not contexto_marca and algolia and algolia.get("nome"):
         contexto_marca = f"\nNome oficial: {algolia['nome']}"
 
-    # Se não tem contexto mínimo (scraper falhou e Algolia não trouxe dados),
-    # não chama a IA — ela ia alucinar marca, notas e profile sem base real.
-    tem_dados_reais = bool(
-        perfume_oficial and (
-            perfume_oficial.get("accords") or
-            any(perfume_oficial.get("notes", {}).values()) or
-            perfume_oficial.get("classification")
-        )
-    )
-    if not tem_dados_reais:
-        raise ValueError(
-            "Não foi possível obter dados do Fragrantica para este perfume. "
-            "O site pode estar bloqueando temporariamente. Tente novamente em alguns segundos."
-        )
-
     response = client.chat.completions.create(
         model="openai/gpt-oss-120b",
         messages=[
@@ -519,7 +504,7 @@ IMPORTANTE:
 {JSON_FORMAT_PROMPT}
 """}
         ],
-        temperature=0.1
+        temperature=0
     )
 
     dados = extract_json(response.choices[0].message.content)
