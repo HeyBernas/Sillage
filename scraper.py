@@ -458,7 +458,7 @@ class FragranticaScraper:
             if not perfumers:
                 for p_tag in soup.find_all("p"):
                     txt = p_tag.get_text()
-                    m = re.search(r"O perfumista(?:s)? que assina(?:m)? esta fragrância (?:é|são):?\s+(.+?)\.", txt, re.I)
+                    m = re.search(r"[Oo]s? perfumistas? que assinam? esta fragrância (?:é|são):?\s+(.+?)\.", txt, re.I)
                     if not m:
                         m = re.search(r"The perfumer(?:s)? behind this fragrance (?:is|are):?\s+(.+?)\.", txt, re.I)
                     if m:
