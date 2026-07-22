@@ -169,11 +169,10 @@ def extrair_notas_do_html(html: str) -> dict | None:
                             clean = item.strip()
                             if 2 < len(clean) < 40 and clean not in result[cat]:
                                 result[cat].append(clean)
-        print(f"[DEBUG] Notas extraídas do HTML: {result}")
         if any(result.values()):
             return result
     except Exception as e:
-        print(f"[DEBUG] Erro no parsing de notas: {e}")
+        pass
     return None
 
 
@@ -198,7 +197,6 @@ def extrair_metadados_do_html(html: str) -> dict:
                 resultado["accords"].append(name)
         return resultado
     except Exception as e:
-        print(f"[DEBUG] Erro ao extrair metadados: {e}")
         return {}
 
 
@@ -334,7 +332,6 @@ def garantir_aquatico_por_acordes(profile: str, accords: list) -> str:
 def buscar_perfume(nome: str, pid: str | None = None) -> dict:
     cache_key = f"{nome.strip().lower()}::{pid or ''}"
     if cache_key in st.session_state.get("cache_perfumes", {}):
-        print(f"[DEBUG] Cache hit: {nome}")
         cached = st.session_state["cache_perfumes"][cache_key]
         st.session_state["perfume_image"] = cached.get("_image")
         st.session_state["origem_notas"] = cached.get("_origem")
@@ -351,44 +348,12 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
         algolia = buscar_perfume_algolia(nome)
     frag_url  = algolia["url"]       if algolia else None
     image_url = algolia["thumbnail"] if algolia else None
-    print(f"[DEBUG] Algolia → url={frag_url} | img={image_url} | pid_usado={pid}")
 
     perfume_oficial = None
     html_content    = None
 
     if frag_url:
-        print(f"[DEBUG] Chamando scraper para: {frag_url}")
         perfume_oficial = scraper.get_perfume_data(frag_url)
-        # ── DEBUG: salva status do scraper pro caption na UI ──
-        st.session_state["_debug_frag_url"] = frag_url
-        st.session_state["_debug_scraper_ok"] = perfume_oficial is not None
-        if perfume_oficial:
-            if not image_url and perfume_oficial.get("image"):
-                image_url = perfume_oficial["image"]
-        else:
-            try:
-                page = requests.get(frag_url, timeout=12, headers={
-                    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-                    "Accept-Language": "pt-BR,pt;q=0.9",
-                    "Referer": "https://www.google.com/"
-                })
-                st.session_state["_debug_status"] = page.status_code
-                if page.status_code == 200:
-                    html_content = page.text
-                    if not image_url:
-                        soup_img = BeautifulSoup(html_content, "html.parser")
-                        img_tag = soup_img.find("img", {"itemprop": "image"})
-                        if img_tag:
-                            image_url = img_tag.get("src")
-                else:
-                    print(f"[DEBUG] Fragrantica bloqueou: {page.status_code}")
-            except Exception as e:
-                st.session_state["_debug_status"] = str(e)
-                print(f"[DEBUG] Erro HTML bruto: {e}")
-    else:
-        st.session_state["_debug_frag_url"] = None
-        st.session_state["_debug_scraper_ok"] = False
-
     st.session_state["perfume_image"] = image_url
 
     html_para_meta = html_content
@@ -425,7 +390,7 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
                     )
                     html_para_meta = html_content
         except Exception as e:
-            print(f"[DEBUG] Erro fallback HTML: {e}")
+            pass
 
     if not notas_contexto:
         notas_contexto = NOTAS_NAO_ENCONTRADAS
@@ -565,11 +530,11 @@ elif texto and len(texto.strip()) >= 2:
                 st.rerun()
 
 if query:
-    
     with st.spinner("Buscando dados reais no Fragrantica..."):
         try:
             pid_selecionado = st.session_state.get("query_confirmada_id")
             dados = buscar_perfume(query, pid=pid_selecionado)
+
             img_url = st.session_state.get("perfume_image")
             img_tag = f'<img src="{img_url}" style="width:180px;border-radius:6px;object-fit:contain">' if img_url else ""
 
