@@ -1,6 +1,7 @@
 import requests
 from bs4 import BeautifulSoup
 import re
+import urllib.parse
 
 HEADERS_FRAG = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
@@ -49,7 +50,8 @@ DICIONARIO_ACORDES = {
     "cítrico": "Cítrico", "aromático": "Aromático", "atalcado": "Atalcado",
     "gourmand": "Gourmand", "caramelo": "Caramelo", "lavanda": "Lavanda",
     "aquático": "Aquático", "marinho": "Marinho", "frutal": "Frutal",
-    "floral": "Floral", "verde": "Verde", "doce": "Doce",
+    "floral": "Floral", "verde": "Verde", "doce": "Doce", "fresco especiado": "Especiado Fresco",
+    "especiado suave": "Especiado Suave", "almíscarado": "Almiscarado",
 }
 
 ACORDES_GENERICOS = {
@@ -85,10 +87,8 @@ def filtrar_acordes_das_notas(notes: dict) -> dict:
 def autocomplete_algolia(query: str) -> list[dict]:
     if not query or len(query.strip()) < 2:
         return []
-
     palavras = query.strip().split()
     query_sem_marca = " ".join(palavras[1:]) if len(palavras) > 1 else query
-
     payload = {
         "requests": [
             {
@@ -107,7 +107,6 @@ def autocomplete_algolia(query: str) -> list[dict]:
         resp = requests.post(ALGOLIA_URL, params=ALGOLIA_PARAMS, json=payload, headers=ALGOLIA_HEADERS, timeout=5)
         resp.raise_for_status()
         resultados = resp.json()["results"]
-
         vistos = set()
         hits = []
         for res in resultados:
@@ -116,40 +115,30 @@ def autocomplete_algolia(query: str) -> list[dict]:
                 if oid not in vistos:
                     vistos.add(oid)
                     hits.append(h)
-
         query_lower = query.strip().lower()
         palavras_query = query_lower.split()
-
         def score_sugestao(h):
             naslov   = h.get("naslov", "").lower()
             dizajner = h.get("dizajner", "").lower()
             texto_completo = f"{naslov} {dizajner}"
-
             hl = h.get("_highlightResult", {})
             naslov_ml = hl.get("naslov", {}).get("matchLevel", "none")
-
             score = 0
             if naslov_ml == "full": score = 100
             elif naslov_ml == "partial": score = 50
             else: score = 10
-
             palavras_match = sum(1 for p in palavras_query if p in texto_completo)
             if len(palavras_query) >= 2 and palavras_match == len(palavras_query):
                 score += 30
-
             if len(palavras_query) >= 2:
                 marca_pedida = palavras_query[0]
                 if marca_pedida in dizajner:
                     score += 50
-
             tem_variante = any(v in naslov and v not in query_lower for v in VARIANTES)
             if tem_variante:
                 score -= 40
-
             return -score
-
         hits.sort(key=score_sugestao)
-
         sugestoes = []
         for h in hits[:8]:
             naslov   = h.get("naslov", "")
@@ -162,7 +151,6 @@ def autocomplete_algolia(query: str) -> list[dict]:
                                "slug": slug, "thumbnail": thumb, "id": pid})
         return sugestoes
     except Exception as e:
-        print(f"[Autocomplete] Erro: {e}")
         return []
 
 def buscar_perfume_por_id(pid: str) -> dict | None:
@@ -190,15 +178,13 @@ def _hit_to_dict(hit: dict) -> dict:
     thumb  = hit.get("thumbnail", "")
     titulo = hit.get("naslov", "")
     image_url = f"https://fimgs.net/mdimg/perfume-thumbs/375x500.{pid}.jpg" if pid else thumb
-    url = f"https://www.fragrantica.com/perfume/{slug}-{pid}.html" if slug and pid else None
-
+    url = f"https://www.fragrantica.com.br/perfume/{slug}-{pid}.html" if slug and pid else None
     rating         = hit.get("rating")
     rating_rounded = hit.get("rating_rounded")
     num_reviews    = hit.get("num_reviews") or {}
     godina         = hit.get("godina")
     GENERO_MAP     = {"male": "Masculino", "female": "Feminino", "unisex": "Unissex"}
     spol           = GENERO_MAP.get(str(hit.get("spol", "")).lower(), "")
-
     return {
         "id": pid, "slug": slug, "thumbnail": image_url, "nome": titulo,
         "url": url, "rating": rating, "rating_rounded": rating_rounded,
@@ -214,31 +200,23 @@ class FragranticaScraper:
             response = requests.get(url, headers=self.headers, timeout=15)
             if response.status_code != 200:
                 return None
-
             soup = BeautifulSoup(response.text, "html.parser")
 
-            # 1. Marca — Novo seletor SPA: <a itemprop="url" ...><span itemprop="name">Marca</span></a>
+            # 1. Marca — Seletor robusto via itemprop="name" que ignora o menu
             brand = None
-            brand_tag = soup.find("a", {"itemprop": "url"})
-            if brand_tag:
-                span_name = brand_tag.find("span", {"itemprop": "name"})
-                if span_name:
-                    brand = span_name.get_text().strip()
+            designer_span = soup.find('span', itemprop='name')
+            if designer_span:
+                brand = designer_span.get_text().strip()
             
-            # Fallback Marca
-            if not brand:
-                brand_tag = soup.find("span", {"itemprop": "name"})
-                brand = brand_tag.get_text().strip() if brand_tag else None
-
-            # Nome
+            # 2. Nome
             h1 = soup.find("h1")
             full_title = h1.get_text().strip() if h1 else ""
             name = full_title
-            if brand:
-                name = name.replace(brand, "").strip()
+            if brand and brand.lower() in name.lower():
+                name = re.sub(re.escape(brand), '', name, flags=re.I).strip()
             name = re.sub(r"\s+(Masculino|Feminino|Unissex|for\s+men|for\s+women|Shared)\s*", "", name, flags=re.I).strip()
 
-            # Concentração
+            # 3. Concentração
             CONCENTRACOES = [
                 "Eau de Cologne", "Eau Fraîche", "Parfum", "Deo Parfum",
                 "Desodorante Colônia", "Colônia", "Eau de Parfum", "Eau de Toilette"
@@ -257,16 +235,15 @@ class FragranticaScraper:
                         concentration = conc
                         break
 
-            # Imagem
+            # 4. Imagem
             img_tag = soup.find("img", {"itemprop": "image"})
             image_url = img_tag["src"] if img_tag else None
 
-            # 2. Descrição Geral (Classification + Perfumista + Notas)
-            # Agora em <div id="perfume-description-content"> com um <p> simples
+            # 5. Descrição Geral (Classification + Perfumista + Ano)
             desc_content = soup.find("div", id="perfume-description-content")
             desc_text = desc_content.find("p").get_text() if desc_content and desc_content.find("p") else ""
             
-            # 5. Notas via og:description (prioridade conforme instrução)
+            # 6. Notas via og:description (Prioridade)
             notes = {"top": [], "heart": [], "base": []}
             og_desc = soup.find("meta", property="og:description")
             if og_desc:
@@ -279,7 +256,7 @@ class FragranticaScraper:
                 if base_m:  notes["base"]  = [n.strip() for n in re.split(r",| e | and ", base_m.group(1))  if n.strip()]
                 notes = filtrar_acordes_das_notas(notes)
 
-            # Fallback HTML pirâmide (pyramid-note-link ainda funciona)
+            # Fallback Notas (Estrutura visual)
             if not any(notes.values()):
                 def extrair_notes_container(container):
                     resultado = []
@@ -294,7 +271,6 @@ class FragranticaScraper:
                         if img and img.get("alt"):
                             resultado.append(img["alt"].strip())
                     return resultado
-
                 containers = soup.find_all("div", class_=re.compile(r"pyramid-level-container"))
                 if len(containers) >= 3:
                     notes["top"]   = extrair_notes_container(containers[0])
@@ -307,58 +283,65 @@ class FragranticaScraper:
                     notes["heart"] = extrair_notes_container(containers[0])
                 notes = filtrar_acordes_das_notas(notes)
 
-            # Ano
+            # 7. Ano
             year_m = re.search(r"(?:lançado em|was launched in) (\d{4})", desc_text)
             if not year_m:
                 year_m = re.search(r"lançado em (\d{4})", response.text)
             year = year_m.group(1) if year_m else None
 
-            # 2. Classificação — Extraindo do parágrafo simples em #perfume-description-content
+            # 8. Classificação
             classification = None
             regex_pt  = r"(?:é um perfume|é uma fragrância)\s+([\w\s/áéíóúâêîôûãõàèìòùäëïöü]+?)\s+(?:Masculino|Feminino|Unissex|Compartilhado)"
-            regex_en1 = r"is a\s+([\w\s/]+?)\s+(?:fragrance|perfume)(?:\s+for\s+(?:men|women))?"
-            
+            regex_en = r"is a\s+([\w\s/]+?)\s+(?:fragrance|perfume)"
             m = re.search(regex_pt, desc_text, re.I)
-            if not m: m = re.search(regex_en1, desc_text, re.I)
+            if not m: m = re.search(regex_en, desc_text, re.I)
             if m:
                 classification = m.group(1).strip()
+                if classification.lower() in ['um', 'uma']: classification = None
 
-            # 4. Acordes — Novo seletor SPA: <div style="width: X%"><span class="truncate">Acorde</span></div>
+            # 9. Acordes (Extração via Style Width em spans truncate)
             acordes_com_peso = []
             for span in soup.find_all("span", class_="truncate"):
                 acc_text = span.get_text().strip()
                 if not acc_text or len(acc_text) > 40:
                     continue
-                # O peso está no style da div pai ou avô
-                bar_div = span.find_parent("div")
-                if not bar_div:
-                    continue
-                
-                style = bar_div.get("style", "")
+                # O peso está no style da div que contém o span ou na div pai
+                parent = span.parent
+                style = parent.get("style", "")
                 w = re.search(r"width\s*:\s*([\d.]+)%", style)
-                # Tenta no pai do pai se não achar (estrutura pode variar levemente)
                 if not w:
-                    parent_div = bar_div.find_parent("div")
-                    if parent_div:
-                        style = parent_div.get("style", "")
-                        w = re.search(r"width\s*:\s*([\d.]+)%", style)
+                    grandparent = parent.parent
+                    style = grandparent.get("style", "")
+                    w = re.search(r"width\s*:\s*([\d.]+)%", style)
                 
                 if w:
                     traduzido = DICIONARIO_ACORDES.get(acc_text.lower(), acc_text.title())
                     if traduzido not in [a[0] for a in acordes_com_peso]:
                         acordes_com_peso.append((traduzido, float(w.group(1))))
 
+            # Fallback Acordes via URL de busca (se o HTML falhar)
+            if not acordes_com_peso:
+                acc_link = soup.find('a', href=re.compile(r'/accords-search/'))
+                if acc_link:
+                    params = urllib.parse.parse_qs(urllib.parse.urlparse(acc_link.get('href')).query)
+                    for k, v in params.items():
+                        if k not in ['f_from_perfume_id', 'f_gender']:
+                            acc_name = k.replace('+', ' ').lower()
+                            traduzido = DICIONARIO_ACORDES.get(acc_name, acc_name.title())
+                            acordes_com_peso.append((traduzido, float(v[0])))
+
             acordes_com_peso.sort(key=lambda x: x[1], reverse=True)
 
-            # 3. Perfumistas — Novo link /narizes/ (antigo era /noses/)
+            # 10. Perfumistas
             perfumers = []
-            # Tenta /narizes/ primeiro (SPA PT) e /noses/ (EN)
-            for a_tag in soup.find_all("a", href=re.compile(r"/(?:narizes|noses)/")):
-                nome_p = a_tag.get_text().strip()
-                if nome_p and nome_p not in perfumers and len(nome_p) > 2 and nome_p.lower() not in ["perfumers", "narizes"]:
-                    perfumers.append(nome_p)
+            nose_links = soup.find_all('a', href=re.compile(r'/(narizes|noses)/'))
+            for link in nose_links:
+                text = link.get_text().strip()
+                if text and text.lower() not in ['perfumistas', 'narizes', 'perfumer', 'noses']:
+                    if text not in perfumers:
+                        perfumers.append(text)
             
-            # Fallback: extrai do texto da descrição
+            # Fallback Perfumista no texto
             if not perfumers and desc_text:
                 m = re.search(r"[Oo]s? perfumistas? que assinam? esta fragrância (?:é|são):?\s+(.+?)\.", desc_text, re.I)
                 if not m:
@@ -378,5 +361,4 @@ class FragranticaScraper:
                 "url":            url,
             }
         except Exception as e:
-            print(f"[Scraper] Erro ao processar {url}: {e}")
             return None
