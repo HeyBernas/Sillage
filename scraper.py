@@ -1,6 +1,7 @@
 import requests
 from bs4 import BeautifulSoup
 import re
+import json
 
 # ==========================================
 # CONFIGURAÇÕES E HEADERS
@@ -289,12 +290,70 @@ def buscar_perfume_algolia(nome: str) -> dict | None:
         return None
 
 # ==========================================
-# SCRAPER DO FRAGRANTICA
+# SCRAPER DO FRAGRANTICA — REFATORADO
 # ==========================================
 
 class FragranticaScraper:
     def __init__(self):
         self.headers = HEADERS_FRAG
+
+    def _extrair_do_paragrafo_principal(self, text: str) -> dict:
+        """
+        Extrai TUDO do parágrafo principal em uma vez.
+        Exemplo:
+        "Sauvage de Dior é um perfume Aromático Fougère Masculino. 
+         Lançado em 2015. O perfumista que assina esta fragrância é François Demachy. 
+         As notas de topo são: ..."
+        """
+        resultado = {
+            "brand": None,
+            "classification": None,
+            "year": None,
+            "perfumers": [],
+        }
+
+        # ===== MARCA =====
+        # Padrão: "Nome de Marca é um perfume..." ou "<b>Marca</b>"
+        marca_m = re.search(r"(\w+)\s+é um perfume", text, re.I)
+        if marca_m:
+            resultado["brand"] = marca_m.group(1).strip()
+        
+        # Fallback: procura bold tags no texto (já removidas aqui, mas poderia estar)
+        if not resultado["brand"]:
+            palavras = text.split()
+            if len(palavras) > 0:
+                # Assume primeira palavra significativa
+                resultado["brand"] = palavras[0].strip()
+
+        # ===== CLASSIFICAÇÃO (ex: "Aromático Fougère") =====
+        # Padrão: "é um perfume [CLASSIFICAÇÃO] (Masculino|Feminino|Unissex)"
+        classif_m = re.search(
+            r"é um perfume\s+([\w\s/áéíóúâêîôûãõàèìòùäëïöü]+?)\s+(?:Masculino|Feminino|Unissex|Compartilhado)",
+            text,
+            re.I
+        )
+        if classif_m:
+            resultado["classification"] = classif_m.group(1).strip()
+
+        # ===== ANO =====
+        # Padrão: "Lançado em 2015" ou "foi lançado em 2015"
+        year_m = re.search(r"[Ll]ançado em (\d{4})", text)
+        if year_m:
+            resultado["year"] = year_m.group(1)
+
+        # ===== PERFUMISTA =====
+        # Padrão: "O perfumista que assina esta fragrância é François Demachy"
+        # ou "The perfumer behind this fragrance is..."
+        perf_m = re.search(
+            r"(?:[Oo] perfumista que assina esta fragrância é|The perfumer[s]? behind this fragrance (?:is|are))\s+(.+?)(?:\.|$)",
+            text,
+            re.I
+        )
+        if perf_m:
+            nomes = re.split(r",\s+| e | and ", perf_m.group(1).strip())
+            resultado["perfumers"] = [n.strip() for n in nomes if n.strip()]
+
+        return resultado
 
     def get_perfume_data(self, url: str) -> dict | None:
         try:
@@ -304,26 +363,22 @@ class FragranticaScraper:
 
             soup = BeautifulSoup(response.text, "html.parser")
 
-            # Marca — busca no parágrafo principal
-            brand = None
+            # ===== EXTRAI DO PARÁGRAFO PRINCIPAL =====
+            main_p = None
             for p_tag in soup.find_all("p"):
                 txt = p_tag.get_text()
-                if any(k in txt.lower() for k in ["é um perfume", "is a fragrance", "is a perfume", "fragrância"]):
-                    bold_tags = p_tag.find_all("b")
-                    if len(bold_tags) >= 2:
-                        brand = bold_tags[1].get_text(strip=True)
-                        break
-            
-            if not brand:
-                brand_tag = soup.find("span", {"itemprop": "name"})
-                brand = brand_tag.get_text(strip=True) if brand_tag else None
+                if "é um perfume" in txt.lower() or "is a fragrance" in txt.lower():
+                    main_p = txt
+                    break
 
-            # Nome
+            dados_main = self._extrair_do_paragrafo_principal(main_p or "")
+
+            # ===== NOME =====
             h1 = soup.find("h1")
             full_title = h1.get_text().strip() if h1 else ""
             name = full_title
-            if brand:
-                name = name.replace(brand, "").strip()
+            if dados_main["brand"]:
+                name = name.replace(dados_main["brand"], "").strip()
             name = re.sub(
                 r"\s+(Masculino|Feminino|Unissex|for\s+men|for\s+women|Shared)\s*", 
                 "", 
@@ -331,7 +386,7 @@ class FragranticaScraper:
                 flags=re.I
             ).strip()
 
-            # Concentração
+            # ===== CONCENTRAÇÃO =====
             CONCENTRACOES = [
                 "Extrait de Parfum", "Eau de Parfum", "Eau de Toilette",
                 "Eau de Cologne", "Eau Fraîche", "Parfum", "Deo Parfum",
@@ -351,11 +406,11 @@ class FragranticaScraper:
                         concentration = conc
                         break
 
-            # Imagem
+            # ===== IMAGEM =====
             img_tag = soup.find("img", {"itemprop": "image"})
             image_url = img_tag["src"] if img_tag else None
 
-            # Notas via og:description
+            # ===== NOTAS =====
             notes = {"top": [], "heart": [], "base": []}
             og_desc = soup.find("meta", property="og:description")
             if og_desc:
@@ -397,26 +452,7 @@ class FragranticaScraper:
                     notes["heart"] = extrair_notas_container(containers[0])
                 notes = filtrar_acordes_das_notas(notes)
 
-            # Ano
-            year_m = re.search(r"lançado em (\d{4})", response.text)
-            year = year_m.group(1) if year_m else None
-
-            # Classificação
-            classification = None
-            regex_pt  = r"é um perfume\s+([\w\s/áéíóúâêîôûãõàèìòùäëïöü]+?)\s+(?:Masculino|Feminino|Unissex|Compartilhado)"
-            regex_en1 = r"is a\s+([\w\s/]+?)\s+(?:fragrance|perfume)(?:\s+for\s+(?:men|women))?"
-            regex_en2 = r"([\w\s/]+?)\s+fragrance"
-            for p in soup.find_all("p"):
-                txt = p.get_text()
-                if "é um perfume" in txt or ("is a" in txt and "fragrance" in txt) or txt.strip().lower().endswith("fragrance"):
-                    m = re.search(regex_pt, txt, re.I)
-                    if not m: m = re.search(regex_en1, txt, re.I)
-                    if not m: m = re.search(regex_en2, txt.strip(), re.I)
-                    if m:
-                        classification = m.group(1).strip()
-                    break
-
-            # Acordes com peso
+            # ===== ACORDES COM PESO =====
             acordes_com_peso = []
             for span in soup.find_all("span", class_="truncate"):
                 acc_text = span.get_text().strip()
@@ -434,34 +470,14 @@ class FragranticaScraper:
 
             acordes_com_peso.sort(key=lambda x: x[1], reverse=True)
 
-            # Perfumistas (Regex + Fallback /noses/)
-            perfumers = []
-            for p_tag in soup.find_all("p"):
-                txt = p_tag.get_text()
-                m = re.search(
-                    r"(?:[Oo]s?\s+perfumistas?\s+que\s+assinam?\s+esta\s+fragrância\s+(?:é|são)|The\s+perfumer(?:s)?\s+behind\s+this\s+fragrance\s+(?:is|are))\s*:?\s*(.+?)\.", 
-                    txt, 
-                    re.I
-                )
-                if m:
-                    nomes = [n.strip() for n in re.split(r",| e | and ", m.group(1)) if n.strip()]
-                    perfumers.extend(nomes)
-                    break
-
-            if not perfumers:
-                for a_tag in soup.find_all("a", href=re.compile(r"/noses/")):
-                    nome_p = a_tag.get_text().strip()
-                    if nome_p and nome_p not in perfumers and len(nome_p) > 2 and nome_p.lower() != "perfumers":
-                        perfumers.append(nome_p)
-
             return {
                 "notes":          notes,
-                "year":           year,
+                "year":           dados_main.get("year"),
                 "accords":        [a[0] for a in acordes_com_peso[:8]],
-                "classification": classification,
-                "brand":          brand,
+                "classification": dados_main.get("classification"),
+                "brand":          dados_main.get("brand"),
                 "concentration":  concentration,
-                "perfumers":      perfumers,
+                "perfumers":      dados_main.get("perfumers", []),
                 "url":            url,
             }
         except Exception as e:
