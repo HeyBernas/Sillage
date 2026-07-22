@@ -19,7 +19,7 @@ HEADERS_FRAG = {
 
 ALGOLIA_URL = "https://fgvi612dfz-dsn.algolia.net/1/indexes/*/queries"
 ALGOLIA_PARAMS = {
-    "x-algolia-agent": "Algolia for JavaScript (4.26.0); Browser (lite); instantsearch.js (4.92.1); Vue (3.5.31); Vue InstantSearch (4.24.3); JS Helper (3.28.1)
+    "x-algolia-agent": "Algolia for JavaScript (4.26.0); Browser (lite); instantsearch.js (4.92.1); Vue (3.5.31); Vue InstantSearch (4.24.3); JS Helper (3.28.1)"
     "x-algolia-api-key": "MGY5NDM1ODAzMDg5MWIwMGIwYjRlYWM4M2MwYTZiOTRmNTk0NzUwMWM4Mzk0NDA2MzY4MmM4NDFkNmY4YjhiYXZhbGlkVW50aWw9MTc4NjQ2NDAzNQ==",
     "x-algolia-application-id": "FGVI612DFZ",
 }
