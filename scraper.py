@@ -299,10 +299,38 @@ class FragranticaScraper:
     def get_perfume_data(self, url: str) -> dict | None:
         try:
             response = requests.get(url, headers=self.headers, timeout=15)
+            
+            # ----------------------------------------------------
+            # DEBUG 1: Status Code, URL final e dump do HTML
+            # ----------------------------------------------------
+            print("[DEBUG] Status Code:", response.status_code)
+            print("[DEBUG] URL Final:", response.url)
+            with open("debug.html", "w", encoding="utf-8") as f:
+                f.write(response.text)
+            print("[DEBUG] HTML salvo com sucesso em 'debug.html'")
+
             if response.status_code != 200:
                 return None
 
             soup = BeautifulSoup(response.text, "html.parser")
+
+            # ----------------------------------------------------
+            # DEBUG 2: Teste direto nos parágrafos <p>
+            # ----------------------------------------------------
+            print("\n" + "="*80)
+            print("[DEBUG PARÁGRAFOS - BUSCA POR QUENTIN / PERFUMISTA]")
+            print("="*80)
+            achou_debug = False
+            for p in soup.find_all("p"):
+                texto = p.get_text(" ", strip=True)
+                if "Quentin" in texto or "perfumista" in texto.lower():
+                    print("--> MENTION FOUND:")
+                    print(texto)
+                    print("-" * 80)
+                    achou_debug = True
+            if not achou_debug:
+                print("[DEBUG WARNING] Nenhum parágrafo <p> continha 'Quentin' ou 'perfumista'!")
+            print("="*80 + "\n")
 
             # Marca — busca no parágrafo principal
             brand = None
