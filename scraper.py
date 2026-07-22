@@ -19,8 +19,9 @@ HEADERS_FRAG = {
 
 ALGOLIA_URL = "https://fgvi612dfz-dsn.algolia.net/1/indexes/*/queries"
 ALGOLIA_PARAMS = {
-    "x-algolia-agent": "Algolia for JavaScript (4.26.0); Browser (lite); instantsearch.js (4.92.1); Vue (3.5.31); Vue InstantSearch (4.24.3); JS Helper (3.28.1)"
-    "x-algolia-api-key": "MGY5NDM1ODAzMDg5MWIwMGIwYjRlYWM4M2MwYTZiOTRmNTk0NzUwMWM4Mzk0NDA2MzY4MmM4NDFkNmY4YjhiYXZhbGlkVW50aWw9MTc4NjQ2NDAzNQ==",
+    "x-algolia-agent": "Algolia for JavaScript (4.26.0); Browser (lite); autocomplete-core (1.17.4); autocomplete-js (1.17.4)",
+    "x-algolia-api-key": "MzJkNmRmZjNmMmJiYzM1N2Y1YTVlNjkzMjJlZGE1ZTQyNjhiNDkwMDJjODRkMTMzMTZhNWEwZmI5MDA0ZDM4Y3ZhbGlkVW50aWw9MTc4NjM2MzY3OQ==
+",
     "x-algolia-application-id": "FGVI612DFZ",
 }
 
@@ -233,19 +234,12 @@ def _hit_to_dict(hit: dict) -> dict:
     GENERO_MAP     = {"male": "Masculino", "female": "Feminino", "unisex": "Unissex"}
     spol           = GENERO_MAP.get(str(hit.get("spol", "")).lower(), "")
 
-return {
-    "id": pid,
-    "slug": slug,
-    "thumbnail": image_url,
-    "nome": titulo,
-    "brand": hit.get("dizajner", ""),
-    "url": url,
-    "rating": rating,
-    "rating_rounded": rating_rounded,
-    "num_reviews": num_reviews,
-    "godina": godina,
-    "spol": spol,
-}
+    return {
+        "id": pid, "slug": slug, "thumbnail": image_url, "nome": titulo,
+        "url": url, "rating": rating, "rating_rounded": rating_rounded,
+        "num_reviews": num_reviews, "godina": godina, "spol": spol,
+    }
+
 
 def buscar_perfume_algolia(nome: str) -> dict | None:
     palavras = nome.strip().split()
