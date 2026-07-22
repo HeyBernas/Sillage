@@ -233,12 +233,19 @@ def _hit_to_dict(hit: dict) -> dict:
     GENERO_MAP     = {"male": "Masculino", "female": "Feminino", "unisex": "Unissex"}
     spol           = GENERO_MAP.get(str(hit.get("spol", "")).lower(), "")
 
-    return {
-        "id": pid, "slug": slug, "thumbnail": image_url, "nome": titulo,
-        "url": url, "rating": rating, "rating_rounded": rating_rounded,
-        "num_reviews": num_reviews, "godina": godina, "spol": spol,
-    }
-
+return {
+    "id": pid,
+    "slug": slug,
+    "thumbnail": image_url,
+    "nome": titulo,
+    "brand": hit.get("dizajner", ""),
+    "url": url,
+    "rating": rating,
+    "rating_rounded": rating_rounded,
+    "num_reviews": num_reviews,
+    "godina": godina,
+    "spol": spol,
+}
 
 def buscar_perfume_algolia(nome: str) -> dict | None:
     palavras = nome.strip().split()
