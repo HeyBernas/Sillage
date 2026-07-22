@@ -334,15 +334,28 @@ class FragranticaScraper:
 
             soup = BeautifulSoup(response.text, "html.parser")
 
-            # Marca
+            # Descrição principal — nova estrutura do Fragrantica
+            # <p itemprop="description">"Nome" de "Marca" é um perfume X Masculino. "Nome" foi lançado...
+            # As notas de topo são: X, Y. As notas de coração são: A, B. As notas de fundo são: C, D.
+            desc_p = soup.find("p", {"itemprop": "description"})
+            desc_text = desc_p.get_text(" ", strip=True) if desc_p else ""
+            print(f"[Scraper] itemprop=description: {desc_text[:300]}")
+
+            # Marca — 2º <b> dentro do itemprop=description
             brand = None
-            desc_div = soup.find("div", {"id": "perfume-description-content"})
-            if desc_div:
-                p = desc_div.find("p")
-                if p:
-                    bold_tags = p.find_all("b")
-                    if len(bold_tags) >= 2:
-                        brand = bold_tags[1].get_text().strip()
+            if desc_p:
+                bold_tags = desc_p.find_all("b")
+                if len(bold_tags) >= 2:
+                    brand = bold_tags[1].get_text().strip()
+            # Fallback: div antigo
+            if not brand:
+                desc_div = soup.find("div", {"id": "perfume-description-content"})
+                if desc_div:
+                    p = desc_div.find("p")
+                    if p:
+                        bold_tags = p.find_all("b")
+                        if len(bold_tags) >= 2:
+                            brand = bold_tags[1].get_text().strip()
             if not brand:
                 brand_tag = soup.find("span", {"itemprop": "name"})
                 brand = brand_tag.get_text().strip() if brand_tag else None
@@ -380,15 +393,21 @@ class FragranticaScraper:
             img_tag = soup.find("img", {"itemprop": "image"})
             image_url = img_tag["src"] if img_tag else None
 
-            # Notas via og:description
+            # Notas via itemprop=description (nova estrutura) ou og:description (fallback)
             notes = {"top": [], "heart": [], "base": []}
-            og_desc = soup.find("meta", property="og:description")
-            print(f"[Scraper] og:desc: {og_desc.get('content', '')[:300] if og_desc else 'NAO ENCONTRADO'}")
-            if og_desc:
-                desc = og_desc.get("content", "")
-                topo_m  = re.search(r"(?:As notas de topo são:|Top notes are:)\s*(.*?)\.(?:\s*As notas de (?:coração|meio)|$)", desc, re.I)
-                heart_m = re.search(r"(?:As notas de coração são:|As notas de meio são:|Middle notes are:)\s*(.*?)\.(?:\s*As notas de fundo|$)", desc, re.I)
-                base_m  = re.search(r"(?:As notas de fundo são:|Base notes are:)\s*(.*?)\.", desc, re.I)
+
+            # Tenta itemprop=description primeiro
+            desc_para_notas = desc_text if desc_text else ""
+            # Fallback: og:description
+            if not desc_para_notas:
+                og_desc = soup.find("meta", property="og:description")
+                desc_para_notas = og_desc.get("content", "") if og_desc else ""
+                print(f"[Scraper] og:desc fallback: {desc_para_notas[:300]}")
+
+            if desc_para_notas:
+                topo_m  = re.search(r"(?:As notas de topo são:|Top notes are:)\s*(.*?)\.(?:\s*As notas de (?:coração|meio)|$)", desc_para_notas, re.I)
+                heart_m = re.search(r"(?:As notas de coração são:|As notas de meio são:|Middle notes are:)\s*(.*?)\.(?:\s*As notas de fundo|$)", desc_para_notas, re.I)
+                base_m  = re.search(r"(?:As notas de fundo são:|Base notes are:)\s*(.*?)\.", desc_para_notas, re.I)
                 if topo_m:  notes["top"]   = [n.strip() for n in re.split(r",| e | and ", topo_m.group(1))  if n.strip()]
                 if heart_m: notes["heart"] = [n.strip() for n in re.split(r",| e | and ", heart_m.group(1)) if n.strip()]
                 if base_m:  notes["base"]  = [n.strip() for n in re.split(r",| e | and ", base_m.group(1))  if n.strip()]
@@ -427,20 +446,30 @@ class FragranticaScraper:
             year_m = re.search(r"lançado em (\d{4})", response.text)
             year = year_m.group(1) if year_m else None
 
-            # Classificação — três padrões: PT, EN com "is a", EN sem "is a"
+            # Classificação — lê do itemprop=description ou fallback nos <p>
             classification = None
             regex_pt  = r"é um perfume\s+([\w\s/áéíóúâêîôûãõàèìòùäëïöü]+?)\s+(?:Masculino|Feminino|Unissex|Compartilhado)"
             regex_en1 = r"is a\s+([\w\s/]+?)\s+(?:fragrance|perfume)(?:\s+for\s+(?:men|women))?"
             regex_en2 = r"([\w\s/]+?)\s+fragrance"
-            for p in soup.find_all("p"):
-                txt = p.get_text()
-                if "é um perfume" in txt or ("is a" in txt and "fragrance" in txt) or txt.strip().lower().endswith("fragrance"):
-                    m = re.search(regex_pt, txt, re.I)
-                    if not m: m = re.search(regex_en1, txt, re.I)
-                    if not m: m = re.search(regex_en2, txt.strip(), re.I)
-                    if m:
-                        classification = m.group(1).strip()
-                    break
+
+            # Tenta primeiro no itemprop=description
+            if desc_text:
+                m = re.search(regex_pt, desc_text, re.I)
+                if not m: m = re.search(regex_en1, desc_text, re.I)
+                if m:
+                    classification = m.group(1).strip()
+
+            # Fallback: varre todos os <p>
+            if not classification:
+                for p in soup.find_all("p"):
+                    txt = p.get_text()
+                    if "é um perfume" in txt or ("is a" in txt and "fragrance" in txt) or txt.strip().lower().endswith("fragrance"):
+                        m = re.search(regex_pt, txt, re.I)
+                        if not m: m = re.search(regex_en1, txt, re.I)
+                        if not m: m = re.search(regex_en2, txt.strip(), re.I)
+                        if m:
+                            classification = m.group(1).strip()
+                        break
             print(f"[Scraper] Classification: {classification}")
 
             # Acordes com peso
