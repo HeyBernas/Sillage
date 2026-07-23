@@ -52,6 +52,7 @@ Ex:
 - Tonka Bean -> Fava Tonka
 - Star Anise -> Anis Estrelado
 - Fougere -> Fougère
+- fougere -> fougère
 - Spicy Notes -> Notas Especiadas
 - Chypre -> Chipre
 - Labdanum -> Ládano
