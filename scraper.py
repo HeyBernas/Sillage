@@ -1,6 +1,7 @@
 import requests
 from bs4 import BeautifulSoup
 import re
+import streamlit as st
 
 HEADERS_FRAG = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
@@ -374,6 +375,7 @@ class FragranticaScraper:
             # Notas via og:description
             notes = {"top": [], "heart": [], "base": []}
             og_desc = soup.find("meta", property="og:description")
+            st.write("OG DESCRIPTION:", og_desc.get("content") if og_desc else "NADA")
             if og_desc:
                 desc = og_desc.get("content", "")
                 topo_m  = re.search(r"(?:As notas de topo são:|Top notes are:)\s*(.*?)\.(?:\s*As notas de (?:coração|meio)|$)", desc, re.I)
