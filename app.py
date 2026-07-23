@@ -478,16 +478,8 @@ IMPORTANTE:
         dados["_num_reviews"]    = algolia.get("num_reviews") or {}
         dados["_godina"]         = algolia.get("godina")
         dados["_spol"]           = algolia.get("spol") or ""
+
     perfumistas = (perfume_oficial or {}).get("perfumers", [])
-    # Fallback: tenta extrair perfumista do og:description quando o scraper não achou
-    if not perfumistas and og_desc_text:
-        import re as _re
-        m_p = _re.search(
-            r"[Oo]s?\s+perfumistas?\s+que\s+assinam?\s+esta\s+fragrância\s+(?:é|são)\s*:?\s*(.+?)\.",
-            og_desc_text, _re.I
-        )
-        if m_p:
-            perfumistas = [n.strip() for n in _re.split(r",| e | and ", m_p.group(1)) if n.strip()]
     dados["_perfumers"] = perfumistas
     dados["_image"]  = image_url
     dados["_origem"] = st.session_state.get("origem_notas")
