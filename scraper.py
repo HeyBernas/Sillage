@@ -457,16 +457,32 @@ class FragranticaScraper:
                     perfumers.append(nome_p)
             # Fallback: extrai do texto "O perfumista que assina esta fragrância é X."
             if not perfumers:
+                padroes_perfumista = [
+                    r"foi criado por\s+(.+?)\.",
+                    r"esta fragrância é assinada por\s+(.+?)\.",
+                    r"o perfumista que assina esta fragrância é\s+(.+?)\.",
+                    r"os perfumistas que assinam esta fragrância são\s*:?\s*(.+?)\.",
+                    r"the perfumer behind this fragrance is\s+(.+?)\.",
+                    r"this fragrance was created by\s+(.+?)\.",
+                    r"created by\s+(.+?)\.",
+                ]
                 for p_tag in soup.find_all("p"):
                     txt = p_tag.get_text()
-                    m = re.search(r"[Oo]s? perfumistas? que assinam? esta fragrância (?:é|são):?\s+(.+?)\.", txt, re.I)
-                    if not m:
-                        m = re.search(r"The perfumer(?:s)? behind this fragrance (?:is|are):?\s+(.+?)\.", txt, re.I)
-                    if m:
-                        nomes = [n.strip() for n in re.split(r",| e | and ", m.group(1)) if n.strip()]
+                    encontrado = None
+                    for padrao in padroes_perfumista:
+                        m = re.search(padrao, txt, re.I)
+                        if m:
+                            encontrado = m.group(1)
+                            break
+                    if encontrado:
+                        nomes = [n.strip() for n in re.split(r",| e | and ", encontrado) if n.strip()]
                         perfumers.extend(nomes)
                         break
-
+                if not perfumers:
+                    for a_tag in soup.find_all("a", href=re.compile(r"/noses/")):
+                        nome_p = a_tag.get_text().strip()
+                        if nome_p and nome_p not in perfumers and len(nome_p) > 2 and nome_p.lower() != "perfumers":
+                            perfumers.append(nome_p)
             return {
                 "notes":          notes,
                 "year":           year,
