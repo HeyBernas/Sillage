@@ -321,9 +321,6 @@ class FragranticaScraper:
     def get_perfume_data(self, url: str) -> dict | None:
         try:
             response = requests.get(url, headers=self.headers, timeout=15)
-            st.write("STATUS:", response.status_code)
-            st.write("TAMANHO HTML:", len(response.text))
-            st.write(response.text[:500])
             if response.status_code != 200:
                 return None
 
@@ -378,7 +375,6 @@ class FragranticaScraper:
             # Notas via og:description
             notes = {"top": [], "heart": [], "base": []}
             og_desc = soup.find("meta", property="og:description")
-            st.write("OG DESCRIPTION:", og_desc.get("content") if og_desc else "NADA")
             if og_desc:
                 desc = og_desc.get("content", "")
                 topo_m  = re.search(r"(?:As notas de topo são:|Top notes are:)\s*(.*?)\.(?:\s*As notas de (?:coração|meio)|$)", desc, re.I)
