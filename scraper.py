@@ -235,6 +235,7 @@ def _hit_to_dict(hit: dict) -> dict:
 
     return {
         "id": pid, "slug": slug, "thumbnail": image_url, "nome": titulo,
+        "brand": hit.get("dizajner"),
         "url": url, "rating": rating, "rating_rounded": rating_rounded,
         "num_reviews": num_reviews, "godina": godina, "spol": spol,
     }
