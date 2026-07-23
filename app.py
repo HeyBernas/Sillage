@@ -88,22 +88,39 @@ div[data-testid="stColumns"] div[data-testid="stVerticalBlock"]:last-child butto
 }
 /* ── Responsivo mobile ── */
 @media (max-width: 640px) {
-    .stMainBlockContainer { padding: 1rem 0.5rem !important; }
+    .stMainBlockContainer {
+        padding-top: 1rem !important;
+        padding-right: 0.5rem !important;
+        padding-bottom: 1rem !important;
+        padding-left: 0.5rem !important;
+    }
+
     .perfume-card-inner {
         flex-direction: column !important;
         align-items: center !important;
     }
+
     .perfume-card-inner img {
         width: 140px !important;
         margin-bottom: 0.8rem !important;
     }
+
     .notes-inline {
         grid-template-columns: 1fr 1fr 1fr !important;
         gap: 6px !important;
     }
-    .perfume-name  { font-size: 1.1rem !important; }
-    .notes-inline-item { font-size: 0.78rem !important; }
-    .occ-tag { font-size: 0.68rem !important; }
+
+    .perfume-name {
+        font-size: 1.1rem !important;
+    }
+
+    .notes-inline-item {
+        font-size: 0.78rem !important;
+    }
+
+    .occ-tag {
+        font-size: 0.68rem !important;
+    }
 }
 </style>
 """, unsafe_allow_html=True)
