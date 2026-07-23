@@ -351,6 +351,7 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
 
     perfume_oficial = None
     html_content    = None
+    og_desc_text    = ""
 
     if frag_url:
         perfume_oficial = scraper.get_perfume_data(frag_url)
@@ -380,6 +381,8 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
             if page.status_code == 200:
                 html_content = page.text
                 og = BeautifulSoup(html_content, "html.parser").find("meta", property="og:description")
+                if og:
+                    og_desc_text = og.get("content", "")
                 notas_reais = extrair_notas_do_html(html_content)
                 if notas_reais and any(notas_reais.values()):
                     origem_notas = "Fragrantica (Dados Reais)"
