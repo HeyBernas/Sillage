@@ -321,6 +321,9 @@ class FragranticaScraper:
     def get_perfume_data(self, url: str) -> dict | None:
         try:
             response = requests.get(url, headers=self.headers, timeout=15)
+            st.write("STATUS:", response.status_code)
+            st.write("TAMANHO HTML:", len(response.text))
+            st.write(response.text[:500])
             if response.status_code != 200:
                 return None
 
