@@ -480,6 +480,16 @@ IMPORTANTE:
         dados["_spol"]           = algolia.get("spol") or ""
 
     perfumistas = (perfume_oficial or {}).get("perfumers", [])
+    # Descarta texto genérico do Fragrantica quando não há perfumista creditado
+    # (ex: "companies such as Givaudan, Firmenich, International Flavors & Fragrances (IFF)")
+    TERMOS_GENERICOS_PERFUMISTA = [
+        "companies", "such as", "givaudan", "firmenich",
+        "international flavors", "iff", "symrise", "mane", "takasago",
+    ]
+    perfumistas = [
+        p for p in perfumistas
+        if not any(termo in p.lower() for termo in TERMOS_GENERICOS_PERFUMISTA)
+    ]
     dados["_perfumers"] = perfumistas
     dados["_image"]  = image_url
     dados["_origem"] = st.session_state.get("origem_notas")
