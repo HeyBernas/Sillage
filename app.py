@@ -89,7 +89,7 @@ div[data-testid="stColumns"] div[data-testid="stVerticalBlock"]:last-child butto
 /* ── Responsivo mobile ── */
 @media (max-width: 640px) {
     .stMainBlockContainer {
-        padding-top: 1rem !important;
+        padding-top: 0.7rem !important;
         padding-right: 0.5rem !important;
         padding-bottom: 1rem !important;
         padding-left: 0.5rem !important;
