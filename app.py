@@ -487,6 +487,8 @@ IMPORTANTE:
             "unified": [],
         }
 
+    dados["profile"] = dados["profile"].replace("Fougere", "Fougère").replace("fougere", "fougère")
+
     dados["profile"] = formatar_profile(dados["profile"])
 
     if algolia:
