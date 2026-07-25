@@ -1,5 +1,3 @@
-
-
 SYSTEM_PROMPT = """Você é um Master Perfumista com memória fotográfica para pirâmides olfativas.
 Sua missão é fornecer informações TÉCNICAS, PRECISAS e FIEIS às fragrâncias reais.
 
@@ -57,7 +55,6 @@ Ex:
 - Chypre -> Chipre
 - Labdanum -> Ládano
 - Spicy -> Especiado
-- Musk -> Almíscar 
 - Mahonial -> Mahonial
 - Animalic -> Animálico
 - Vanilla -> Baunilha
@@ -65,7 +62,6 @@ Ex:
 - Fresh Spicy -> Fresco Especiado
 - Brazilian Rosewood -> Pau-Rosa
 - Rosewood -> Pau-Rosa
-NUNCA coloque fougere ou Fougere no perfil olfativo quando este aparecer, É SEMPRE FOUGÈRE.
 """
 
 NOTAS_NAO_ENCONTRADAS = """
