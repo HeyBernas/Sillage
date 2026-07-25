@@ -64,6 +64,7 @@ Ex:
 - Fresh Spicy -> Fresco Especiado
 - Brazilian Rosewood -> Pau-Rosa
 - Rosewood -> Pau-Rosa
+NUNCA coloque fougere ou Fougere no perfil olfativo quando este aparecer, É SEMPRE FOUGÈRE.
 """
 
 NOTAS_NAO_ENCONTRADAS = """
