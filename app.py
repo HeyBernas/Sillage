@@ -88,39 +88,22 @@ div[data-testid="stColumns"] div[data-testid="stVerticalBlock"]:last-child butto
 }
 /* ── Responsivo mobile ── */
 @media (max-width: 640px) {
-    .stMainBlockContainer {
-        padding-top: 0.4rem !important;
-        padding-right: 0.5rem !important;
-        padding-bottom: 1rem !important;
-        padding-left: 0.5rem !important;
-    }
-
+    .stMainBlockContainer { padding: 1rem 0.5rem !important; }
     .perfume-card-inner {
         flex-direction: column !important;
         align-items: center !important;
     }
-
     .perfume-card-inner img {
         width: 140px !important;
         margin-bottom: 0.8rem !important;
     }
-
     .notes-inline {
         grid-template-columns: 1fr 1fr 1fr !important;
         gap: 6px !important;
     }
-
-    .perfume-name {
-        font-size: 1.1rem !important;
-    }
-
-    .notes-inline-item {
-        font-size: 0.78rem !important;
-    }
-
-    .occ-tag {
-        font-size: 0.68rem !important;
-    }
+    .perfume-name  { font-size: 1.1rem !important; }
+    .notes-inline-item { font-size: 0.78rem !important; }
+    .occ-tag { font-size: 0.68rem !important; }
 }
 </style>
 """, unsafe_allow_html=True)
@@ -487,8 +470,6 @@ IMPORTANTE:
             "unified": [],
         }
 
-    dados["profile"] = dados["profile"].replace("Fougere", "Fougère").replace("fougere", "fougère")
-
     dados["profile"] = formatar_profile(dados["profile"])
 
     if algolia:
@@ -497,19 +478,18 @@ IMPORTANTE:
         dados["_num_reviews"]    = algolia.get("num_reviews") or {}
         dados["_godina"]         = algolia.get("godina")
         dados["_spol"]           = algolia.get("spol") or ""
-
     perfumistas = (perfume_oficial or {}).get("perfumers", [])
-    # Descarta texto genérico do Fragrantica quando não há perfumista creditado
-    # (ex: "companies such as Givaudan, Firmenich, International Flavors & Fragrances (IFF)")
-    TERMOS_GENERICOS_PERFUMISTA = [
-        "companies", "such as", "givaudan", "firmenich",
-        "international flavors", "iff", "symrise", "mane", "takasago",
-    ]
-    perfumistas = [
-        p for p in perfumistas
-        if not any(termo in p.lower() for termo in TERMOS_GENERICOS_PERFUMISTA)
-    ]
+    # Fallback: tenta extrair perfumista do og:description quando o scraper não achou
+    if not perfumistas and og_desc_text:
+        import re as _re
+        m_p = _re.search(
+            r"[Oo]s?\s+perfumistas?\s+que\s+assinam?\s+esta\s+fragrância\s+(?:é|são)\s*:?\s*(.+?)\.",
+            og_desc_text, _re.I
+        )
+        if m_p:
+            perfumistas = [n.strip() for n in _re.split(r",| e | and ", m_p.group(1)) if n.strip()]
     dados["_perfumers"] = perfumistas
+    dados["_designer_logo"] = (perfume_oficial or {}).get("designer_logo")
     dados["_image"]  = image_url
     dados["_origem"] = st.session_state.get("origem_notas")
     if "cache_perfumes" not in st.session_state:
@@ -611,9 +591,16 @@ if query:
             else:
                 estrelas_html = ""
 
-            _godina    = dados.get("_godina")
-            _spol      = dados.get("_spol") or ""
-            _perfumers = dados.get("_perfumers") or []
+            _godina         = dados.get("_godina")
+            _spol           = dados.get("_spol") or ""
+            _perfumers      = dados.get("_perfumers") or []
+            _designer_logo  = dados.get("_designer_logo") or ""
+            logo_html = (
+                f'<img src="{_designer_logo}" '
+                f'style="height:28px;max-width:80px;object-fit:contain;'
+                f'margin-left:6px;vertical-align:middle;opacity:0.85">'
+                if _designer_logo else ""
+            )
 
             meta_parts = []
             if _spol:     meta_parts.append(_spol)
@@ -649,7 +636,7 @@ if query:
                 f'<div style="flex-shrink:0">{img_tag}</div>'
                 f'<div style="flex:1;min-width:0">'
                 f'<div class="perfume-name">{dados["name"]}</div>'
-                f'<div class="perfume-brand">{dados["brand"]}</div>'
+                f'<div class="perfume-brand">{dados["brand"]}{logo_html}</div>'
                 f'<span class="profile-badge">{dados["profile"]}</span>'
             )
 
