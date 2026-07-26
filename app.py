@@ -86,6 +86,7 @@ div[data-testid="stColumns"] div[data-testid="stVerticalBlock"]:last-child butto
     color: #ccc !important;
     background: transparent !important;
 }
+.perfume-card-inner { margin-top: 0.5rem; }
 /* ── Responsivo mobile ── */
 @media (max-width: 640px) {
     .stMainBlockContainer {
@@ -98,6 +99,7 @@ div[data-testid="stColumns"] div[data-testid="stVerticalBlock"]:last-child butto
     .perfume-card-inner {
         flex-direction: column !important;
         align-items: center !important;
+        margin-top: -20px !important;
     }
 
     .perfume-card-inner img {
@@ -645,7 +647,7 @@ if query:
                 )
 
             card_top = (
-                f'<div class="perfume-card-inner" style="display:flex;gap:16px;align-items:flex-start;margin-top:0.5rem">'
+                f'<div class="perfume-card-inner" style="display:flex;gap:16px;align-items:flex-start">'
                 f'<div style="flex-shrink:0">{img_tag}</div>'
                 f'<div style="flex:1;min-width:0">'
                 f'<div class="perfume-name">{dados["name"]}</div>'
