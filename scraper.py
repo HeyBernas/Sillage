@@ -1,12 +1,13 @@
 import requests
 from bs4 import BeautifulSoup
 import re
+import streamlit as st
 
 HEADERS_FRAG = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8",
     "Accept-Language": "pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7",
-    "Accept-Encoding": "gzip, deflate, br",
+    "Accept-Encoding": "gzip, deflate",
     "Connection": "keep-alive",
     "Upgrade-Insecure-Requests": "1",
     "Sec-Fetch-Dest": "document",
@@ -367,13 +368,9 @@ class FragranticaScraper:
                         concentration = conc
                         break
 
-            # Imagem do perfume
+            # Imagem
             img_tag = soup.find("img", {"itemprop": "image"})
             image_url = img_tag["src"] if img_tag else None
-
-            # Logo da marca
-            logo_tag = soup.find("img", {"itemprop": "logo"})
-            designer_logo = logo_tag["src"] if logo_tag else None
 
             # Notas via og:description
             notes = {"top": [], "heart": [], "base": []}
@@ -495,7 +492,6 @@ class FragranticaScraper:
                 "brand":          brand,
                 "concentration":  concentration,
                 "perfumers":      perfumers,
-                "designer_logo":  designer_logo,
                 "url":            url,
             }
         except Exception as e:
