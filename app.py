@@ -381,15 +381,14 @@ def forcar_profile_do_classification(profile: str, classification_raw: str | Non
 
     base = termos_normalizados[:]
 
-    if len(termos_validos) == 1:
-        tem_gourmand = any("gourmand" in t.lower() for t in base)
-        for acorde in accords:
-            ja_tem = any(acorde.lower() in t.lower() or t.lower() in acorde.lower() for t in base)
-            eh_oposto = any(sao_opostos(t, acorde) for t in base)
-            eh_redundante = tem_gourmand and acorde.lower() == "doce"
-            if not ja_tem and not eh_oposto and not eh_redundante:
-                base.append(acorde)
-                break
+    tem_gourmand = any("gourmand" in t.lower() for t in base)
+    for acorde in accords:
+        ja_tem = any(acorde.lower() in t.lower() or t.lower() in acorde.lower() for t in base)
+        eh_oposto = any(sao_opostos(t, acorde) for t in base)
+        eh_redundante = tem_gourmand and acorde.lower() == "doce"
+        if not ja_tem and not eh_oposto and not eh_redundante:
+            base.append(acorde)
+            break
 
     return " ".join(base[:3])
 
