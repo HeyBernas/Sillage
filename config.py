@@ -89,19 +89,13 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
     "base": ["Nota 1", "Nota 2", "Nota 3"]
   },
   "occasions": ["Ocasião 1", "Ocasião 2"],
-  "seasons": {
-    "inverno": 8,
-    "primavera": 4,
-    "verao": 2,
-    "outono": 7
-  }
+  "seasons": ["Estação 1", "Estação 2"]
 }
 
 REGRAS FINAIS:
 - notes deve ser a parte mais detalhada do JSON.
 - Os acordes são listados em ordem de dominância — o PRIMEIRO é o mais importante. O profile DEVE refletir o primeiro e segundo acordes prioritariamente.
 - occasions e seasons devem ser inferidos com base nos primeiros acordes da lista.
-- seasons: cada estação recebe um valor de 0 a 10 indicando o quanto o perfume se adequa a ela. 10 = perfeito para essa estação, 0 = não se adequa. Os valores devem refletir a realidade do perfume — um perfume de inverno pesado terá inverno:9, verao:1. Um perfume versátil pode ter valores mais equilibrados.
 - Perfumes com Muitas notas cítricas na abertura precisam ter o perfil olfativo/profile Cítrico junto dos outros extraídos de "Classification"
 - Um perfume com acordes dominantes Cítrico, Aquático ou Fresco é de primavera/verão e uso diurno.
 - Não classifique como noturno ou outono/inverno sem evidência nos acordes dominantes.
