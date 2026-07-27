@@ -487,10 +487,16 @@ IMPORTANTE:
             "base":  ["Arrependimento eterno"],
             "unified": [],
         }
+dados["profile"] = dados["profile"].replace("Fougere", "Fougère").replace("fougere", "fougère")
+dados["profile"] = dados["profile"].replace("Couro", "Acoureado").replace("couro", "acoureado")
 
-    dados["profile"] = dados["profile"].replace("Fougere", "Fougère").replace("fougere", "fougère")
-    dados["profile"] = dados["profile"].replace("Couro", "Acoureado").replace("couro", "acoureado")
-    dados["profile"] = dados["profile"].replace("Baunilha", "Abaunilhado").replace("baunilha", "abaunilhado")
+dados["profile"] = (  
+    dados["profile"]
+    .replace("Baunilha", "__BAUNILHA__")
+    .replace("baunilha", "__baunilha__")
+    .replace("__BAUNILHA__", "Abaunilhado")
+    .replace("__baunilha__", "abaunilhado")
+)
 
 
     dados["profile"] = formatar_profile(dados["profile"])
