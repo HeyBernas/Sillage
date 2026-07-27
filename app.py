@@ -489,6 +489,9 @@ IMPORTANTE:
         }
 
     dados["profile"] = dados["profile"].replace("Fougere", "Fougère").replace("fougere", "fougère")
+    dados["profile"] = dados["profile"].replace("Couro", "Acoureado").replace("couro", "acoureado")
+    dados["profile"] = dados["profile"].replace("Baunilha", "Abaunilhado").replace("baunilha", "abaunilhado")
+
 
     dados["profile"] = formatar_profile(dados["profile"])
 
