@@ -454,6 +454,7 @@ IMPORTANTE:
   • Se o Resumo oficial estiver ausente, vazio, ou for genérico demais (ex: apenas cita a marca, sem indicar família olfativa), monte o profile combinando os Acordes principais mais dominantes.
   • Em ambos os casos, escreva o profile em português, de forma natural (ex: "Amadeirado Aquático", não apenas liste acordes em sequência).
 - Use a marca fornecida no contexto.
+- NUNCA ofereça respostas diferentes de perfil olfativo, se retorna por exemplo, cítrico gourmand no description é esse que você vai usar.
 - Não altere o nome oficial.
 {JSON_FORMAT_PROMPT}
 """}
