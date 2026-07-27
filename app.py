@@ -346,6 +346,55 @@ def garantir_aquatico_por_acordes(profile: str, accords: list) -> str:
     return " ".join(termos)
 
 
+def forcar_profile_do_classification(profile: str, classification_raw: str | None, accords: list) -> str:
+    """
+    Quando o classification vier do og:description com 2+ termos de família reconhecíveis,
+    usa esses termos como base imutável — a IA não pode reordenar.
+    """
+    if not classification_raw:
+        return profile
+
+    TRAD = {
+        # EN → PT
+        "citrus": "Cítrico", "woody": "Amadeirado", "oriental": "Oriental",
+        "floral": "Floral", "fresh": "Fresco", "spicy": "Especiado",
+        "aromatic": "Aromático", "green": "Verde", "fruity": "Frutado",
+        "gourmand": "Gourmand", "chypre": "Chipre", "leather": "Couro",
+        "aquatic": "Aquático", "amber": "Âmbar", "warm": "Quente",
+        "soft": "Suave", "powdery": "Empoudrado", "musky": "Almiscarado",
+        "fougere": "Fougère", "fougère": "Fougère",
+        # PT (garante capitalização correta)
+        "cítrico": "Cítrico", "amadeirado": "Amadeirado", "frutado": "Frutado",
+        "especiado": "Especiado", "aquático": "Aquático", "aromático": "Aromático",
+        "empoudrado": "Empoudrado", "almiscarado": "Almiscarado",
+    }
+    FAMILIAS = set(TRAD.values())
+
+    palavras = classification_raw.strip().split()
+    termos_normalizados = []
+    for p in palavras:
+        chave = p.lower().rstrip(".,;")
+        termos_normalizados.append(TRAD.get(chave, p.capitalize()))
+
+    # Só aplica quando há pelo menos 2 termos reconhecidos como família olfativa
+    termos_validos = [t for t in termos_normalizados if t in FAMILIAS]
+    if len(termos_validos) < 2:
+        return profile
+
+    # Base imutável = primeiros 2 termos do classification
+    base = termos_normalizados[:2]
+
+    # Tenta adicionar 1 acorde complementar (mesmo critério do montar_classification)
+    for acorde in accords:
+        ja_tem = any(acorde.lower() in t.lower() or t.lower() in acorde.lower() for t in base)
+        eh_oposto = any(sao_opostos(t, acorde) for t in base)
+        if not ja_tem and not eh_oposto:
+            base.append(acorde)
+            break
+
+    return " ".join(base[:3])
+
+
 def buscar_perfume(nome: str, pid: str | None = None) -> dict:
     cache_key = f"{nome.strip().lower()}::{pid or ''}"
     if cache_key in st.session_state.get("cache_perfumes", {}):
@@ -466,14 +515,25 @@ IMPORTANTE:
     marca_scraper = (perfume_oficial or {}).get("brand")
     dados = corrigir_marca_e_nome(dados, marca_scraper)
 
-    dados["profile"] = garantir_gourmand_do_classification(dados["profile"], fonte.get("classification"))
-    profile_aquatico = profile_aquatico_do_classification(
-        fonte.get("classification"), fonte.get("accords", [])
+    classification_raw = fonte.get("classification")
+
+    profile_forcado = forcar_profile_do_classification(
+        dados["profile"], classification_raw, fonte.get("accords", [])
     )
-    if profile_aquatico:
-        dados["profile"] = profile_aquatico
+
+    if profile_forcado != dados["profile"]:
+        # Classification confiável (2+ famílias) sobrescreveu a IA
+        dados["profile"] = profile_forcado
     else:
-        dados["profile"] = garantir_aquatico_por_acordes(dados["profile"], fonte.get("accords", []))
+        # Sem classification claro — aplica heurísticas de fallback
+        dados["profile"] = garantir_gourmand_do_classification(dados["profile"], classification_raw)
+        profile_aquatico = profile_aquatico_do_classification(
+            classification_raw, fonte.get("accords", [])
+        )
+        if profile_aquatico:
+            dados["profile"] = profile_aquatico
+        else:
+            dados["profile"] = garantir_aquatico_por_acordes(dados["profile"], fonte.get("accords", []))
 
     if "erba pura" in dados["name"].lower():
         dados["profile"] = "Oriental Frutado"
