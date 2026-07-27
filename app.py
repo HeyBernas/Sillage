@@ -542,7 +542,7 @@ IMPORTANTE:
         }
 
     dados["profile"] = dados["profile"].replace("Fougere", "Fougère").replace("fougere", "fougère")
-
+    dados["profile"] = dados["profile"].replace("Musk", "Almiscarado").replace("musk", "Almiscarado")
     dados["profile"] = formatar_profile(dados["profile"])
 
     if algolia:
