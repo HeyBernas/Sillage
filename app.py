@@ -376,21 +376,22 @@ def forcar_profile_do_classification(profile: str, classification_raw: str | Non
         chave = p.lower().rstrip(".,;")
         termos_normalizados.append(TRAD.get(chave, p.capitalize()))
 
-    # Só aplica quando há pelo menos 2 termos reconhecidos como família olfativa
+    # Aplica sempre que houver pelo menos 1 termo reconhecido como família olfativa
     termos_validos = [t for t in termos_normalizados if t in FAMILIAS]
-    if len(termos_validos) < 2:
+    if len(termos_validos) < 1:
         return profile
 
-    # Base imutável = primeiros 2 termos do classification
-    base = termos_normalizados[:2]
+    # Base imutável = todos os termos normalizados do classification
+    base = termos_normalizados[:]
 
-    # Tenta adicionar 1 acorde complementar (mesmo critério do montar_classification)
-    for acorde in accords:
-        ja_tem = any(acorde.lower() in t.lower() or t.lower() in acorde.lower() for t in base)
-        eh_oposto = any(sao_opostos(t, acorde) for t in base)
-        if not ja_tem and not eh_oposto:
-            base.append(acorde)
-            break
+    # Adiciona 1 acorde complementar apenas quando o classification tem 1 termo só
+    if len(termos_validos) == 1:
+        for acorde in accords:
+            ja_tem = any(acorde.lower() in t.lower() or t.lower() in acorde.lower() for t in base)
+            eh_oposto = any(sao_opostos(t, acorde) for t in base)
+            if not ja_tem and not eh_oposto:
+                base.append(acorde)
+                break
 
     return " ".join(base[:3])
 
