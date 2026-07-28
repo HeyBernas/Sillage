@@ -370,7 +370,7 @@ class FragranticaScraper:
                 )
                 if m_og:
                     classification = m_og.group(1).strip()
-                    st.caption(f"DEBUG og classification: {classification}")
+                st.caption(f"DEBUG og classification: {classification}")
             # Fallback: extrai do <p> da página (pode vir em EN)
             if not classification:
                 regex_pt  = r"é um perfume\s+([\w\s/áéíóúâêîôûãõàèìòùäëïöü]+?)\s+(?:Masculino|Feminino|Unissex|Compartilhado|Compartilhável)"
