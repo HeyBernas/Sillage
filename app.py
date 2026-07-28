@@ -439,6 +439,7 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
         .replace("Baunilha", "Abaunilhado")
         .replace("baunilha", "Abaunilhado")
     )
+    st.caption(f"DEBUG classification_raw: {classification_raw}")
     classification_enriquecida = montar_classification(
         classification_raw or None, fonte.get("accords", [])
     )
