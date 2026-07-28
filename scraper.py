@@ -361,18 +361,29 @@ class FragranticaScraper:
             year = year_m.group(1) if year_m else None
 
             classification = None
-            regex_pt  = r"é um perfume\s+([\w\s/áéíóúâêîôûãõàèìòùäëïöü]+?)\s+(?:Masculino|Feminino|Unissex|Compartilhado)"
-            regex_en1 = r"is a\s+([\w\s/]+?)\s+(?:fragrance|perfume)(?:\s+for\s+(?:men|women))?"
-            regex_en2 = r"([\w\s/]+?)\s+fragrance"
-            for p in soup.find_all("p"):
-                txt = p.get_text()
-                if "é um perfume" in txt or ("is a" in txt and "fragrance" in txt) or txt.strip().lower().endswith("fragrance"):
-                    m = re.search(regex_pt, txt, re.I)
-                    if not m: m = re.search(regex_en1, txt, re.I)
-                    if not m: m = re.search(regex_en2, txt.strip(), re.I)
-                    if m:
-                        classification = m.group(1).strip()
-                    break
+            # Tenta extrair classification do og:description (vem em PT quando disponível)
+            if og_desc:
+                desc_text = og_desc.get("content", "")
+                m_og = re.search(
+                    r"é um perfume\s+([\w\s/áéíóúâêîôûãõàèìòùäëïöü]+?)\s+(?:Masculino|Feminino|Unissex|Compartilhado|Compartilhável)",
+                    desc_text, re.I
+                )
+                if m_og:
+                    classification = m_og.group(1).strip()
+            # Fallback: extrai do <p> da página (pode vir em EN)
+            if not classification:
+                regex_pt  = r"é um perfume\s+([\w\s/áéíóúâêîôûãõàèìòùäëïöü]+?)\s+(?:Masculino|Feminino|Unissex|Compartilhado|Compartilhável)"
+                regex_en1 = r"is a\s+([\w\s/]+?)\s+(?:fragrance|perfume)(?:\s+for\s+(?:men|women))?"
+                regex_en2 = r"([\w\s/]+?)\s+fragrance"
+                for p in soup.find_all("p"):
+                    txt = p.get_text()
+                    if "é um perfume" in txt or ("is a" in txt and "fragrance" in txt) or txt.strip().lower().endswith("fragrance"):
+                        m = re.search(regex_pt, txt, re.I)
+                        if not m: m = re.search(regex_en1, txt, re.I)
+                        if not m: m = re.search(regex_en2, txt.strip(), re.I)
+                        if m:
+                            classification = m.group(1).strip()
+                        break
 
             acordes_com_peso = []
             for span in soup.find_all("span", class_="truncate"):
