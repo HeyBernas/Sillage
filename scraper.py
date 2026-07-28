@@ -369,6 +369,9 @@ class FragranticaScraper:
                     desc_text, re.I
                 )
                 if m_og:
+    classification = m_og.group(1).strip()
+    st.caption(f"DEBUG og classification: {classification}")
+                    
                     classification = m_og.group(1).strip()
             # Fallback: extrai do <p> da página (pode vir em EN)
             if not classification:
