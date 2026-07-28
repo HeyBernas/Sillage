@@ -545,7 +545,10 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
         contexto_marca += f"\nResumo oficial do Fragrantica (frase descritiva do perfume): {classification_enriquecida}"
     if not contexto_marca and algolia and algolia.get("nome"):
         contexto_marca = f"\nNome oficial: {algolia['nome']}"
-
+        
+        st.caption(f"Classification: {fonte.get('classification')}")
+        st.caption(f"Accords: {fonte.get('accords')}")
+        st.caption(f"Classification enriquecida: {classification_enriquecida}")
     response = client.chat.completions.create(
         model="openai/gpt-oss-120b",
         messages=[
@@ -573,6 +576,7 @@ IMPORTANTE:
     )
 
     dados = extract_json(response.choices[0].message.content)
+    st.caption(f"Profile IA: {dados['profile']}")
     dados = corrigir_nome(dados, nome)
     marca_scraper = (perfume_oficial or {}).get("brand")
     dados = corrigir_marca_e_nome(dados, marca_scraper)
