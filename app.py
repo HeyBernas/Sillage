@@ -348,7 +348,11 @@ def montar_classification(
     termos = classification.strip().split() if classification else []
     if len(termos) >= 2:
         base = termos[:2]
+        base_lower = {t.lower() for t in base}
+        eh_oriental_baunilha = "oriental" in base_lower and "baunilha" in base_lower
         for acorde in accords:
+            if eh_oriental_baunilha and acorde.lower() == "doce":
+                continue
             ja_representado = any(
                 acorde.lower() in t.lower() or t.lower() in acorde.lower()
                 for t in base
@@ -611,6 +615,13 @@ IMPORTANTE:
         dados["profile"]
         .replace("Couro", "Acoureado")
         .replace("couro", "acoureado")
+    )
+    dados["profile"] = (
+        dados["profile"]
+        .replace("Baunilha", "__BAUNILHA__")
+        .replace("baunilha", "__baunilha__")
+        .replace("__BAUNILHA__", "Abaunilhado")
+        .replace("__baunilha__", "abaunilhado")
     )
 
 
