@@ -425,6 +425,7 @@ class FragranticaScraper:
             for p in soup.find_all("p"):
                 txt = p.get_text()
                 if "é um perfume" in txt or ("is a" in txt and "fragrance" in txt) or txt.strip().lower().endswith("fragrance"):
+                    st.caption(f"DEBUG classification txt: {txt[:300]}")
                     m = re.search(regex_pt, txt, re.I)
                     if not m: m = re.search(regex_en1, txt, re.I)
                     if not m: m = re.search(regex_en2, txt.strip(), re.I)
