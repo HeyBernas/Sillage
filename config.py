@@ -50,6 +50,7 @@ Ex:
 - Tonka Bean -> Fava Tonka
 - Star Anise -> Anis Estrelado
 - Fougere -> Fougère
+- Oriental baunilha -> Oriental abaunilhado
 - fougere -> fougère
 - Spicy Notes -> Notas Especiadas
 - Chypre -> Chipre
