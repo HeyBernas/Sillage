@@ -100,6 +100,7 @@ REGRAS FINAIS:
 - Perfumes com Muitas notas cítricas na abertura precisam ter o perfil olfativo/profile Cítrico junto dos outros extraídos de "Classification"
 - Um perfume com acordes dominantes Cítrico, Aquático ou Fresco é de primavera/verão e uso diurno.
 - Não classifique como noturno ou outono/inverno sem evidência nos acordes dominantes.
+- Quando o Resumo oficial contiver "Vanilla" ou "Baunilha", traduza para "Abaunilhado" no profile (ex: "Oriental Vanilla" → "Oriental Abaunilhado").
 - concentration e brand devem refletir exatamente o que foi fornecido no contexto.
 - NUNCA classifique Gourmand como primavera/verão ou diurno.
 """
