@@ -35,7 +35,7 @@ DICIONARIO_ACORDES = {
     "amber": "Oriental/Âmbar", "woody": "Amadeirado",
     "warm spicy": "Especiado Quente", "fresh spicy": "Especiado Fresco",
     "soft spicy": "Especiado Suave", "citrus": "Cítrico", "aromatic": "Aromático",
-    "powdery": "Atalcado", "vanilla": "Abaunilhado", "leather": "Couro",
+    "powdery": "Atalcado", "vanilla": "Baunilha", "leather": "Couro",
     "balsamic": "Balsâmico", "sweet": "Doce", "smoky": "Defumado",
     "animalic": "Animálico", "patchouli": "Patchouli", "musky": "Almiscarado",
     "floral": "Floral", "aquatic": "Aquático", "green": "Verde", "fruity": "Frutado",
@@ -373,8 +373,6 @@ class FragranticaScraper:
                     if not m: m = re.search(regex_en2, txt.strip(), re.I)
                     if m:
                         classification = m.group(1).strip()
-                        # Traduz Vanilla→Abaunilhado direto na fonte
-                        classification = classification.replace("Vanilla", "Abaunilhado").replace("vanilla", "Abaunilhado")
                     break
 
             acordes_com_peso = []
