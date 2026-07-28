@@ -159,7 +159,6 @@ def autocomplete_algolia(query: str) -> list[dict]:
                                "slug": slug, "thumbnail": thumb, "id": pid})
         return sugestoes
     except Exception as e:
-        print(f"[Autocomplete] Erro: {e}")
         return []
 
 
@@ -424,8 +423,6 @@ class FragranticaScraper:
                         nome_p = a_tag.get_text().strip()
                         if nome_p and nome_p not in perfumers and len(nome_p) > 2 and nome_p.lower() != "perfumers":
                             perfumers.append(nome_p)
-            st.write("SCRAPER classification:", classification)
-            st.write("SCRAPER accords:", [a[0] for a in acordes_com_peso[:8]])
 
             return {
                 "notes":          notes,
