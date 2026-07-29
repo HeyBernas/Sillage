@@ -361,13 +361,18 @@ class FragranticaScraper:
             year = year_m.group(1) if year_m else None
 
             classification = None
-            # Tenta extrair classification do og:description (vem em PT quando disponível)
+            # Tenta extrair classification do og:description (vem em PT ou EN)
             if og_desc:
                 desc_text = og_desc.get("content", "")
                 m_og = re.search(
                     r"é um perfume\s+([\w\s/áéíóúâêîôûãõàèìòùäëïöü]+?)\s+(?:Masculino|Feminino|Unissex|Compartilhado|Compartilhável)",
                     desc_text, re.I
                 )
+                if not m_og:
+                    m_og = re.search(
+                        r"is a\s+([\w\s/]+?)\s+(?:fragrance|perfume)(?:\s+for\s+(?:men|women))?",
+                        desc_text, re.I
+                    )
                 if m_og:
                     classification = m_og.group(1).strip()
             # Fallback: extrai do <p> da página (pode vir em EN)
