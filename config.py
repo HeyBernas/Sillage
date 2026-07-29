@@ -102,5 +102,4 @@ REGRAS FINAIS:
 - Não classifique como noturno ou outono/inverno sem evidência nos acordes dominantes.
 - concentration e brand devem refletir exatamente o que foi fornecido no contexto.
 - NUNCA classifique Gourmand como primavera/verão ou diurno.
-- NUNCA varie o perfil olfativo. Se por exemplo, em algum dos casos, ter como perfil olfativo Floral amadeirado almiscarado, ou oriental abaunilhado, então é o que você vai mostrar. 
 """
