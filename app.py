@@ -349,9 +349,10 @@ def montar_classification(
     if len(termos) >= 2:
         base = termos[:2]
         base_lower = {t.lower() for t in base}
-        eh_oriental_baunilha = "oriental" in base_lower and "baunilha" in base_lower
+        tem_baunilha = "baunilha" in base_lower or "vanilla" in base_lower
+        eh_oriental_baunilha = "oriental" in base_lower and tem_baunilha
         for acorde in accords:
-            if eh_oriental_baunilha and acorde.lower() == "doce":
+            if tem_baunilha and acorde.lower() == "doce":
                 continue
             ja_representado = any(
                 acorde.lower() in t.lower() or t.lower() in acorde.lower()
@@ -549,7 +550,6 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
         contexto_marca += f"\nResumo oficial do Fragrantica (frase descritiva do perfume): {classification_enriquecida}"
     if not contexto_marca and algolia and algolia.get("nome"):
         contexto_marca = f"\nNome oficial: {algolia['nome']}"
-    st.caption(f"DEBUG contexto: {contexto_marca}")
 
     response = client.chat.completions.create(
         model="openai/gpt-oss-120b",
