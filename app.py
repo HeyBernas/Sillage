@@ -620,6 +620,8 @@ IMPORTANTE:
         dados["profile"]
         .replace("Baunilha", "__BAUNILHA__")
         .replace("baunilha", "__baunilha__")
+        .replace("Vanilla", "__BAUNILHA__")
+        .replace("vanilla", "__baunilha__")
         .replace("__BAUNILHA__", "Abaunilhado")
         .replace("__baunilha__", "abaunilhado")
     )
