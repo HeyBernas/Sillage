@@ -51,6 +51,7 @@ Ex:
 - Star Anise -> Anis Estrelado
 - Fougere -> Fougère
 - fougere -> fougère
+- Oriental vanilla -> Oriental abaunilhado
 - Spicy Notes -> Notas Especiadas
 - Chypre -> Chipre
 - Labdanum -> Ládano
