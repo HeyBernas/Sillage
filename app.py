@@ -550,7 +550,6 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
         contexto_marca += f"\nResumo oficial do Fragrantica (frase descritiva do perfume): {classification_enriquecida}"
     if not contexto_marca and algolia and algolia.get("nome"):
         contexto_marca = f"\nNome oficial: {algolia['nome']}"
-    
 
     response = client.chat.completions.create(
         model="openai/gpt-oss-120b",
@@ -612,6 +611,11 @@ IMPORTANTE:
         dados["profile"]
         .replace("Fougere", "Fougère")
         .replace("fougere", "fougère")
+    )
+    dados["profile"] = (
+        dados["profile"]
+        .replace("Musk", "Almiscarado")
+        .replace("musk", "Almiscarado")
     )
     dados["profile"] = (
         dados["profile"]
