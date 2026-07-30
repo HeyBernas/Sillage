@@ -350,10 +350,10 @@ def montar_classification(
         base = termos[:2]
         base_lower = {t.lower() for t in base}
         tem_baunilha = "baunilha" in base_lower or "vanilla" in base_lower
-        eh_oriental_baunilha = "oriental" in base_lower and tem_baunilha
+        # Se tiver baunilha/vanilla na base, não adiciona acorde — classificação já é completa
+        if tem_baunilha:
+            return " ".join(base)
         for acorde in accords:
-            if tem_baunilha and acorde.lower() == "doce":
-                continue
             ja_representado = any(
                 acorde.lower() in t.lower() or t.lower() in acorde.lower()
                 for t in base
