@@ -187,7 +187,7 @@ def _hit_to_dict(hit: dict) -> dict:
     thumb  = hit.get("thumbnail", "")
     titulo = hit.get("naslov", "")
     image_url = f"https://fimgs.net/mdimg/perfume-thumbs/375x500.{pid}.jpg" if pid else thumb
-    url = f"https://www.fragrantica.com.br/perfume/{slug}-{pid}.html" if slug and pid else None
+    url = f"https://www.fragrantica.com/perfume/{slug}-{pid}.html" if slug and pid else None
     rating         = hit.get("rating")
     rating_rounded = hit.get("rating_rounded")
     num_reviews    = hit.get("num_reviews") or {}
