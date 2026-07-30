@@ -622,18 +622,11 @@ IMPORTANTE:
         .replace("Couro", "Acoureado")
         .replace("couro", "acoureado")
     )
-    dados["profile"] = (
-        dados["profile"]
-        .replace("Abaunilhado", "__ABAUNILHADO__")
-        .replace("abaunilhado", "__abaunilhado__")
-        .replace("Baunilha", "__BAUNILHA__")
-        .replace("baunilha", "__baunilha__")
-        .replace("Vanilla", "__BAUNILHA__")
-        .replace("vanilla", "__baunilha__")
-        .replace("__BAUNILHA__", "Abaunilhado")
-        .replace("__baunilha__", "abaunilhado")
-        .replace("__ABAUNILHADO__", "Abaunilhado")
-        .replace("__abaunilhado__", "abaunilhado")
+    dados["profile"] = re.sub(
+        r'\b(abaunilhado|baunilha|vanilla)\b',
+        'Abaunilhado',
+        dados["profile"],
+        flags=re.IGNORECASE
     )
 
 
