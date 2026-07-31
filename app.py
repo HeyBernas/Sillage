@@ -491,24 +491,6 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
             heart=", ".join(n["heart"]) if n["heart"] else "não encontrado",
             base=", ".join(n["base"]) if n["base"] else "não encontrado",
         )
-        # Busca og:description mesmo quando o scraper já encontrou as notas
-        if frag_url and not og_desc_text:
-            try:
-                _page = requests.get(
-                    frag_url,
-                    timeout=12,
-                    headers={
-                        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-                        "Accept-Language": "pt-BR,pt;q=0.9",
-                        "Referer": "https://www.google.com/",
-                    },
-                )
-                if _page.status_code == 200:
-                    _og = BeautifulSoup(_page.text, "html.parser").find("meta", property="og:description")
-                    if _og:
-                        og_desc_text = _og.get("content", "")
-            except Exception:
-                pass
     elif perfume_oficial and not any(perfume_oficial["notes"].values()):
         try:
             page = requests.get(
@@ -566,8 +548,6 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
     )
     if classification_enriquecida:
         contexto_marca += f"\nResumo oficial do Fragrantica (frase descritiva do perfume): {classification_enriquecida}"
-    if og_desc_text:
-        contexto_marca += f"\nog:description (família olfativa oficial, PRIORIDADE MÁXIMA para o profile): {og_desc_text}"
     if not contexto_marca and algolia and algolia.get("nome"):
         contexto_marca = f"\nNome oficial: {algolia['nome']}"
 
