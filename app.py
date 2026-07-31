@@ -561,6 +561,34 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
     if not contexto_marca and algolia and algolia.get("nome"):
         contexto_marca = f"\nNome oficial: {algolia['nome']}"
 
+    # Extrai família olfativa do og:description via código — mais confiável que deixar a IA interpretar
+    familia_og = None
+    if og_desc_text:
+        m = re.search(r'é um perfume\s+(.+?)\s+(?:Masculino|Feminino|Unissex)', og_desc_text, re.I)
+        if m:
+            familia_og = m.group(1).strip()
+
+    # Se a família tiver baunilha/vanilla, passa como profile fixo (sem acorde bonus)
+    # Caso contrário, passa como sugestão base e a IA ainda pode adicionar 1 acorde das barrinhas
+    tem_baunilha_og = familia_og and bool(re.search(r'\b(baunilha|vanilla)\b', familia_og, re.I))
+    if familia_og:
+        if tem_baunilha_og:
+            instrucao_profile = (
+                f"- Perfil olfativo FIXO (não altere, não adicione termos): \"{familia_og}\" "
+                f"(traduzindo apenas: Baunilha → Abaunilhado, Vanilla → Abaunilhado)."
+            )
+        else:
+            instrucao_profile = (
+                f"- Perfil olfativo base (extraído do og:description): \"{familia_og}\". "
+                f"Você pode complementar com 1 acorde das barrinhas se fizer sentido, mas mantenha a família base."
+            )
+    else:
+        instrucao_profile = (
+            "- Perfil olfativo: use o \"Resumo oficial\" se disponível e claro; "
+            "caso contrário, monte combinando os \"Acordes principais\" mais dominantes. "
+            "Escreva em português natural."
+        )
+
     response = client.chat.completions.create(
         model="openai/gpt-oss-120b",
         messages=[
@@ -573,12 +601,7 @@ Contexto:
 {notas_contexto}
 
 IMPORTANTE:
-- Perfil olfativo: você recebeu até três fontes — "og:description", "Resumo oficial" e "Acordes principais". Use esta ordem de prioridade:
-  1. Se houver "og:description", extraia a família olfativa diretamente dele (ex: "perfume Couro Masculino" → profile "Couro Masculino"). É a fonte de MAIOR PRIORIDADE.
-  2. Se não houver og:description mas houver "Resumo oficial" com família olfativa clara, use-o.
-  3. Se nenhum dos dois, monte o profile combinando os "Acordes principais" mais dominantes.
-  • Escreva sempre em português natural (ex: "Amadeirado Aquático", "Couro Especiado").
-  • Use EXATAMENTE os termos que a fonte de maior prioridade indica — não adicione nem remova famílias olfativas.
+{instrucao_profile}
 - Use a marca fornecida no contexto.
 - Não altere o nome oficial.
 {JSON_FORMAT_PROMPT}
@@ -640,11 +663,6 @@ IMPORTANTE:
         dados["profile"],
         flags=re.IGNORECASE
     )
-
-    # Perfis com Abaunilhado não recebem acorde extra — trunca em 2 termos
-    if "abaunilhado" in dados["profile"].lower():
-        termos = dados["profile"].split()
-        dados["profile"] = " ".join(termos[:2])
 
     dados["profile"] = formatar_profile(dados["profile"])
 
