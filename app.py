@@ -477,30 +477,6 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
         perfume_oficial = scraper.get_perfume_data(frag_url)
     st.session_state["perfume_image"] = image_url
 
-    # ── Busca o og:description SEMPRE que tiver URL ──────────────────────────
-    # Independente de o scraper ter retornado notas ou não, o og:description
-    # contém a família olfativa oficial e precisa chegar ao prompt.
-    if frag_url:
-        try:
-            page = requests.get(
-                frag_url,
-                timeout=12,
-                headers={
-                    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-                    "Accept-Language": "pt-BR,pt;q=0.9",
-                    "Referer": "https://www.google.com/",
-                },
-            )
-            if page.status_code == 200:
-                html_content = page.text
-                og = BeautifulSoup(html_content, "html.parser").find(
-                    "meta", property="og:description"
-                )
-                if og:
-                    og_desc_text = og.get("content", "")
-        except Exception:
-            pass
-
     html_para_meta = html_content
     metadados_html = extrair_metadados_do_html(html_para_meta) if html_para_meta else {}
 
@@ -515,18 +491,34 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
             heart=", ".join(n["heart"]) if n["heart"] else "não encontrado",
             base=", ".join(n["base"]) if n["base"] else "não encontrado",
         )
-    elif html_content:
-        # Scraper não encontrou notas — tenta extrair direto do HTML já baixado
+    elif perfume_oficial and not any(perfume_oficial["notes"].values()):
         try:
-            notas_reais = extrair_notas_do_html(html_content)
-            if notas_reais and any(notas_reais.values()):
-                origem_notas = "Fragrantica (Dados Reais)"
-                notas_contexto = NOTAS_REAIS_TEMPLATE.format(
-                    top=", ".join(notas_reais["top"]) if notas_reais["top"] else "não encontrado",
-                    heart=", ".join(notas_reais["heart"]) if notas_reais["heart"] else "não encontrado",
-                    base=", ".join(notas_reais["base"]) if notas_reais["base"] else "não encontrado",
+            page = requests.get(
+                frag_url,
+                timeout=12,
+                headers={
+                    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+                    "Accept-Language": "pt-BR,pt;q=0.9",
+                    "Referer": "[https://www.google.com/](https://www.google.com/)",
+                },
+            )
+            if page.status_code == 200:
+                html_content = page.text
+                og = BeautifulSoup(html_content, "html.parser").find(
+                    "meta", property="og:description"
                 )
-        except Exception:
+                if og:
+                    og_desc_text = og.get("content", "")
+                notas_reais = extrair_notas_do_html(html_content)
+                if notas_reais and any(notas_reais.values()):
+                    origem_notas = "Fragrantica (Dados Reais)"
+                    notas_contexto = NOTAS_REAIS_TEMPLATE.format(
+                        top=", ".join(notas_reais["top"]) if notas_reais["top"] else "não encontrado",
+                        heart=", ".join(notas_reais["heart"]) if notas_reais["heart"] else "não encontrado",
+                        base=", ".join(notas_reais["base"]) if notas_reais["base"] else "não encontrado",
+                    )
+                    html_para_meta = html_content
+        except Exception as e:
             pass
 
     if not notas_contexto:
@@ -556,48 +548,8 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
     )
     if classification_enriquecida:
         contexto_marca += f"\nResumo oficial do Fragrantica (frase descritiva do perfume): {classification_enriquecida}"
-    if og_desc_text:
-        contexto_marca += f"\nog:description do Fragrantica (MAIOR PRIORIDADE para o profile): {og_desc_text}"
     if not contexto_marca and algolia and algolia.get("nome"):
         contexto_marca = f"\nNome oficial: {algolia['nome']}"
-
-    # Extrai e traduz a família olfativa do og:description via código
-    # A IA não interpreta — recebe o valor já pronto
-    familia_og = None
-    if og_desc_text:
-        m = re.search(r'é um perfume\s+(.+?)\s+(?:Masculino|Feminino|Unissex)', og_desc_text, re.I)
-        if m:
-            raw = m.group(1).strip()
-            # Aplica todas as traduções/normalizações aqui mesmo
-            raw = raw.replace("Fougere", "Fougère").replace("fougere", "fougère")
-            raw = raw.replace("Musk", "Almiscarado").replace("musk", "Almiscarado")
-            raw = raw.replace("Couro", "Acoureado").replace("couro", "acoureado")
-            raw = re.sub(r'\b(baunilha|vanilla)\b', 'Abaunilhado', raw, flags=re.I)
-            # Capitaliza primeiro termo
-            familia_og = raw[0].upper() + raw[1:] if raw else raw
-
-    tem_baunilha_og = familia_og and bool(re.search(r'\bAbaunilhado\b', familia_og))
-    accords_list = fonte.get("accords", [])
-    if familia_og:
-        if tem_baunilha_og:
-            instrucao_profile = (
-                f"- Perfil olfativo FIXO: \"{familia_og}\". "
-                f"Use exatamente esse valor, sem alterar nem adicionar nenhum termo."
-            )
-        else:
-            accords_str = ", ".join(accords_list) if accords_list else "nenhum disponível"
-            instrucao_profile = (
-                f"- Perfil olfativo base OBRIGATÓRIO: \"{familia_og}\" — mantenha esses termos exatos, não os substitua.\n"
-                f"  Você pode acrescentar 1 único acorde desta lista ao final: {accords_str}.\n"
-                f"  Exemplo: se a base for \"Aromático Fougère\" e o acorde mais relevante for \"Amadeirado\", retorne \"Aromático Fougère Amadeirado\".\n"
-                f"  Se nenhum acorde agregar valor, retorne apenas a base."
-            )
-    else:
-        instrucao_profile = (
-            "- Perfil olfativo: use o \"Resumo oficial\" se disponível e claro; "
-            "caso contrário, monte combinando os \"Acordes principais\" mais dominantes. "
-            "Escreva em português natural."
-        )
 
     response = client.chat.completions.create(
         model="openai/gpt-oss-120b",
@@ -611,8 +563,12 @@ Contexto:
 {notas_contexto}
 
 IMPORTANTE:
-{instrucao_profile}
+- Perfil olfativo: você recebeu duas fontes possíveis — os "Acordes principais" (peso das barrinhas) e o "Resumo oficial" (frase descritiva do site). Elas às vezes divergem porque medem coisas diferentes.
+  • Se o Resumo oficial contiver uma família olfativa clara e reconhecível (ex: "Woody Aquatic", "Amadeirado Aquático", "Oriental Spicy"), priorize-o como base do profile — ele é a classificação oficial resumida pelo próprio Fragrantica.
+  • Se o Resumo oficial estiver ausente, vazio, ou for genérico demais (ex: apenas cita a marca, sem indicar família olfativa), monte o profile combinando os Acordes principais mais dominantes.
+  • Em ambos os casos, escreva o profile em português, de forma natural (ex: "Amadeirado Aquático", não apenas liste acordes em sequência).
 - Use a marca fornecida no contexto.
+- NUNCA ofereça respostas diferentes de perfil olfativo, se retorna por exemplo, cítrico gourmand no description é esse que você vai usar.
 - Não altere o nome oficial.
 {JSON_FORMAT_PROMPT}
 """,
@@ -673,6 +629,7 @@ IMPORTANTE:
         dados["profile"],
         flags=re.IGNORECASE
     )
+
 
     dados["profile"] = formatar_profile(dados["profile"])
 
