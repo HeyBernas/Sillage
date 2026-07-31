@@ -477,6 +477,31 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
         perfume_oficial = scraper.get_perfume_data(frag_url)
     st.session_state["perfume_image"] = image_url
 
+    # ── Busca o og:description SEMPRE que tiver URL ──────────────────────────
+    # Independente de o scraper ter retornado notas ou não, o og:description
+    # contém a família olfativa oficial ("perfume Couro Masculino", etc.)
+    # e precisa chegar ao prompt para que o profile seja correto.
+    if frag_url:
+        try:
+            page = requests.get(
+                frag_url,
+                timeout=12,
+                headers={
+                    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+                    "Accept-Language": "pt-BR,pt;q=0.9",
+                    "Referer": "https://www.google.com/",
+                },
+            )
+            if page.status_code == 200:
+                html_content = page.text
+                og = BeautifulSoup(html_content, "html.parser").find(
+                    "meta", property="og:description"
+                )
+                if og:
+                    og_desc_text = og.get("content", "")
+        except Exception:
+            pass
+
     html_para_meta = html_content
     metadados_html = extrair_metadados_do_html(html_para_meta) if html_para_meta else {}
 
@@ -491,34 +516,18 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
             heart=", ".join(n["heart"]) if n["heart"] else "não encontrado",
             base=", ".join(n["base"]) if n["base"] else "não encontrado",
         )
-    elif perfume_oficial and not any(perfume_oficial["notes"].values()):
+    elif html_content:
+        # Scraper não encontrou notas — tenta extrair direto do HTML já baixado
         try:
-            page = requests.get(
-                frag_url,
-                timeout=12,
-                headers={
-                    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-                    "Accept-Language": "pt-BR,pt;q=0.9",
-                    "Referer": "[https://www.google.com/](https://www.google.com/)",
-                },
-            )
-            if page.status_code == 200:
-                html_content = page.text
-                og = BeautifulSoup(html_content, "html.parser").find(
-                    "meta", property="og:description"
+            notas_reais = extrair_notas_do_html(html_content)
+            if notas_reais and any(notas_reais.values()):
+                origem_notas = "Fragrantica (Dados Reais)"
+                notas_contexto = NOTAS_REAIS_TEMPLATE.format(
+                    top=", ".join(notas_reais["top"]) if notas_reais["top"] else "não encontrado",
+                    heart=", ".join(notas_reais["heart"]) if notas_reais["heart"] else "não encontrado",
+                    base=", ".join(notas_reais["base"]) if notas_reais["base"] else "não encontrado",
                 )
-                if og:
-                    og_desc_text = og.get("content", "")
-                notas_reais = extrair_notas_do_html(html_content)
-                if notas_reais and any(notas_reais.values()):
-                    origem_notas = "Fragrantica (Dados Reais)"
-                    notas_contexto = NOTAS_REAIS_TEMPLATE.format(
-                        top=", ".join(notas_reais["top"]) if notas_reais["top"] else "não encontrado",
-                        heart=", ".join(notas_reais["heart"]) if notas_reais["heart"] else "não encontrado",
-                        base=", ".join(notas_reais["base"]) if notas_reais["base"] else "não encontrado",
-                    )
-                    html_para_meta = html_content
-        except Exception as e:
+        except Exception:
             pass
 
     if not notas_contexto:
@@ -548,6 +557,9 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
     )
     if classification_enriquecida:
         contexto_marca += f"\nResumo oficial do Fragrantica (frase descritiva do perfume): {classification_enriquecida}"
+    # og:description é a fonte mais confiável de família olfativa — sempre incluir quando disponível
+    if og_desc_text:
+        contexto_marca += f"\nog:description do Fragrantica (texto da página, MAIOR PRIORIDADE para o profile): {og_desc_text}"
     if not contexto_marca and algolia and algolia.get("nome"):
         contexto_marca = f"\nNome oficial: {algolia['nome']}"
 
@@ -563,12 +575,13 @@ Contexto:
 {notas_contexto}
 
 IMPORTANTE:
-- Perfil olfativo: você recebeu duas fontes possíveis — os "Acordes principais" (peso das barrinhas) e o "Resumo oficial" (frase descritiva do site). Elas às vezes divergem porque medem coisas diferentes.
-  • Se o Resumo oficial contiver uma família olfativa clara e reconhecível (ex: "Woody Aquatic", "Amadeirado Aquático", "Oriental Spicy"), priorize-o como base do profile — ele é a classificação oficial resumida pelo próprio Fragrantica.
-  • Se o Resumo oficial estiver ausente, vazio, ou for genérico demais (ex: apenas cita a marca, sem indicar família olfativa), monte o profile combinando os Acordes principais mais dominantes.
-  • Em ambos os casos, escreva o profile em português, de forma natural (ex: "Amadeirado Aquático", não apenas liste acordes em sequência).
+- Perfil olfativo: você recebeu até três fontes — "og:description", "Resumo oficial" e "Acordes principais". Use esta ordem de prioridade:
+  1. Se houver "og:description", extraia a família olfativa diretamente dele (ex: "perfume Couro Masculino" → profile "Couro Masculino"). É a fonte de MAIOR PRIORIDADE.
+  2. Se não houver og:description mas houver "Resumo oficial" com família olfativa clara (ex: "Woody Aquatic"), use-o.
+  3. Se nenhum dos dois estiver disponível, monte o profile combinando os "Acordes principais" mais dominantes.
+  • Em todos os casos, escreva o profile em português, de forma natural (ex: "Amadeirado Aquático", "Couro Especiado").
 - Use a marca fornecida no contexto.
-- NUNCA ofereça respostas diferentes de perfil olfativo, se retorna por exemplo, cítrico gourmand no description é esse que você vai usar.
+- NUNCA invente uma família olfativa diferente da que está nas fontes acima.
 - Não altere o nome oficial.
 {JSON_FORMAT_PROMPT}
 """,
