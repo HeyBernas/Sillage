@@ -598,7 +598,7 @@ IMPORTANTE:
     if "erba pura" in dados["name"].lower():
         dados["profile"] = "Oriental Frutado"
   
-    if "Green Irish Tweed" in dados["name"].lower():
+    if "green irish tweed" in dados["name"].lower():
         dados["profile"] = "Floral amadeirado almiscarado"
 
     if "1 million parfum" in dados["name"].lower():
