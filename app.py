@@ -561,26 +561,33 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
     if not contexto_marca and algolia and algolia.get("nome"):
         contexto_marca = f"\nNome oficial: {algolia['nome']}"
 
-    # Extrai família olfativa do og:description via código — mais confiável que deixar a IA interpretar
+    # Extrai e traduz a família olfativa do og:description via código
+    # A IA não interpreta — recebe o valor já pronto
     familia_og = None
     if og_desc_text:
         m = re.search(r'é um perfume\s+(.+?)\s+(?:Masculino|Feminino|Unissex)', og_desc_text, re.I)
         if m:
-            familia_og = m.group(1).strip()
+            raw = m.group(1).strip()
+            # Aplica todas as traduções/normalizações aqui mesmo
+            raw = raw.replace("Fougere", "Fougère").replace("fougere", "fougère")
+            raw = raw.replace("Musk", "Almiscarado").replace("musk", "Almiscarado")
+            raw = raw.replace("Couro", "Acoureado").replace("couro", "acoureado")
+            raw = re.sub(r'\b(baunilha|vanilla)\b', 'Abaunilhado', raw, flags=re.I)
+            # Capitaliza primeiro termo
+            familia_og = raw[0].upper() + raw[1:] if raw else raw
 
-    # Se a família tiver baunilha/vanilla, passa como profile fixo (sem acorde bonus)
-    # Caso contrário, passa como sugestão base e a IA ainda pode adicionar 1 acorde das barrinhas
-    tem_baunilha_og = familia_og and bool(re.search(r'\b(baunilha|vanilla)\b', familia_og, re.I))
+    tem_baunilha_og = familia_og and bool(re.search(r'\bAbaunilhado\b', familia_og))
     if familia_og:
         if tem_baunilha_og:
             instrucao_profile = (
-                f"- Perfil olfativo FIXO (não altere, não adicione termos): \"{familia_og}\" "
-                f"(traduzindo apenas: Baunilha → Abaunilhado, Vanilla → Abaunilhado)."
+                f"- Perfil olfativo FIXO: \"{familia_og}\". "
+                f"Use exatamente esse valor, sem alterar nem adicionar nenhum termo."
             )
         else:
             instrucao_profile = (
-                f"- Perfil olfativo base (extraído do og:description): \"{familia_og}\". "
-                f"Você pode complementar com 1 acorde das barrinhas se fizer sentido, mas mantenha a família base."
+                f"- Perfil olfativo base (já traduzido): \"{familia_og}\". "
+                f"Você pode acrescentar 1 acorde das barrinhas ao final se fizer sentido, "
+                f"mas não substitua nem remova nenhum dos termos da base."
             )
     else:
         instrucao_profile = (
