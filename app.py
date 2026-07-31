@@ -577,6 +577,7 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
             familia_og = raw[0].upper() + raw[1:] if raw else raw
 
     tem_baunilha_og = familia_og and bool(re.search(r'\bAbaunilhado\b', familia_og))
+    accords_list = fonte.get("accords", [])
     if familia_og:
         if tem_baunilha_og:
             instrucao_profile = (
@@ -584,10 +585,12 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
                 f"Use exatamente esse valor, sem alterar nem adicionar nenhum termo."
             )
         else:
+            accords_str = ", ".join(accords_list) if accords_list else "nenhum disponível"
             instrucao_profile = (
-                f"- Perfil olfativo base (já traduzido): \"{familia_og}\". "
-                f"Você pode acrescentar 1 acorde das barrinhas ao final se fizer sentido, "
-                f"mas não substitua nem remova nenhum dos termos da base."
+                f"- Perfil olfativo base OBRIGATÓRIO: \"{familia_og}\" — mantenha esses termos exatos, não os substitua.\n"
+                f"  Você pode acrescentar 1 único acorde desta lista ao final: {accords_str}.\n"
+                f"  Exemplo: se a base for \"Aromático Fougère\" e o acorde mais relevante for \"Amadeirado\", retorne \"Aromático Fougère Amadeirado\".\n"
+                f"  Se nenhum acorde agregar valor, retorne apenas a base."
             )
     else:
         instrucao_profile = (
