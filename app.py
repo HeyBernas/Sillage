@@ -479,8 +479,7 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
 
     # ── Busca o og:description SEMPRE que tiver URL ──────────────────────────
     # Independente de o scraper ter retornado notas ou não, o og:description
-    # contém a família olfativa oficial ("perfume Couro Masculino", etc.)
-    # e precisa chegar ao prompt para que o profile seja correto.
+    # contém a família olfativa oficial e precisa chegar ao prompt.
     if frag_url:
         try:
             page = requests.get(
@@ -557,9 +556,8 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
     )
     if classification_enriquecida:
         contexto_marca += f"\nResumo oficial do Fragrantica (frase descritiva do perfume): {classification_enriquecida}"
-    # og:description é a fonte mais confiável de família olfativa — sempre incluir quando disponível
     if og_desc_text:
-        contexto_marca += f"\nog:description do Fragrantica (texto da página, MAIOR PRIORIDADE para o profile): {og_desc_text}"
+        contexto_marca += f"\nog:description do Fragrantica (MAIOR PRIORIDADE para o profile): {og_desc_text}"
     if not contexto_marca and algolia and algolia.get("nome"):
         contexto_marca = f"\nNome oficial: {algolia['nome']}"
 
@@ -577,11 +575,11 @@ Contexto:
 IMPORTANTE:
 - Perfil olfativo: você recebeu até três fontes — "og:description", "Resumo oficial" e "Acordes principais". Use esta ordem de prioridade:
   1. Se houver "og:description", extraia a família olfativa diretamente dele (ex: "perfume Couro Masculino" → profile "Couro Masculino"). É a fonte de MAIOR PRIORIDADE.
-  2. Se não houver og:description mas houver "Resumo oficial" com família olfativa clara (ex: "Woody Aquatic"), use-o.
-  3. Se nenhum dos dois estiver disponível, monte o profile combinando os "Acordes principais" mais dominantes.
-  • Em todos os casos, escreva o profile em português, de forma natural (ex: "Amadeirado Aquático", "Couro Especiado").
+  2. Se não houver og:description mas houver "Resumo oficial" com família olfativa clara, use-o.
+  3. Se nenhum dos dois, monte o profile combinando os "Acordes principais" mais dominantes.
+  • Escreva sempre em português natural (ex: "Amadeirado Aquático", "Couro Especiado").
+  • Use EXATAMENTE os termos que a fonte de maior prioridade indica — não adicione nem remova famílias olfativas.
 - Use a marca fornecida no contexto.
-- NUNCA invente uma família olfativa diferente da que está nas fontes acima.
 - Não altere o nome oficial.
 {JSON_FORMAT_PROMPT}
 """,
@@ -643,6 +641,10 @@ IMPORTANTE:
         flags=re.IGNORECASE
     )
 
+    # Perfis com Abaunilhado não recebem acorde extra — trunca em 2 termos
+    if "abaunilhado" in dados["profile"].lower():
+        termos = dados["profile"].split()
+        dados["profile"] = " ".join(termos[:2])
 
     dados["profile"] = formatar_profile(dados["profile"])
 
