@@ -345,28 +345,12 @@ def sao_opostos(termo1: str, termo2: str) -> bool:
 def montar_classification(
     classification: str | None, accords: list
 ) -> str:
-    TRAD_EN = {
-        "leather": "Acoureado", "floral": "Floral", "woody": "Amadeirado",
-        "oriental": "Oriental", "fresh": "Fresco", "citrus": "Cítrico",
-        "aromatic": "Aromático", "green": "Verde", "fruity": "Frutado",
-        "gourmand": "Gourmand", "chypre": "Chipre", "aquatic": "Aquático",
-        "amber": "Âmbar", "warm": "Quente", "soft": "Suave",
-        "spicy": "Especiado", "powdery": "Atalcado", "musky": "Almiscarado",
-        "vanilla": "Abaunilhado", "sweet": "Doce", "fougere": "Fougère",
-        "fougère": "Fougère", "classic": "", "white": "Branco",
-    }
-    palavras = classification.strip().split() if classification else []
-    termos = []
-    for p in palavras:
-        chave = p.lower().rstrip(".,;")
-        traduzido = TRAD_EN.get(chave, p)
-        if traduzido:  # ignora termos vazios como "classic"
-            termos.append(traduzido)
-
+    termos = classification.strip().split() if classification else []
     if len(termos) >= 2:
         base = termos[:2]
         base_lower = {t.lower() for t in base}
-        tem_baunilha = "abaunilhado" in base_lower or "baunilha" in base_lower or "vanilla" in base_lower
+        tem_baunilha = "baunilha" in base_lower or "vanilla" in base_lower
+        # Se tiver baunilha/vanilla na base, não adiciona acorde — classificação já é completa
         if tem_baunilha:
             return " ".join(base)
         for acorde in accords:
@@ -380,7 +364,9 @@ def montar_classification(
         return " ".join(base)
     if len(termos) == 1:
         for acorde in accords:
-            if acorde.lower() != termos[0].lower() and not sao_opostos(termos[0], acorde):
+            if acorde.lower() != termos[0].lower() and not sao_opostos(
+                termos[0], acorde
+            ):
                 return f"{termos[0]} {acorde}"
         return termos[0]
     return " ".join(accords[:3]) if accords else ""
@@ -611,9 +597,12 @@ IMPORTANTE:
 
     if "erba pura" in dados["name"].lower():
         dados["profile"] = "Oriental Frutado"
-
-    if "green irish tweed" in dados["name"].lower():
+  
+    if "Green Irish Tweed" in dados["name"].lower():
         dados["profile"] = "Floral amadeirado almiscarado"
+
+    if "1 million parfum" in dados["name"].lower():
+        dados["profile"] = "Acoureado Floral Branco"
 
     if "secretions magnifiques" in dados["name"].lower():
         dados["profile"] = "Por que diabos você pesquisaria esse perfume seu louco do caralho"
