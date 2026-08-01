@@ -269,20 +269,9 @@ class FragranticaScraper:
     def __init__(self):
         self.headers = HEADERS_FRAG
 
-    def _fetch(self, url: str):
-        """Tenta .com.br primeiro, fallback pro .com se falhar."""
-        url_br = url.replace("fragrantica.com/", "fragrantica.com.br/")
-        try:
-            resp = requests.get(url_br, headers=self.headers, timeout=15)
-            if resp.status_code == 200:
-                return resp
-        except Exception:
-            pass
-        return requests.get(url, headers=self.headers, timeout=15)
-
     def get_perfume_data(self, url: str) -> dict | None:
         try:
-            response = self._fetch(url)
+            response = requests.get(url, headers=self.headers, timeout=15)
             if response.status_code != 200:
                 return None
 
@@ -372,6 +361,7 @@ class FragranticaScraper:
             year = year_m.group(1) if year_m else None
 
             classification = None
+            # Tenta extrair classification do og:description (vem em PT ou EN)
             if og_desc:
                 desc_text = og_desc.get("content", "")
                 m_og = re.search(
@@ -385,6 +375,7 @@ class FragranticaScraper:
                     )
                 if m_og:
                     classification = m_og.group(1).strip()
+            # Fallback: extrai do <p> da página (pode vir em EN)
             if not classification:
                 regex_pt  = r"é um perfume\s+([\w\s/áéíóúâêîôûãõàèìòùäëïöü]+?)\s+(?:Masculino|Feminino|Unissex|Compartilhado|Compartilhável)"
                 regex_en1 = r"is a\s+([\w\s/]+?)\s+(?:fragrance|perfume)(?:\s+for\s+(?:men|women))?"
