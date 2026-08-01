@@ -376,19 +376,19 @@ class FragranticaScraper:
             classification = None
             if desc:
                 m_desc = re.search(
-                    r"é um perfume\s+([\w\s/áéíóúâêîôûãõàèìòùäëïöü]+?)\s+(?:Masculino|Feminino|Unissex|Compartilhado|Compartilhável)",
+                    r"é um perfume\s+([\w\s/áéíóúâêîôûãõàèìòùäëïöü]+)\s+(?:Masculino|Feminino|Unissex|Compartilhado|Compartilhável)",
                     desc, re.I
                 )
                 if not m_desc:
                     m_desc = re.search(
-                        r"is a\s+([\w\s/]+?)\s+(?:fragrance|perfume)(?:\s+for\s+(?:men|women))?",
+                        r"is a\s+([\w\s/áéíóúâêîôûãõàèìòùäëïöü]+)\s+(?:fragrance|perfume)(?:\s+for\s+(?:men|women))?",
                         desc, re.I
                     )
                 if m_desc:
                     classification = m_desc.group(1).strip()
             if not classification:
-                regex_pt  = r"é um perfume\s+([\w\s/áéíóúâêîôûãõàèìòùäëïöü]+?)\s+(?:Masculino|Feminino|Unissex|Compartilhado|Compartilhável)"
-                regex_en1 = r"is a\s+([\w\s/]+?)\s+(?:fragrance|perfume)(?:\s+for\s+(?:men|women))?"
+                regex_pt  = r"é um perfume\s+([\w\s/áéíóúâêîôûãõàèìòùäëïöü]+)\s+(?:Masculino|Feminino|Unissex|Compartilhado|Compartilhável)"
+                regex_en1 = r"is a\s+([\w\s/áéíóúâêîôûãõàèìòùäëïöü]+)\s+(?:fragrance|perfume)(?:\s+for\s+(?:men|women))?"
                 regex_en2 = r"([\w\s/]+?)\s+fragrance"
                 for p in soup.find_all("p"):
                     txt = p.get_text()
