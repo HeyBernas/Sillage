@@ -325,15 +325,14 @@ class FragranticaScraper:
             desc = ""
             desc_div = soup.find("div", id="perfume-description-content")
             if desc_div:
-                desc_p = desc_div.find("p", itemprop="description")
+                desc_p = desc_div.find("p")
                 if desc_p:
                     desc = desc_p.get_text().strip()
             if not desc:
                 og_desc = soup.find("meta", property="og:description")
                 if og_desc:
-            desc = og_desc.get("content", "")
-        st.caption(f"DESC: {desc[:300]}")
-                    
+                    desc = og_desc.get("content", "")
+            st.caption(f"DESC: {desc[:300]}")
 
             notes = {"top": [], "heart": [], "base": []}
             if desc:
@@ -388,7 +387,7 @@ class FragranticaScraper:
                     )
                 if m_desc:
                     classification = m_desc.group(1).strip()
-                st.caption(f"CLASS: {classification}")  
+            st.caption(f"CLASS: {classification}")
             if not classification:
                 regex_pt  = r"é um perfume\s+([\w\s/áéíóúâêîôûãõàèìòùäëïöü]+)\s+(?:Masculino|Feminino|Unissex|Compartilhado|Compartilhável)"
                 regex_en1 = r"is a\s+([\w\s/áéíóúâêîôûãõàèìòùäëïöü]+)\s+(?:fragrance|perfume)(?:\s+for\s+(?:men|women))?"
