@@ -462,5 +462,7 @@ class FragranticaScraper:
                 "perfumers":      perfumers,
                 "url":            url,
             }
+        
         except Exception as e:
+            st.caption(f"ERRO: {e}")
             return None
