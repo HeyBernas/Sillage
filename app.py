@@ -588,7 +588,7 @@ IMPORTANTE:
     profile_aquatico = profile_aquatico_do_classification(
         fonte.get("classification"), fonte.get("accords", [])
     )
-    if profile_aquatico and len(fonte.get("classification", "").split()) < 3:
+    if profile_aquatico 
         dados["profile"] = profile_aquatico
     else:
         dados["profile"] = garantir_aquatico_por_acordes(
