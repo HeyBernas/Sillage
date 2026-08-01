@@ -25,6 +25,8 @@ ALGOLIA_PARAMS = {
     "x-algolia-application-id": "FGVI612DFZ",
 }
 
+FRAGRANTICA_DOMAIN = "https://www.fragrantica.com.br"  # troque para .com se quiser inglês
+
 ALGOLIA_HEADERS = {
     "Content-Type": "application/json",
     "Origin": "https://www.fragrantica.com",
@@ -187,7 +189,7 @@ def _hit_to_dict(hit: dict) -> dict:
     thumb  = hit.get("thumbnail", "")
     titulo = hit.get("naslov", "")
     image_url = f"https://fimgs.net/mdimg/perfume-thumbs/375x500.{pid}.jpg" if pid else thumb
-    url = f"https://www.fragrantica.com/perfume/{slug}-{pid}.html" if slug and pid else None
+    url = f"{FRAGRANTICA_DOMAIN}/perfume/{slug}-{pid}.html" if slug and pid else None
     rating         = hit.get("rating")
     rating_rounded = hit.get("rating_rounded")
     num_reviews    = hit.get("num_reviews") or {}
@@ -318,10 +320,21 @@ class FragranticaScraper:
             img_tag = soup.find("img", {"itemprop": "image"})
             image_url = img_tag["src"] if img_tag else None
 
+            # Fonte primária: itemprop="description" (HTML estático, completo)
+            # Fallback: og:description (pode vir truncado)
+            desc = ""
+            desc_div = soup.find("div", id="perfume-description-content")
+            if desc_div:
+                desc_p = desc_div.find("p", itemprop="description")
+                if desc_p:
+                    desc = desc_p.get_text().strip()
+            if not desc:
+                og_desc = soup.find("meta", property="og:description")
+                if og_desc:
+                    desc = og_desc.get("content", "")
+
             notes = {"top": [], "heart": [], "base": []}
-            og_desc = soup.find("meta", property="og:description")
-            if og_desc:
-                desc = og_desc.get("content", "")
+            if desc:
                 topo_m  = re.search(r"(?:As notas de topo são:|Top notes are:)\s*(.*?)\.(?:\s*As notas de (?:coração|meio)|$)", desc, re.I)
                 heart_m = re.search(r"(?:As notas de coração são:|As notas de meio são:|Middle notes are:)\s*(.*?)\.(?:\s*As notas de fundo|$)", desc, re.I)
                 base_m  = re.search(r"(?:As notas de fundo são:|Base notes are:)\s*(.*?)\.", desc, re.I)
@@ -357,25 +370,22 @@ class FragranticaScraper:
                     notes["heart"] = extrair_notas_container(containers[0])
                 notes = filtrar_acordes_das_notas(notes)
 
-            year_m = re.search(r"lançado em (\d{4})", response.text)
+            year_m = re.search(r"(?:lançado em|launched in)\s*(\d{4})", response.text, re.I)
             year = year_m.group(1) if year_m else None
 
             classification = None
-            # Tenta extrair classification do og:description (vem em PT ou EN)
-            if og_desc:
-                desc_text = og_desc.get("content", "")
-                m_og = re.search(
+            if desc:
+                m_desc = re.search(
                     r"é um perfume\s+([\w\s/áéíóúâêîôûãõàèìòùäëïöü]+?)\s+(?:Masculino|Feminino|Unissex|Compartilhado|Compartilhável)",
-                    desc_text, re.I
+                    desc, re.I
                 )
-                if not m_og:
-                    m_og = re.search(
+                if not m_desc:
+                    m_desc = re.search(
                         r"is a\s+([\w\s/]+?)\s+(?:fragrance|perfume)(?:\s+for\s+(?:men|women))?",
-                        desc_text, re.I
+                        desc, re.I
                     )
-                if m_og:
-                    classification = m_og.group(1).strip()
-            # Fallback: extrai do <p> da página (pode vir em EN)
+                if m_desc:
+                    classification = m_desc.group(1).strip()
             if not classification:
                 regex_pt  = r"é um perfume\s+([\w\s/áéíóúâêîôûãõàèìòùäëïöü]+?)\s+(?:Masculino|Feminino|Unissex|Compartilhado|Compartilhável)"
                 regex_en1 = r"is a\s+([\w\s/]+?)\s+(?:fragrance|perfume)(?:\s+for\s+(?:men|women))?"
