@@ -589,7 +589,7 @@ IMPORTANTE:
         fonte.get("classification"), fonte.get("accords", [])
     )
     if profile_aquatico 
-        dados["profile"] = profile_aquatico
+        dados["profile"] = profile_aquatico:
     else:
         dados["profile"] = garantir_aquatico_por_acordes(
             dados["profile"], fonte.get("accords", [])
