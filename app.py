@@ -346,11 +346,12 @@ def montar_classification(
     classification: str | None, accords: list
 ) -> str:
     termos = classification.strip().split() if classification else []
+    if len(termos) >= 3:
+        return " ".join(termos[:3])
     if len(termos) >= 2:
         base = termos[:2]
         base_lower = {t.lower() for t in base}
         tem_baunilha = "baunilha" in base_lower or "vanilla" in base_lower
-        # Se tiver baunilha/vanilla na base, não adiciona acorde — classificação já é completa
         if tem_baunilha:
             return " ".join(base)
         for acorde in accords:
@@ -499,7 +500,7 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
                 headers={
                     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
                     "Accept-Language": "pt-BR,pt;q=0.9",
-                    "Referer": "[https://www.google.com/](https://www.google.com/)",
+                    "Referer": "https://www.google.com/",
                 },
             )
             if page.status_code == 200:
@@ -528,7 +529,6 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
 
     contexto_marca = ""
     fonte = perfume_oficial or {}
-    # Fallback: usa dados do Algolia quando o scraper não retornou marca/ano
     if algolia:
         if not fonte.get("brand") and algolia.get("brand"):
             fonte["brand"] = algolia["brand"]
@@ -550,7 +550,6 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
         contexto_marca += f"\nResumo oficial do Fragrantica (frase descritiva do perfume): {classification_enriquecida}"
     if not contexto_marca and algolia and algolia.get("nome"):
         contexto_marca = f"\nNome oficial: {algolia['nome']}"
-
 
     response = client.chat.completions.create(
         model="openai/gpt-oss-120b",
@@ -598,7 +597,6 @@ IMPORTANTE:
 
     if "erba pura" in dados["name"].lower():
         dados["profile"] = "Oriental Frutado"
-  
 
     if "secretions magnifiques" in dados["name"].lower():
         dados["profile"] = "Por que diabos você pesquisaria esse perfume seu louco do caralho"
@@ -631,7 +629,6 @@ IMPORTANTE:
         flags=re.IGNORECASE
     )
 
-
     dados["profile"] = formatar_profile(dados["profile"])
 
     if algolia:
@@ -642,8 +639,6 @@ IMPORTANTE:
         dados["_spol"] = algolia.get("spol") or ""
 
     perfumistas = (perfume_oficial or {}).get("perfumers", [])
-    # Descarta texto genérico do Fragrantica quando não há perfumista creditado
-    # (ex: "companies such as Givaudan, Firmenich, International Flavors & Fragrances (IFF)")
     TERMOS_GENERICOS_PERFUMISTA = [
         "companies",
         "such as",
