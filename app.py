@@ -600,9 +600,6 @@ IMPORTANTE:
         dados["profile"] = "Oriental Frutado"
   
 
-    if "1 million parfum" in dados["name"].lower():
-        dados["profile"] = "Acoureado Floral Branco"
-
     if "secretions magnifiques" in dados["name"].lower():
         dados["profile"] = "Por que diabos você pesquisaria esse perfume seu louco do caralho"
         dados["notes"] = {
