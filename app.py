@@ -591,9 +591,10 @@ IMPORTANTE:
     if profile_aquatico:
         dados["profile"] = profile_aquatico
     else:
-        dados["profile"] = garantir_aquatico_por_acordes(
-            dados["profile"], fonte.get("accords", [])
-        )
+        if len((fonte.get("classification") or "").split()) < 3:
+            dados["profile"] = garantir_aquatico_por_acordes(
+                dados["profile"], fonte.get("accords", [])
+            )
 
     if "erba pura" in dados["name"].lower():
         dados["profile"] = "Oriental Frutado"
