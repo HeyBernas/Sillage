@@ -544,7 +544,7 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
     if fonte.get("accords"):
         contexto_marca += f"\nAcordes principais (ordem de peso nas barrinhas do Fragrantica): {', '.join(fonte['accords'])}"
     classification_enriquecida = montar_classification(
-        st.caption(f"CLASSIF_ENRIQUECIDA: {classification_enriquecida}")
+    st.caption(f"CLASSIF_ENRIQUECIDA: {classification_enriquecida}")
         fonte.get("classification"), fonte.get("accords", [])
     )
     if classification_enriquecida:
