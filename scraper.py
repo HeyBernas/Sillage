@@ -25,7 +25,7 @@ ALGOLIA_PARAMS = {
     "x-algolia-application-id": "FGVI612DFZ",
 }
 
-FRAGRANTICA_DOMAIN = "https://www.fragrantica.com.br"  # troque para .com se quiser inglês
+FRAGRANTICA_DOMAIN = "https://www.fragrantica.com.br"
 
 ALGOLIA_HEADERS = {
     "Content-Type": "application/json",
@@ -90,10 +90,8 @@ def filtrar_acordes_das_notas(notes: dict) -> dict:
 def autocomplete_algolia(query: str) -> list[dict]:
     if not query or len(query.strip()) < 2:
         return []
-
     palavras = query.strip().split()
     query_sem_marca = " ".join(palavras[1:]) if len(palavras) > 1 else query
-
     payload = {
         "requests": [
             {
@@ -112,7 +110,6 @@ def autocomplete_algolia(query: str) -> list[dict]:
         resp = requests.post(ALGOLIA_URL, params=ALGOLIA_PARAMS, json=payload, headers=ALGOLIA_HEADERS, timeout=5)
         resp.raise_for_status()
         resultados = resp.json()["results"]
-
         vistos = set()
         hits = []
         for res in resultados:
@@ -121,7 +118,6 @@ def autocomplete_algolia(query: str) -> list[dict]:
                 if oid not in vistos:
                     vistos.add(oid)
                     hits.append(h)
-
         query_lower = query.strip().lower()
         palavras_query = query_lower.split()
 
@@ -148,7 +144,6 @@ def autocomplete_algolia(query: str) -> list[dict]:
             return -score
 
         hits.sort(key=score_sugestao)
-
         sugestoes = []
         for h in hits[:8]:
             naslov   = h.get("naslov", "")
@@ -320,8 +315,6 @@ class FragranticaScraper:
             img_tag = soup.find("img", {"itemprop": "image"})
             image_url = img_tag["src"] if img_tag else None
 
-            # Fonte primária: itemprop="description" (HTML estático, completo)
-            # Fallback: og:description (pode vir truncado)
             desc = ""
             desc_div = soup.find("div", id="perfume-description-content")
             if desc_div:
@@ -332,7 +325,7 @@ class FragranticaScraper:
                 og_desc = soup.find("meta", property="og:description")
                 if og_desc:
                     desc = og_desc.get("content", "")
-
+            st.caption(f"DESC: {desc[:400]}")
 
             notes = {"top": [], "heart": [], "base": []}
             if desc:
@@ -461,7 +454,6 @@ class FragranticaScraper:
                 "perfumers":      perfumers,
                 "url":            url,
             }
-        
-except Exception as e:
-    st.caption(f"ERRO: {e}")
-    return None
+        except Exception as e:
+            st.caption(f"ERRO: {e}")
+            return None
