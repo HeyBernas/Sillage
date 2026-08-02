@@ -332,6 +332,7 @@ class FragranticaScraper:
                 og_desc = soup.find("meta", property="og:description")
                 if og_desc:
                     desc = og_desc.get("content", "")
+            st.caption(f"DESC: {desc[:400]}")
 
 
             notes = {"top": [], "heart": [], "base": []}
