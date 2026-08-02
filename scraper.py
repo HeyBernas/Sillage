@@ -329,9 +329,9 @@ class FragranticaScraper:
 
             notes = {"top": [], "heart": [], "base": []}
             if desc:
-                topo_m  = re.search(r"(?:As notas de topo são:|Top notes are:)\s*(.*?)\.(?:\s*As notas de (?:coração|meio)|$)", desc, re.I)
-                heart_m = re.search(r"(?:As notas de coração são:|As notas de meio são:|Middle notes are:)\s*(.*?)\.(?:\s*As notas de fundo|$)", desc, re.I)
-                base_m  = re.search(r"(?:As notas de fundo são:|Base notes are:)\s*(.*?)\.", desc, re.I)
+                topo_m  = re.search(r"(?:As? notas? de topo (?:são|é):|Top notes? (?:are|is):)\s*(.*?)\.(?:\s*A(?:s)? notas? de (?:coração|meio)|$)", desc, re.I)
+                heart_m = re.search(r"(?:As? notas? de coração (?:são|é):|As? notas? de meio (?:são|é):|Middle notes? (?:are|is):)\s*(.*?)\.(?:\s*A(?:s)? notas? de fundo|$)", desc, re.I)
+                base_m  = re.search(r"(?:As? notas? de fundo (?:são|é):|Base notes? (?:are|is):)\s*(.*?)\.", desc, re.I)
                 if topo_m:  notes["top"]   = [n.strip() for n in re.split(r",| e | and ", topo_m.group(1))  if n.strip()]
                 if heart_m: notes["heart"] = [n.strip() for n in re.split(r",| e | and ", heart_m.group(1)) if n.strip()]
                 if base_m:  notes["base"]  = [n.strip() for n in re.split(r",| e | and ", base_m.group(1))  if n.strip()]
