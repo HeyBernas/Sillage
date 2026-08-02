@@ -325,7 +325,6 @@ class FragranticaScraper:
                 og_desc = soup.find("meta", property="og:description")
                 if og_desc:
                     desc = og_desc.get("content", "")
-            st.caption(f"DESC: {desc[:400]}")
 
             notes = {"top": [], "heart": [], "base": []}
             if desc:
@@ -455,5 +454,4 @@ class FragranticaScraper:
                 "url":            url,
             }
         except Exception as e:
-            st.caption(f"ERRO: {e}")
             return None
