@@ -47,7 +47,7 @@ DICIONARIO_ACORDES = {
     "mossy": "Musgoso", "resinous": "Resinoso", "spicy": "Especiado",
     "conifer": "Conífera", "salty": "Salgado", "tropical": "Tropical",
     "honey": "Mel", "tobacco": "Tabaco", "coffee": "Café", "chocolate": "Chocolate",
-    "âmbar": "Oriental/Âmbar", "amadeirado": "Amadeirado",
+    "âmbar": "Âmbar", "amadeirado": "Amadeirado",
     "especiado quente": "Especiado Quente", "especiado fresco": "Especiado Fresco",
     "cítrico": "Cítrico", "aromático": "Aromático", "atalcado": "Atalcado",
     "gourmand": "Gourmand", "caramelo": "Caramelo", "lavanda": "Lavanda",
