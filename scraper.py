@@ -34,7 +34,7 @@ ALGOLIA_HEADERS = {
 }
 
 DICIONARIO_ACORDES = {
-    "amber": "Oriental/Âmbar", "woody": "Amadeirado",
+    "amber": "Âmbar", "woody": "Amadeirado",
     "warm spicy": "Especiado Quente", "fresh spicy": "Especiado Fresco",
     "soft spicy": "Especiado Suave", "citrus": "Cítrico", "aromatic": "Aromático",
     "powdery": "Atalcado", "vanilla": "Baunilha", "leather": "Couro",
