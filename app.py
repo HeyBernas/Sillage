@@ -391,9 +391,6 @@ def formatar_profile(profile: str) -> str:
     if not profile:
         return profile
     profile = profile.lower()
-    palavras = profile.split()
-    if len(palavras) > 3:
-        profile = " ".join(palavras[:3])
     return profile[0].upper() + profile[1:]
 
 
