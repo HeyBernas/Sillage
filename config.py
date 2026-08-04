@@ -40,7 +40,7 @@ DADOS REAIS EXTRAÍDOS (FONTE SOBERANA):
 INSTRUÇÃO OBRIGATÓRIA:
 1. Use TODAS as notas listadas acima. Não resuma.
 2. Mantenha cada nota em sua fase correta.
-3. Se o contexto acima tiver muitas notas, o JSON DEVE ser longo.
+3. O JSON de notas deve ter EXATAMENTE as notas listadas acima, nem mais nem menos, independente da quantidade.
 4. Traduza termos técnicos para o português.
 5. Se TOPO e FUNDO estiverem vazios e só CORAÇÃO tiver notas, significa que o Fragrantica não divide este perfume em pirâmide formal. Nesse caso distribua as notas do CORAÇÃO entre topo, coração e fundo usando seu conhecimento técnico de cada ingrediente.
 NUNCA invente notas que não estejam na lista fornecida.
