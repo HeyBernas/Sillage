@@ -613,6 +613,10 @@ IMPORTANTE:
         .replace("Fougere", "Fougère")
         .replace("fougere", "fougère")
     )
+
+
+    dados["profile"] = dados["profile"].replace("/", " ")    
+    
     dados["profile"] = (
         dados["profile"]
         .replace("Musk", "Almiscarado")
