@@ -34,7 +34,7 @@ ALGOLIA_HEADERS = {
 }
 
 DICIONARIO_ACORDES = {
-    "amber": "Oriental", "woody": "Amadeirado",
+    "amber": "Âmbar", "woody": "Amadeirado",
     "warm spicy": "Especiado Quente", "fresh spicy": "Especiado Fresco",
     "soft spicy": "Especiado Suave", "citrus": "Cítrico", "aromatic": "Aromático",
     "powdery": "Atalcado", "vanilla": "Baunilha", "leather": "Couro",
@@ -47,7 +47,7 @@ DICIONARIO_ACORDES = {
     "mossy": "Musgoso", "resinous": "Resinoso", "spicy": "Especiado",
     "conifer": "Conífera", "salty": "Salgado", "tropical": "Tropical",
     "honey": "Mel", "tobacco": "Tabaco", "coffee": "Café", "chocolate": "Chocolate",
-    "âmbar": "Oriental", "amadeirado": "Amadeirado",
+    "âmbar": "Âmbar", "amadeirado": "Amadeirado",
     "especiado quente": "Especiado Quente", "especiado fresco": "Especiado Fresco",
     "cítrico": "Cítrico", "aromático": "Aromático", "atalcado": "Atalcado",
     "gourmand": "Gourmand", "caramelo": "Caramelo", "lavanda": "Lavanda",
@@ -60,7 +60,7 @@ ACORDES_GENERICOS = {
     "salgado", "salty", "atalcado", "powdery", "amadeirado", "woody",
     "aromático", "aromatic", "floral", "especiado", "spicy",
     "especiado quente", "warm spicy", "especiado fresco", "fresh spicy",
-    "especiado suave", "soft spicy",
+    "especiado suave", "soft spicy", "ambarado", "âmbar", "amber",
     "doce", "sweet", "verde", "green", "frutal", "frutado", "fruity",
     "terroso", "earthy", "gourmand", "musgoso", "mossy", "resinoso",
     "resinous", "conífera", "conifer", "tropical", "almiscarado", "musky",
