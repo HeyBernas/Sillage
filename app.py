@@ -495,6 +495,7 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
             heart=", ".join(n["heart"]) if n["heart"] else "não encontrado",
             base=", ".join(n["base"]) if n["base"] else "não encontrado",
         )
+        st.caption(f"NOTAS_CTX: {notas_contexto[:300]}")
     elif perfume_oficial and not any(perfume_oficial["notes"].values()):
         try:
             page = requests.get(
