@@ -56,7 +56,7 @@ DICIONARIO_ACORDES = {
 }
 
 ACORDES_GENERICOS = {
-    "aquático", "aquatic", "marinho", "marine", "ozônico", "ozonic",
+    "aquático", "abaunilhado", "aquatic", "marinho", "marine", "ozônico", "ozonic",
     "salgado", "salty", "atalcado", "powdery", "amadeirado", "woody",
     "aromático", "aromatic", "floral", "especiado", "spicy",
     "especiado quente", "warm spicy", "especiado fresco", "fresh spicy",
