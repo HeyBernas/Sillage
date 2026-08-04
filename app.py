@@ -620,7 +620,7 @@ IMPORTANTE:
 
     dados["profile"] = dados["profile"].replace("/", " ")    
 
-    dados["profile"] = dados["profile"].replace("Ambarado", "Oriental").replace("ambarado", "oriental")
+    dados["profile"] = dados["profile"].replace("Âmbar", "Ambarado").replace("âmbar", "ambarado")
     
     dados["profile"] = (
         dados["profile"]
