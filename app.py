@@ -319,8 +319,11 @@ def montar_classification(classification: str | None, accords: list) -> str:
     if len(termos) == 1:
         for acorde in accords:
             if acorde.lower() != termos[0].lower() and not sao_opostos(termos[0], acorde):
-                if acorde.lower() in {"âmbar", "ambarado", "oriental"} and "oriental" not in termos[0].lower():
-                    return f"Oriental {termos[0]}"
+                if acorde.lower() in {"âmbar", "ambarado", "oriental"}:
+                    if "oriental" not in termos[0].lower():
+                        return f"Oriental {termos[0]}"
+                    else:
+                        continue
                 return f"{termos[0]} {acorde}"
         return termos[0]
     return " ".join(accords[:3]) if accords else ""
@@ -486,8 +489,6 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
         fonte.get("classification"), fonte.get("accords", [])
     )
     st.caption(f"CLASS_RAW: {fonte.get('classification')} | ACCORDS: {fonte.get('accords', [])[:3]}")
-    st.caption(f"ENRIQUECIDA: {classification_enriquecida}")
-
     if classification_enriquecida:
         contexto_marca += f"\nResumo oficial do Fragrantica (frase descritiva do perfume): {classification_enriquecida}"
     if not contexto_marca and algolia and algolia.get("nome"):
