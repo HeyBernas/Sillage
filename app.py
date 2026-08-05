@@ -109,30 +109,24 @@ div[data-testid="stColumns"] div[data-testid="stVerticalBlock"]:last-child butto
         padding-bottom: 1rem !important;
         padding-left: 0.5rem !important;
     }
-
     .perfume-card-inner {
         flex-direction: column !important;
         align-items: center !important;
     }
-
     .perfume-card-inner img {
         width: 140px !important;
         margin-bottom: 0.8rem !important;
     }
-
     .notes-inline {
         grid-template-columns: 1fr 1fr 1fr !important;
         gap: 6px !important;
     }
-
     .perfume-name {
         font-size: 1.1rem !important;
     }
-
     .notes-inline-item {
         font-size: 0.78rem !important;
     }
-
     .occ-tag {
         font-size: 0.68rem !important;
     }
@@ -231,33 +225,19 @@ def extrair_metadados_do_html(html: str) -> dict:
     try:
         soup = BeautifulSoup(html, "html.parser")
         resultado = {
-            "name": None,
-            "brand": None,
-            "year": None,
-            "perfumer": None,
-            "concentration": None,
-            "gender": None,
-            "accords": [],
-            "occasions": [],
-            "seasons": [],
+            "name": None, "brand": None, "year": None, "perfumer": None,
+            "concentration": None, "gender": None, "accords": [],
+            "occasions": [], "seasons": [],
         }
         title_tag = soup.find("title")
         if title_tag:
             title_text = title_tag.get_text()
-            for conc in [
-                "Eau de Parfum",
-                "Eau de Toilette",
-                "Eau de Cologne",
-                "Parfum",
-                "Extrait de Parfum",
-                "Eau Fraîche",
-            ]:
+            for conc in ["Eau de Parfum", "Eau de Toilette", "Eau de Cologne",
+                         "Parfum", "Extrait de Parfum", "Eau Fraîche"]:
                 if conc.lower() in title_text.lower():
                     resultado["concentration"] = conc
                     break
-        accord_divs = soup.find_all(
-            "div", class_=re.compile(r"accord-box|main-accord|accord-bar", re.I)
-        )
+        accord_divs = soup.find_all("div", class_=re.compile(r"accord-box|main-accord|accord-bar", re.I))
         for div in accord_divs:
             name = div.get_text().strip()
             if name and len(name) < 40 and name not in resultado["accords"]:
@@ -267,36 +247,16 @@ def extrair_metadados_do_html(html: str) -> dict:
         return {}
 
 
-def corrigir_marca_e_nome(
-    dados: dict, marca_scraper: str | None = None
-) -> dict:
+def corrigir_marca_e_nome(dados: dict, marca_scraper: str | None = None) -> dict:
     if marca_scraper:
         dados["brand"] = marca_scraper
         return dados
     nome_lower = dados.get("name", "").lower()
-    for kw in [
-        "essencial",
-        "kaiak",
-        "homen",
-        "luna",
-        "ília",
-        "humor",
-        "biografia",
-        "ekos",
-    ]:
+    for kw in ["essencial", "kaiak", "homen", "luna", "ília", "humor", "biografia", "ekos"]:
         if kw in nome_lower:
             dados["brand"] = "Natura"
             return dados
-    for kw in [
-        "malbec",
-        "lily",
-        "egeo",
-        "quasar",
-        "floratta",
-        "coffee",
-        "insensatez",
-        "arbo",
-    ]:
+    for kw in ["malbec", "lily", "egeo", "quasar", "floratta", "coffee", "insensatez", "arbo"]:
         if kw in nome_lower:
             dados["brand"] = "O Boticário"
             return dados
@@ -305,14 +265,7 @@ def corrigir_marca_e_nome(
 
 def corrigir_nome(dados: dict, nome_busca: str) -> dict:
     nome = dados.get("name", "").strip()
-    lixos = [
-        "for men",
-        "for women",
-        "and men",
-        "and women",
-        "pour homme",
-        "pour femme",
-    ]
+    lixos = ["for men", "for women", "and men", "and women", "pour homme", "pour femme"]
     changed = True
     while changed:
         changed = False
@@ -342,10 +295,8 @@ def sao_opostos(termo1: str, termo2: str) -> bool:
     return False
 
 
-def montar_classification(
-    classification: str | None, accords: list
-) -> str:
-    termos = classification.strip().split() if classification else []
+def montar_classification(classification: str | None, accords: list) -> str:
+    termos = [t for t in classification.strip().split() if t.lower() not in {"compartilhável", "compartilhado", "shared"}] if classification else []
     if len(termos) >= 3:
         return " ".join(termos[:3])
     if len(termos) >= 2:
@@ -375,9 +326,7 @@ def montar_classification(
     return " ".join(accords[:3]) if accords else ""
 
 
-def garantir_gourmand_do_classification(
-    profile: str, classification_raw: str | None
-) -> str:
+def garantir_gourmand_do_classification(profile: str, classification_raw: str | None) -> str:
     if not classification_raw or "gourmand" not in classification_raw.lower():
         return profile
     if "gourmand" in profile.lower():
@@ -399,28 +348,15 @@ def formatar_profile(profile: str) -> str:
     return profile[0].upper() + profile[1:]
 
 
-def profile_aquatico_do_classification(
-    classification_raw: str | None, accords: list
-) -> str | None:
+def profile_aquatico_do_classification(classification_raw: str | None, accords: list) -> str | None:
     if not classification_raw or "aquat" not in classification_raw.lower():
         return None
     trad_simples = {
-        "woody": "Amadeirado",
-        "oriental": "Oriental",
-        "floral": "Floral",
-        "fresh": "Fresco",
-        "spicy": "Especiado",
-        "citrus": "Cítrico",
-        "aromatic": "Aromático",
-        "green": "Verde",
-        "fruity": "Frutado",
-        "gourmand": "Gourmand",
-        "chypre": "Chipre",
-        "leather": "Couro",
-        "aquatic": "Aquático",
-        "amber": "Âmbar",
-        "warm": "Quente",
-        "soft": "Suave",
+        "woody": "Amadeirado", "oriental": "Oriental", "floral": "Floral",
+        "fresh": "Fresco", "spicy": "Especiado", "citrus": "Cítrico",
+        "aromatic": "Aromático", "green": "Verde", "fruity": "Frutado",
+        "gourmand": "Gourmand", "chypre": "Chipre", "leather": "Couro",
+        "aquatic": "Aquático", "amber": "Âmbar", "warm": "Quente", "soft": "Suave",
     }
     palavras = classification_raw.lower().split()
     resto = []
@@ -510,9 +446,7 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
             )
             if page.status_code == 200:
                 html_content = page.text
-                og = BeautifulSoup(html_content, "html.parser").find(
-                    "meta", property="og:description"
-                )
+                og = BeautifulSoup(html_content, "html.parser").find("meta", property="og:description")
                 if og:
                     og_desc_text = og.get("content", "")
                 notas_reais = extrair_notas_do_html(html_content)
@@ -551,6 +485,7 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
     classification_enriquecida = montar_classification(
         fonte.get("classification"), fonte.get("accords", [])
     )
+    st.caption(f"CLASS_RAW: {fonte.get('classification')} | ACCORDS: {fonte.get('accords', [])[:3]}")
     if classification_enriquecida:
         contexto_marca += f"\nResumo oficial do Fragrantica (frase descritiva do perfume): {classification_enriquecida}"
     if not contexto_marca and algolia and algolia.get("nome"):
@@ -618,12 +553,8 @@ IMPORTANTE:
         .replace("Fougere", "Fougère")
         .replace("fougere", "fougère")
     )
-
-
-    dados["profile"] = dados["profile"].replace("/", " ")    
-
+    dados["profile"] = dados["profile"].replace("/", " ")
     dados["profile"] = dados["profile"].replace("Âmbar", "Ambarado").replace("âmbar", "ambarado")
-    
     dados["profile"] = (
         dados["profile"]
         .replace("Musk", "Almiscarado")
@@ -640,7 +571,6 @@ IMPORTANTE:
         dados["profile"],
         flags=re.IGNORECASE
     )
-
     dados["profile"] = formatar_profile(dados["profile"])
 
     if algolia:
@@ -652,19 +582,11 @@ IMPORTANTE:
 
     perfumistas = (perfume_oficial or {}).get("perfumers", [])
     TERMOS_GENERICOS_PERFUMISTA = [
-        "companies",
-        "such as",
-        "givaudan",
-        "firmenich",
-        "international flavors",
-        "iff",
-        "symrise",
-        "mane",
-        "takasago",
+        "companies", "such as", "givaudan", "firmenich", "international flavors",
+        "iff", "symrise", "mane", "takasago",
     ]
     perfumistas = [
-        p
-        for p in perfumistas
+        p for p in perfumistas
         if not any(termo in p.lower() for termo in TERMOS_GENERICOS_PERFUMISTA)
     ]
     dados["_perfumers"] = perfumistas
@@ -737,16 +659,13 @@ if query:
             img_url = st.session_state.get("perfume_image")
             img_tag = (
                 f'<img src="{img_url}" style="width:180px;border-radius:6px;object-fit:contain">'
-                if img_url
-                else ""
+                if img_url else ""
             )
 
-            tags_html = "".join(
-                [
-                    f'<span class="occ-tag">{t}</span>'
-                    for t in dados.get("occasions", []) + dados.get("seasons", [])
-                ]
-            )
+            tags_html = "".join([
+                f'<span class="occ-tag">{t}</span>'
+                for t in dados.get("occasions", []) + dados.get("seasons", [])
+            ])
 
             notas = dados["notes"]
             unified_list = notas.get("unified", [])
@@ -762,11 +681,7 @@ if query:
                 _half = 1 if (_rating_rounded - _full) >= 0.5 else 0
                 _empty = 5 - _full - _half
                 _estrelas = "★" * _full + ("½" if _half else "") + "☆" * _empty
-                _total = (
-                    sum(_num_reviews.values())
-                    if isinstance(_num_reviews, dict)
-                    else 0
-                )
+                _total = sum(_num_reviews.values()) if isinstance(_num_reviews, dict) else 0
                 _total_str = f"{_total:,}".replace(",", ".") if _total else ""
                 _avs = f"({_total_str} avaliações)" if _total_str else ""
                 estrelas_html = (
@@ -792,18 +707,12 @@ if query:
                 label_p = "Perfumistas" if len(_perfumers) > 1 else "Perfumista"
                 meta_parts.append(f"{label_p}: {', '.join(_perfumers)}")
             meta_html = (
-                (
-                    "<div style='font-size:0.78rem;color:#F2FOEF;margin:4px 0 2px'>"
-                    + "  ·  ".join(meta_parts)
-                    + "</div>"
-                )
-                if meta_parts
-                else ""
-            )
+                "<div style='font-size:0.78rem;color:#F2FOEF;margin:4px 0 2px'>"
+                + "  ·  ".join(meta_parts)
+                + "</div>"
+            ) if meta_parts else ""
 
-            if unified_list and not (
-                notas.get("top") or notas.get("heart") or notas.get("base")
-            ):
+            if unified_list and not (notas.get("top") or notas.get("heart") or notas.get("base")):
                 unified_html = "<br>".join(unified_list)
                 notes_section = (
                     f'<div class="notes-single">'
