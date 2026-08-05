@@ -326,7 +326,18 @@ def montar_classification(classification: str | None, accords: list) -> str:
                         continue
                 return f"{termos[0]} {acorde}"
         return termos[0]
-    return " ".join(accords[:3]) if accords else ""
+    if accords:
+        resultado = []
+        for acorde in accords:
+            if acorde.lower() in {"âmbar", "ambarado", "oriental"}:
+                if "oriental" not in [r.lower() for r in resultado]:
+                    resultado.insert(0, "Oriental")
+                continue
+            resultado.append(acorde)
+            if len(resultado) >= 3:
+                break
+        return " ".join(resultado[:3]) if resultado else ""
+    return ""
 
 
 def garantir_gourmand_do_classification(profile: str, classification_raw: str | None) -> str:
