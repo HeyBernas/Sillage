@@ -553,7 +553,7 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
     )
 
     if classification_enriquecida:
-    if classification_enriquecida:
+
         contexto_marca += f"\nResumo oficial do Fragrantica (frase descritiva do perfume): {classification_enriquecida}"
     if not contexto_marca and algolia and algolia.get("nome"):
         contexto_marca = f"\nNome oficial: {algolia['nome']}"
