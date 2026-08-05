@@ -486,6 +486,8 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
         fonte.get("classification"), fonte.get("accords", [])
     )
     st.caption(f"CLASS_RAW: {fonte.get('classification')} | ACCORDS: {fonte.get('accords', [])[:3]}")
+    st.caption(f"ENRIQUECIDA: {classification_enriquecida}")
+
     if classification_enriquecida:
         contexto_marca += f"\nResumo oficial do Fragrantica (frase descritiva do perfume): {classification_enriquecida}"
     if not contexto_marca and algolia and algolia.get("nome"):
