@@ -361,6 +361,8 @@ def montar_classification(
             )
             eh_oposto = any(sao_opostos(t, acorde) for t in base)
             if not ja_representado and not eh_oposto:
+                if acorde.lower() in {"âmbar", "ambarado", "oriental"} and "oriental" not in base_lower:
+                    return " ".join(["Oriental"] + base)
                 return " ".join(base + [acorde])
         return " ".join(base)
     if len(termos) == 1:
