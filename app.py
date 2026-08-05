@@ -367,9 +367,9 @@ def montar_classification(
         return " ".join(base)
     if len(termos) == 1:
         for acorde in accords:
-            if acorde.lower() != termos[0].lower() and not sao_opostos(
-                termos[0], acorde
-            ):
+            if acorde.lower() != termos[0].lower() and not sao_opostos(termos[0], acorde):
+                if acorde.lower() in {"âmbar", "ambarado", "oriental"} and "oriental" not in termos[0].lower():
+                    return f"Oriental {termos[0]}"
                 return f"{termos[0]} {acorde}"
         return termos[0]
     return " ".join(accords[:3]) if accords else ""
