@@ -305,7 +305,10 @@ def montar_classification(classification: str | None, accords: list) -> str:
         tem_baunilha = "baunilha" in base_lower or "vanilla" in base_lower
         if tem_baunilha:
             return " ".join(base)
+        tem_gourmand = "gourmand" in base_lower
         for acorde in accords:
+            if tem_gourmand and acorde.lower() == "doce":
+                continue
             ja_representado = any(
                 acorde.lower() in t.lower() or t.lower() in acorde.lower()
                 for t in base
@@ -363,7 +366,7 @@ def formatar_profile(profile: str) -> str:
 
 
 def profile_aquatico_do_classification(classification_raw: str | None, accords: list) -> str | None:
-    if not classification_raw or "aquat" not in classification_raw.lower():
+    if not classification_raw or ("aquat" not in classification_raw.lower() and "marinh" not in classification_raw.lower()):
         return None
     trad_simples = {
         "woody": "Amadeirado", "oriental": "Oriental", "floral": "Floral",
@@ -375,7 +378,7 @@ def profile_aquatico_do_classification(classification_raw: str | None, accords: 
     palavras = classification_raw.lower().split()
     resto = []
     for p in palavras:
-        if "aquat" in p:
+        if "aquat" in p or "marinh" in p:
             continue
         traduzido = trad_simples.get(p, p.capitalize())
         if traduzido not in resto:
@@ -391,10 +394,10 @@ def profile_aquatico_do_classification(classification_raw: str | None, accords: 
 
 def garantir_aquatico_por_acordes(profile: str, accords: list) -> str:
     top3 = accords[:3]
-    tem_aquatico_top3 = any("aquát" in a.lower() or "aquat" in a.lower() for a in top3)
+    tem_aquatico_top3 = any("aquát" in a.lower() or "aquat" in a.lower() or "marinh" in a.lower() for a in top3)
     if not tem_aquatico_top3:
         return profile
-    if "aquát" in profile.lower():
+    if "aquát" in profile.lower() or "marinh" in profile.lower():
         return profile
     termos = profile.split()
     if len(termos) >= 3:
