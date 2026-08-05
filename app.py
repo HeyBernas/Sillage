@@ -306,9 +306,9 @@ def montar_classification(classification: str | None, accords: list) -> str:
         if tem_baunilha:
             return " ".join(base)
         tem_gourmand = "gourmand" in base_lower
+        if tem_gourmand:
+            return " ".join(base)
         for acorde in accords:
-            if tem_gourmand and acorde.lower() == "doce":
-                continue
             ja_representado = any(
                 acorde.lower() in t.lower() or t.lower() in acorde.lower()
                 for t in base
