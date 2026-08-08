@@ -99,8 +99,7 @@ REGRAS FINAIS:
 - occasions e seasons devem ser inferidos com base nos primeiros acordes da lista.
 - Perfumes com profile Oriental, Abaunilhado ou Gourmand são SEMPRE noturnos e de outono/inverno. Nunca diurnos, nunca primavera/verão.
 - Perfumes com profile Couro tendem a noturno e outono/inverno.
-- Perfumes Florais são versáteis — podem ser diurnos ou noturnos dependendo dos acordes secundários.
-- Perfumes Amadeirados pesados (sem Aquático ou Fresco) tendem a outono/inverno.
+- Perfumes Florais com acordes secundários de Âmbar, Couro, Chocolate, Especiado, Amadeirado ou Gourmand são noturnos e de outono/inverno. Florais com acordes de Cítrico, Aquático ou Fresco são diurnos e de primavera/verão.- Perfumes Amadeirados pesados (sem Aquático ou Fresco) tendem a outono/inverno.
 - Perfumes Fougère e Aromático tendem ao uso diurno e versátil.
 - Perfumes com Muitas notas cítricas na abertura precisam ter o perfil olfativo/profile Cítrico junto dos outros extraídos de "Classification"
 - Um perfume com acordes dominantes Cítrico, Aquático ou Fresco é de primavera/verão e uso diurno.
