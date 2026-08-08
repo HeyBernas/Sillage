@@ -97,9 +97,13 @@ REGRAS FINAIS:
 - notes deve ser a parte mais detalhada do JSON.
 - Os acordes são listados em ordem de dominância — o PRIMEIRO é o mais importante. O profile DEVE refletir o primeiro e segundo acordes prioritariamente.
 - occasions e seasons devem ser inferidos com base nos primeiros acordes da lista.
+- Perfumes com profile Oriental, Abaunilhado ou Gourmand são SEMPRE noturnos e de outono/inverno. Nunca diurnos, nunca primavera/verão.
+- Perfumes com profile Couro tendem a noturno e outono/inverno.
+- Perfumes Florais são versáteis — podem ser diurnos ou noturnos dependendo dos acordes secundários.
+- Perfumes Amadeirados pesados (sem Aquático ou Fresco) tendem a outono/inverno.
+- Perfumes Fougère e Aromático tendem ao uso diurno e versátil.
 - Perfumes com Muitas notas cítricas na abertura precisam ter o perfil olfativo/profile Cítrico junto dos outros extraídos de "Classification"
 - Um perfume com acordes dominantes Cítrico, Aquático ou Fresco é de primavera/verão e uso diurno.
-- Não classifique como noturno ou outono/inverno sem evidência nos acordes dominantes.
 - concentration e brand devem refletir exatamente o que foi fornecido no contexto.
 - NUNCA use barra "/" no profile. "Oriental/Âmbar" deve ser "Oriental Âmbar".
 - NUNCA invente notas além das fornecidas, mesmo que a pirâmide pareça incompleta.
