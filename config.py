@@ -83,7 +83,7 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
   "name": "Nome do perfume sem concentração embutida",
   "concentration": "Concentração oficial (use o valor do contexto se fornecido; se não, infira conforme REGRA DE CONCENTRAÇÃO)",
   "brand": "Marca (use o valor do contexto se fornecido, nunca altere)",
-  "profile": "Se um 'Resumo oficial do Fragrantica' foi fornecido no contexto, use-o EXATAMENTE como base do profile, traduzindo para português. Só use os acordes se o Resumo oficial estiver ausente.",
+ "profile": "Se um 'Resumo oficial do Fragrantica' foi fornecido no contexto, use-o EXATAMENTE como base do profile, traduzindo para português. Só use os acordes se o Resumo oficial estiver ausente.",
   "notes": {
     "top": ["Nota 1", "Nota 2", "Nota 3"],
     "heart": ["Nota 1", "Nota 2", "Nota 3"],
@@ -97,11 +97,8 @@ REGRAS FINAIS:
 - notes deve ser a parte mais detalhada do JSON.
 - Os acordes são listados em ordem de dominância — o PRIMEIRO é o mais importante. O profile DEVE refletir o primeiro e segundo acordes prioritariamente.
 - occasions e seasons devem ser inferidos com base nos primeiros acordes da lista.
-- Perfumes com muitas notas cítricas na abertura precisam ter o perfil olfativo/profile Cítrico junto dos outros extraídos de "Classification".
+- Perfumes com Muitas notas cítricas na abertura precisam ter o perfil olfativo/profile Cítrico junto dos outros extraídos de "Classification"
 - Um perfume com acordes dominantes Cítrico, Aquático ou Fresco é de primavera/verão e uso diurno.
-- Se o profile contiver "Oriental", "Gourmand" ou "Abaunilhado", occasions NUNCA devem conter "Uso diurno", "Uso casual" ou "Dia a dia", e seasons NUNCA devem conter "Primavera" ou "Verão".
-- Se o profile contiver "Especiado" combinado com "Amadeirado" sem "Aquático" ou "Fresco", occasions NUNCA devem conter "Uso diurno" ou "Uso casual", e seasons NUNCA devem conter "Primavera" ou "Verão".
-- Perfumes Chipre, Fougère, Amadeirado simples, Floral e Aromático são versáteis — podem ter occasions e seasons variados incluindo uso diurno e noturno, todas as estações.
 - Não classifique como noturno ou outono/inverno sem evidência nos acordes dominantes.
 - concentration e brand devem refletir exatamente o que foi fornecido no contexto.
 - NUNCA use barra "/" no profile. "Oriental/Âmbar" deve ser "Oriental Âmbar".
