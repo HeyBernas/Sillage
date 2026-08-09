@@ -104,5 +104,6 @@ REGRAS FINAIS:
 - NUNCA use barra "/" no profile. "Oriental/Âmbar" deve ser "Oriental Âmbar".
 - NUNCA invente notas além das fornecidas, mesmo que a pirâmide pareça incompleta.
 - NUNCA classifique Gourmand como primavera/verão ou diurno.
+- Perfumes com profile Oriental são SEMPRE noturnos e de outono/inverno. Nunca diurnos, nunca primavera/verão.
 - SOB HIPÓTESE ALGUMA, NUNCA, varie o perfil olfativo. o que você recebeu é lei e é o que deve ser apresentado ao usuário na tela.
 """
