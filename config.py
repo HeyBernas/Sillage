@@ -113,4 +113,4 @@ REGRAS FINAIS:
 - Fougère Oriental é noturno e para encontros românticos. NUNCA classifique como casual ou escritório.
 - Fougère clássico seco é escritório/eventos formais. Fougère moderno com fundo doce é casual.
 - Chipre Frutado é versátil — inclua uso diurno e eventos formais mesmo que tenha acorde doce.
-- Perfumes Florais leves são primavera/verão. Florais pesados com patchouli, ládano ou resinas são outono/inverno.
+- Perfumes Florais leves são primavera/verão. Florais pesados com patchouli, ládano ou resinas são outono/inverno."
