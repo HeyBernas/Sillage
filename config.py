@@ -83,14 +83,14 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
   "name": "Nome do perfume sem concentração embutida",
   "concentration": "Concentração oficial (use o valor do contexto se fornecido; se não, infira conforme REGRA DE CONCENTRAÇÃO)",
   "brand": "Marca (use o valor do contexto se fornecido, nunca altere)",
- "profile": "Se um 'Resumo oficial do Fragrantica' foi fornecido no contexto, use-o EXATAMENTE como base do profile, traduzindo para português. Só use os acordes se o Resumo oficial estiver ausente.",
+  "profile": "Se um 'Resumo oficial do Fragrantica' foi fornecido no contexto, use-o EXATAMENTE como base do profile, traduzindo para português. Só use os acordes se o Resumo oficial estiver ausente.",
   "notes": {
     "top": ["Nota 1", "Nota 2", "Nota 3"],
     "heart": ["Nota 1", "Nota 2", "Nota 3"],
     "base": ["Nota 1", "Nota 2", "Nota 3"]
   },
-  "occasions": ["Ocasião 1", "Ocasião 2"],
-  "seasons": ["Estação 1", "Estação 2"]
+  "occasions": ["liste todas as ocasiões e horários relevantes — ex: Casual, Uso diurno, Esportivo, Escritório, Eventos formais, Encontros românticos, Uso noturno"],
+  "seasons": ["liste todas as estações relevantes — ex: Primavera, Verão, Outono, Inverno"]
 }
 
 REGRAS FINAIS:
@@ -113,4 +113,5 @@ REGRAS FINAIS:
 - Fougère Oriental é noturno e para encontros românticos. NUNCA classifique como casual ou escritório.
 - Fougère clássico seco é escritório/eventos formais. Fougère moderno com fundo doce é casual.
 - Chipre Frutado é versátil — inclua uso diurno e eventos formais mesmo que tenha acorde doce.
-- Perfumes Florais leves são primavera/verão. Florais pesados com patchouli, ládano ou resinas são outono/inverno."
+- Perfumes Florais leves são primavera/verão. Florais pesados com patchouli, ládano ou resinas são outono/inverno.
+"""
