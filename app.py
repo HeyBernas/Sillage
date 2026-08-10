@@ -303,7 +303,8 @@ def montar_classification(classification: str | None, accords: list) -> str:
         base = termos[:2]
         base_lower = {t.lower() for t in base}
         tem_baunilha = "baunilha" in base_lower or "vanilla" in base_lower
-        if tem_baunilha:
+        tem_chipre_frutado = "chipre" in base_lower and "frutado" in base_lower
+        if tem_baunilha or tem_chipre_frutado:
             return " ".join(base)
         tem_gourmand = "gourmand" in base_lower
         if tem_gourmand:
@@ -506,7 +507,6 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
         contexto_marca += f"\nResumo oficial do Fragrantica (frase descritiva do perfume): {classification_enriquecida}"
     if not contexto_marca and algolia and algolia.get("nome"):
         contexto_marca = f"\nNome oficial: {algolia['nome']}"
-    
 
     response = client.chat.completions.create(
         model="openai/gpt-oss-120b",
