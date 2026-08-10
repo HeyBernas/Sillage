@@ -105,6 +105,7 @@ REGRAS FINAIS:
 - Inclua "Esportivo" se for muito fresco, aquático ou cítrico energético.
 - Inclua "Escritório" se for Fougère com musgo de carvalho, vetiver, cedro seco ou sálvia no fundo — sem doçura dominante.
 - Inclua "Eventos formais" se for Chipre, Amadeirado elegante e seco, ou Fougère clássico sofisticado.
+- Chipre Doce ou Chipre com Patchouli dominante é outono/inverno e noturno. NUNCA classifique como primavera/verão ou uso diurno.
 - Inclua "Encontros românticos" se tiver Baunilha, Especiado Quente, Oud, Âmbar ou Balsâmico dominante.
 - Inclua "Uso noturno" se for Oriental, Gourmand, Couro, Defumado ou Especiado Quente dominante.
 - Inclua "Uso diurno" se for leve, fresco, cítrico ou aquático.
