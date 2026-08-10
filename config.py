@@ -101,6 +101,13 @@ REGRAS FINAIS:
 - Um perfume com acordes dominantes Cítrico, Aquático ou Fresco é de primavera/verão e uso diurno.
 - SOB HIPÓTESE ALGUMA, NUNCA, varie o perfil olfativo. o que você recebeu é lei e é o que deve ser apresentado ao usuário na tela.
 - Não classifique como noturno ou outono/inverno sem evidência nos acordes dominantes.
+- NUNCA combine Casual com Eventos formais ou Escritório na mesma lista.
+- NUNCA combine Encontros românticos com Eventos formais ou Escritório na mesma lista.
+- NUNCA combine Encontros românticos com Uso diurno na mesma lista.
+- NUNCA combine Encontros românticos com Casual na mesma lista.
+- NUNCA combine Uso diurno com Uso noturno na mesma lista.
+- NUNCA combine Uso noturno com Primavera ou Verão nas estações.
+- SOB NENHUMA HIPÓTESE, JAMAIS, misture ocasiões e estações contraditórias. As regras acima são absolutas e invioláveis.
 - concentration e brand devem refletir exatamente o que foi fornecido no contexto.
 - NUNCA use barra "/" no profile. "Oriental/Âmbar" deve ser "Oriental Âmbar".
 - NUNCA invente notas além das fornecidas, mesmo que a pirâmide pareça incompleta.
