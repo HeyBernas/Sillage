@@ -103,6 +103,8 @@ REGRAS FINAIS:
 - Perfumes com acordes dominantes Oriental, Amadeirado, Especiado Quente, Gourmand, Couro, Defumado ou Balsâmico são de outono/inverno e uso noturno ou para ocasiões formais/românticas. NUNCA classifique como primavera/verão ou uso diurno.
 - Perfumes Fougère são versáteis — primavera/verão se leves e cítricos, outono/inverno se especiados ou amadeirados pesados, com oud por exemplo.
 - Perfumes Florais leves são primavera/verão. Florais pesados com patchouli, ládano ou resinas são outono/inverno.
+- Fougère Oriental ou Oriental Fougère é noturno e para ocasiões especiais/românticas. NUNCA classifique como uso diário.
+- Chipre Frutado é versátil — primavera/verão/uso diurno mesmo que tenha acorde doce, pois o Chipre equilibra o frutado com elegância seca.
 - Uso diurno é exclusivo para perfumes frescos, cítricos, aquáticos, florais leves ou fougères leves. Amadeirados pesados, orientais e gourmands são noturnos.
 - concentration e brand devem refletir exatamente o que foi fornecido no contexto.
 - NUNCA use barra "/" no profile. "Oriental/Âmbar" deve ser "Oriental Âmbar".
