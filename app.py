@@ -316,7 +316,7 @@ def montar_classification(classification: str | None, accords: list) -> str:
             )
             eh_oposto = any(sao_opostos(t, acorde) for t in base)
             eh_ambar_redundante = acorde.lower() in {"âmbar", "ambarado"} and "oriental" in base_lower
-            eh_skip = acorde.lower() in {"rosa", "mel"}
+            eh_skip = acorde.lower() in {"rosa", "mel", "patchouli"}
             eh_baunilha_acorde = acorde.lower() in {"baunilha", "vanilla", "abaunilhado"}
             if eh_baunilha_acorde:
                 break
