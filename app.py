@@ -314,8 +314,7 @@ def montar_classification(classification: str | None, accords: list) -> str:
                 for t in base
             )
             eh_oposto = any(sao_opostos(t, acorde) for t in base)
-            eh_baunilha = acorde.lower() in {"baunilha", "vanilla", "abaunilhado"}
-            if not ja_representado and not eh_oposto and not eh_baunilha:
+            if not ja_representado and not eh_oposto:
                 if acorde.lower() in {"âmbar", "ambarado", "oriental"} and "oriental" not in base_lower:
                     return " ".join(["Oriental"] + base)
                 return " ".join(base + [acorde])
