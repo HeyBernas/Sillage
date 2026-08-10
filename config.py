@@ -100,6 +100,10 @@ REGRAS FINAIS:
 - Perfumes com Muitas notas cítricas na abertura precisam ter o perfil olfativo/profile Cítrico junto dos outros extraídos de "Classification"
 - Um perfume com acordes dominantes Cítrico, Aquático ou Fresco é de primavera/verão e uso diurno.
 - Não classifique como noturno ou outono/inverno sem evidência nos acordes dominantes.
+- Perfumes com acordes dominantes Oriental, Amadeirado, Especiado Quente, Gourmand, Couro, Defumado ou Balsâmico são de outono/inverno e uso noturno ou para ocasiões formais/românticas. NUNCA classifique como primavera/verão ou uso diurno.
+- Perfumes Fougère são versáteis — primavera/verão se leves e cítricos, outono/inverno se especiados ou amadeirados pesados, com oud por exemplo.
+- Perfumes Florais leves são primavera/verão. Florais pesados com patchouli, ládano ou resinas são outono/inverno.
+- Uso diurno é exclusivo para perfumes frescos, cítricos, aquáticos, florais leves ou fougères leves. Amadeirados pesados, orientais e gourmands são noturnos.
 - concentration e brand devem refletir exatamente o que foi fornecido no contexto.
 - NUNCA use barra "/" no profile. "Oriental/Âmbar" deve ser "Oriental Âmbar".
 - NUNCA invente notas além das fornecidas, mesmo que a pirâmide pareça incompleta.
