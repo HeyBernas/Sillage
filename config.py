@@ -107,7 +107,7 @@ REGRAS FINAIS:
 - NUNCA combine Encontros românticos com Casual na mesma lista.
 - NUNCA combine Uso diurno com Uso noturno na mesma lista.
 - NUNCA combine Uso noturno com Primavera ou Verão nas estações.
-- Chipre com acordes secundários de Doce, Gourmand, Pralinê ou Baunilha é noturno e de outono/inverno, para encontros românticos ou Jantares, NUNCA o classifique como uso diário e NUNCA classifique como primavera/verão ou uso diurno.
+- Se receberes o perfil olfativo EXCLUSIVAMENTE Chipre doce, que tenha em suas notas, Pralinê ou Baunilha ele é indiscutívelmente noturno e de outono/inverno, para encontros românticos ou Jantares, NUNCA o classifique como uso diário e NUNCA classifique como primavera/verão ou uso diurno.
 - SOB NENHUMA HIPÓTESE, JAMAIS, misture ocasiões e estações contraditórias. As regras acima são absolutas e invioláveis.
 - concentration e brand devem refletir exatamente o que foi fornecido no contexto.
 - NUNCA use barra "/" no profile. "Oriental/Âmbar" deve ser "Oriental Âmbar".
