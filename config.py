@@ -105,4 +105,7 @@ REGRAS FINAIS:
 - NUNCA use barra "/" no profile. "Oriental/Âmbar" deve ser "Oriental Âmbar".
 - NUNCA invente notas além das fornecidas, mesmo que a pirâmide pareça incompleta.
 - NUNCA classifique Gourmand como primavera/verão ou diurno.
+- NUNCA combine Casual com Eventos formais ou Escritório na mesma lista.
+- NUNCA combine Encontros românticos com Eventos formais ou Escritório na mesma lista.
+- NUNCA combine Uso diurno com Uso noturno na mesma lista.
 """
