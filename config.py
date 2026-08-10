@@ -83,36 +83,26 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
   "name": "Nome do perfume sem concentração embutida",
   "concentration": "Concentração oficial (use o valor do contexto se fornecido; se não, infira conforme REGRA DE CONCENTRAÇÃO)",
   "brand": "Marca (use o valor do contexto se fornecido, nunca altere)",
-  "profile": "Se um 'Resumo oficial do Fragrantica' foi fornecido no contexto, use-o EXATAMENTE como base do profile, traduzindo para português. Só use os acordes se o Resumo oficial estiver ausente.",
+ "profile": "Se um 'Resumo oficial do Fragrantica' foi fornecido no contexto, use-o EXATAMENTE como base do profile, traduzindo para português. Só use os acordes se o Resumo oficial estiver ausente.",
   "notes": {
     "top": ["Nota 1", "Nota 2", "Nota 3"],
     "heart": ["Nota 1", "Nota 2", "Nota 3"],
     "base": ["Nota 1", "Nota 2", "Nota 3"]
   },
-  "occasions": ["liste todas as ocasiões e horários relevantes — ex: Casual, Uso diurno, Esportivo, Escritório, Eventos formais, Encontros românticos, Uso noturno"],
-  "seasons": ["liste todas as estações relevantes — ex: Primavera, Verão, Outono, Inverno"]
+  "occasions": ["Ocasião 1", "Ocasião 2"],
+  "seasons": ["Estação 1", "Estação 2"]
 }
 
 REGRAS FINAIS:
 - notes deve ser a parte mais detalhada do JSON.
 - Os acordes são listados em ordem de dominância — o PRIMEIRO é o mais importante. O profile DEVE refletir o primeiro e segundo acordes prioritariamente.
+- occasions e seasons devem ser inferidos com base nos primeiros acordes da lista.
+- Perfumes com Muitas notas cítricas na abertura precisam ter o perfil olfativo/profile Cítrico junto dos outros extraídos de "Classification"
+- Um perfume com acordes dominantes Cítrico, Aquático ou Fresco é de primavera/verão e uso diurno.
+- Não classifique como noturno ou outono/inverno sem evidência nos acordes dominantes.
 - concentration e brand devem refletir exatamente o que foi fornecido no contexto.
 - NUNCA use barra "/" no profile. "Oriental/Âmbar" deve ser "Oriental Âmbar".
 - NUNCA invente notas além das fornecidas, mesmo que a pirâmide pareça incompleta.
 - NUNCA classifique Gourmand como primavera/verão ou diurno.
 - SOB HIPÓTESE ALGUMA, NUNCA, varie o perfil olfativo. o que você recebeu é lei e é o que deve ser apresentado ao usuário na tela.
-- Inclua "Casual" se os acordes dominantes forem Cítrico, Aquático, Verde ou Fougère com fundo de fava tonka, baunilha ou almíscar limpo. Aromático só é casual se não houver Gourmand, Oriental, Especiado Quente ou Baunilha dominante.
-- Inclua "Esportivo" se for muito fresco, aquático ou cítrico energético.
-- Inclua "Escritório" se for Fougère com musgo de carvalho, vetiver, cedro seco ou sálvia no fundo — sem doçura dominante.
-- Inclua "Eventos formais" se for Chipre, Amadeirado elegante e seco, ou Fougère clássico sofisticado.
-- Chipre Doce ou Chipre com Patchouli dominante é outono/inverno e noturno. NUNCA classifique como primavera/verão ou uso diurno.
-- Inclua "Encontros românticos" se tiver Baunilha, Especiado Quente, Oud, Âmbar ou Balsâmico dominante.
-- Inclua "Uso noturno" se for Oriental, Gourmand, Couro, Defumado ou Especiado Quente dominante.
-- Inclua "Uso diurno" se for leve, fresco, cítrico ou aquático.
-- Perfumes com acordes dominantes Oriental, Amadeirado pesado, Especiado Quente, Gourmand, Couro ou Defumado são outono/inverno. NUNCA classifique como primavera/verão.
-- Perfumes Cítricos, Aquáticos, Verdes ou Florais leves são primavera/verão. NUNCA classifique como outono/inverno.
-- Fougère Oriental é noturno e para encontros românticos. NUNCA classifique como casual ou escritório.
-- Fougère clássico seco é escritório/eventos formais. Fougère moderno com fundo doce é casual.
-- Chipre Frutado é versátil — inclua uso diurno e eventos formais mesmo que tenha acorde doce.
-- Perfumes Florais leves são primavera/verão. Florais pesados com patchouli, ládano ou resinas são outono/inverno.
 """
