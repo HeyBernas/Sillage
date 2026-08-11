@@ -324,15 +324,7 @@ def montar_classification(classification: str | None, accords: list) -> str:
                 if acorde.lower() in {"âmbar", "ambarado", "oriental"} and "oriental" not in base_lower:
                     return " ".join(["Oriental"] + base)
                 return " ".join(base + [acorde])
-        # Após o loop: se tem especiado na base sem qualificador, tenta adicionar Quente ou Fresco
-        if any("especiado" in t.lower() for t in base):
-            especiado_qualif = next(
-                (a for a in accords if a.lower() in {"especiado quente", "especiado fresco"}
-                 and a.lower() not in {t.lower() for t in base}),
-                None
-            )
-            if especiado_qualif:
-                return " ".join(base + [especiado_qualif])
+
         return " ".join(base)
     if len(termos) == 1:
         for acorde in accords:
