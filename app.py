@@ -319,6 +319,11 @@ def montar_classification(classification: str | None, accords: list) -> str:
             eh_skip = acorde.lower() in {"rosa", "mel", "patchouli"}
             eh_baunilha_acorde = acorde.lower() in {"baunilha", "vanilla", "abaunilhado"}
             if eh_baunilha_acorde:
+                # Se breaka na baunilha e tem especiado na base, tenta adicionar qualificador
+                if any("especiado" in t.lower() for t in base):
+                    for a in accords:
+                        if a.lower() in {"especiado quente", "especiado fresco"}:
+                            return " ".join(base + [a])
                 break
             if not ja_representado and not eh_oposto and not eh_ambar_redundante and not eh_skip:
                 if acorde.lower() in {"âmbar", "ambarado", "oriental"} and "oriental" not in base_lower:
@@ -466,7 +471,7 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
                 headers={
                     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
                     "Accept-Language": "pt-BR,pt;q=0.9",
-                    "Referer": "https://www.google.com/",
+                    "Referer": "[https://www.google.com/](https://www.google.com/)",
                 },
             )
             if page.status_code == 200:
@@ -595,6 +600,14 @@ IMPORTANTE:
         dados["profile"],
         flags=re.IGNORECASE
     )
+
+    profile_palavras = dados["profile"].split()
+    fougere_idx = next((i for i, p in enumerate(profile_palavras) if "fougère" in p.lower()), None)
+    if fougere_idx is not None and fougere_idx > 0:
+        fougere_termo = profile_palavras.pop(fougere_idx)
+        profile_palavras.insert(0, fougere_termo)
+        dados["profile"] = " ".join(profile_palavras)
+
     dados["profile"] = formatar_profile(dados["profile"])
 
     if algolia:
