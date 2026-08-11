@@ -317,14 +317,6 @@ def montar_classification(classification: str | None, accords: list) -> str:
             eh_oposto = any(sao_opostos(t, acorde) for t in base)
             eh_ambar_redundante = acorde.lower() in {"âmbar", "ambarado"} and "oriental" in base_lower
             eh_skip = acorde.lower() in {"rosa", "mel", "patchouli"}
-            eh_baunilha_acorde = acorde.lower() in {"baunilha", "vanilla", "abaunilhado"}
-            if eh_baunilha_acorde:
-                # Se breaka na baunilha e tem especiado na base, tenta adicionar qualificador
-                if any("especiado" in t.lower() for t in base):
-                    for a in accords:
-                        if a.lower() in {"especiado quente", "especiado fresco"}:
-                            return " ".join(base + [a])
-                break
             if not ja_representado and not eh_oposto and not eh_ambar_redundante and not eh_skip:
                 if acorde.lower() in {"âmbar", "ambarado", "oriental"} and "oriental" not in base_lower:
                     return " ".join(["Oriental"] + base)
@@ -376,6 +368,21 @@ def formatar_profile(profile: str) -> str:
     if len(palavras) > 3:
         profile = " ".join(palavras[:3])
     return profile[0].upper() + profile[1:]
+
+
+def reordenar_fougere(profile: str) -> str:
+    if not profile:
+        return profile
+    profile_palavras = profile.split()
+    fougere_idx = next(
+        (i for i, p in enumerate(profile_palavras) if "fougère" in p.lower() or "fougere" in p.lower()),
+        None,
+    )
+    if fougere_idx is not None and fougere_idx > 0:
+        fougere_termo = profile_palavras.pop(fougere_idx)
+        profile_palavras.insert(0, fougere_termo)
+        return " ".join(profile_palavras)
+    return profile
 
 
 def profile_aquatico_do_classification(classification_raw: str | None, accords: list) -> str | None:
@@ -471,7 +478,7 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
                 headers={
                     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
                     "Accept-Language": "pt-BR,pt;q=0.9",
-                    "Referer": "https://www.google.com/",
+                    "Referer": "[https://www.google.com/](https://www.google.com/)",
                 },
             )
             if page.status_code == 200:
@@ -601,6 +608,7 @@ IMPORTANTE:
         flags=re.IGNORECASE
     )
     dados["profile"] = formatar_profile(dados["profile"])
+    dados["profile"] = reordenar_fougere(dados["profile"])
 
     if algolia:
         dados["_rating"] = algolia.get("rating")
@@ -663,7 +671,7 @@ query = None
 if query_confirmada:
     query = query_confirmada
 elif texto and len(texto.strip()) >= 2:
-    sugestoes = autocomplete_algolia(texto)
+    suguestoes = autocomplete_algolia(texto)
     for s in sugestoes:
         nome = s.get("naslov", "")
         marca = s.get("dizajner", "")
