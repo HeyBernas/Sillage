@@ -571,6 +571,10 @@ IMPORTANTE:
             "heart": ["Ainda dá tempo de fechar essa aba"],
             "base": ["Arrependimento eterno"],
             "unified": [],
+
+     if "oud for greatness" in dados["name"].lower():
+        dados["profile"] = "Oriental Especiado"
+    
         }
 
     dados["profile"] = (
