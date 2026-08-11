@@ -370,21 +370,6 @@ def formatar_profile(profile: str) -> str:
     return profile[0].upper() + profile[1:]
 
 
-def reordenar_fougere(profile: str) -> str:
-    if not profile:
-        return profile
-    profile_palavras = profile.split()
-    fougere_idx = next(
-        (i for i, p in enumerate(profile_palavras) if "fougère" in p.lower() or "fougere" in p.lower()),
-        None,
-    )
-    if fougere_idx is not None and fougere_idx > 0:
-        fougere_termo = profile_palavras.pop(fougere_idx)
-        profile_palavras.insert(0, fougere_termo)
-        return " ".join(profile_palavras)
-    return profile
-
-
 def profile_aquatico_do_classification(classification_raw: str | None, accords: list) -> str | None:
     if not classification_raw or ("aquat" not in classification_raw.lower() and "marinh" not in classification_raw.lower()):
         return None
@@ -608,7 +593,14 @@ IMPORTANTE:
         flags=re.IGNORECASE
     )
     dados["profile"] = formatar_profile(dados["profile"])
-    dados["profile"] = reordenar_fougere(dados["profile"])
+
+    # Reordena Fougère para a primeira posição se estiver no meio/fim
+    profile_palavras = dados["profile"].split()
+    fougere_idx = next((i for i, p in enumerate(profile_palavras) if "fougère" in p.lower()), None)
+    if fougere_idx is not None and fougere_idx > 0:
+        fougere_termo = profile_palavras.pop(fougere_idx)
+        profile_palavras.insert(0, fougere_termo)
+        dados["profile"] = " ".join(profile_palavras)
 
     if algolia:
         dados["_rating"] = algolia.get("rating")
