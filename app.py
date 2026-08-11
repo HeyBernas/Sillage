@@ -471,7 +471,7 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
                 headers={
                     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
                     "Accept-Language": "pt-BR,pt;q=0.9",
-                    "Referer": "[https://www.google.com/](https://www.google.com/)",
+                    "Referer": "https://www.google.com/",
                 },
             )
             if page.status_code == 200:
@@ -600,14 +600,6 @@ IMPORTANTE:
         dados["profile"],
         flags=re.IGNORECASE
     )
-
-    profile_palavras = dados["profile"].split()
-    fougere_idx = next((i for i, p in enumerate(profile_palavras) if "fougère" in p.lower()), None)
-    if fougere_idx is not None and fougere_idx > 0:
-        fougere_termo = profile_palavras.pop(fougere_idx)
-        profile_palavras.insert(0, fougere_termo)
-        dados["profile"] = " ".join(profile_palavras)
-
     dados["profile"] = formatar_profile(dados["profile"])
 
     if algolia:
