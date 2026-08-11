@@ -324,6 +324,15 @@ def montar_classification(classification: str | None, accords: list) -> str:
                 if acorde.lower() in {"âmbar", "ambarado", "oriental"} and "oriental" not in base_lower:
                     return " ".join(["Oriental"] + base)
                 return " ".join(base + [acorde])
+        # Após o loop: se tem especiado na base sem qualificador, tenta adicionar Quente ou Fresco
+        if any("especiado" in t.lower() for t in base):
+            especiado_qualif = next(
+                (a for a in accords if a.lower() in {"especiado quente", "especiado fresco"}
+                 and a.lower() not in {t.lower() for t in base}),
+                None
+            )
+            if especiado_qualif:
+                return " ".join(base + [especiado_qualif])
         return " ".join(base)
     if len(termos) == 1:
         for acorde in accords:
@@ -466,7 +475,7 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
                 headers={
                     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
                     "Accept-Language": "pt-BR,pt;q=0.9",
-                    "Referer": "[https://www.google.com/](https://www.google.com/)",
+                    "Referer": "https://www.google.com/",
                 },
             )
             if page.status_code == 200:
@@ -596,6 +605,7 @@ IMPORTANTE:
         flags=re.IGNORECASE
     )
 
+    # Garante que Fougère sempre aparece primeiro
     profile_palavras = dados["profile"].split()
     fougere_idx = next((i for i, p in enumerate(profile_palavras) if "fougère" in p.lower()), None)
     if fougere_idx is not None and fougere_idx > 0:
