@@ -317,6 +317,9 @@ def montar_classification(classification: str | None, accords: list) -> str:
             eh_oposto = any(sao_opostos(t, acorde) for t in base)
             eh_ambar_redundante = acorde.lower() in {"âmbar", "ambarado"} and "oriental" in base_lower
             eh_skip = acorde.lower() in {"rosa", "mel", "patchouli"}
+            eh_baunilha_acorde = acorde.lower() in {"baunilha", "vanilla", "abaunilhado"}
+            if eh_baunilha_acorde:
+                break
             if not ja_representado and not eh_oposto and not eh_ambar_redundante and not eh_skip:
                 if acorde.lower() in {"âmbar", "ambarado", "oriental"} and "oriental" not in base_lower:
                     return " ".join(["Oriental"] + base)
@@ -592,15 +595,15 @@ IMPORTANTE:
         dados["profile"],
         flags=re.IGNORECASE
     )
-    dados["profile"] = formatar_profile(dados["profile"])
 
-    # Reordena Fougère para a primeira posição se estiver no meio/fim
     profile_palavras = dados["profile"].split()
     fougere_idx = next((i for i, p in enumerate(profile_palavras) if "fougère" in p.lower()), None)
     if fougere_idx is not None and fougere_idx > 0:
         fougere_termo = profile_palavras.pop(fougere_idx)
         profile_palavras.insert(0, fougere_termo)
         dados["profile"] = " ".join(profile_palavras)
+
+    dados["profile"] = formatar_profile(dados["profile"])
 
     if algolia:
         dados["_rating"] = algolia.get("rating")
@@ -663,7 +666,7 @@ query = None
 if query_confirmada:
     query = query_confirmada
 elif texto and len(texto.strip()) >= 2:
-    suguestoes = autocomplete_algolia(texto)
+    sugestoes = autocomplete_algolia(texto)
     for s in sugestoes:
         nome = s.get("naslov", "")
         marca = s.get("dizajner", "")
