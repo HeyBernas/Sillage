@@ -100,6 +100,7 @@ REGRAS FINAIS:
 - SOB HIPÓTESE ALGUMA, NUNCA, varie o perfil olfativo. o que você recebeu é lei e é o que deve ser apresentado ao usuário na tela.
 - NUNCA combine Casual com Eventos formais ou Escritório na mesma lista.
 - NUNCA combine Encontros românticos com Eventos formais ou Escritório na mesma lista.
+- Se o profile contiver Chipre e as notas de topo forem predominantemente cítricas (Bergamota, Toranja, Limão, Abacaxi, Laranja) e as notas de fundo não contiverem Âmbar, Baunilha ou Oud, classifique como versátil — primavera/outono, uso diurno e eventos formais.
 - NUNCA combine Encontros românticos com Uso diurno na mesma lista.
 - NUNCA combine Encontros românticos com Casual na mesma lista.
 - NUNCA combine Uso diurno com Uso noturno na mesma lista.
