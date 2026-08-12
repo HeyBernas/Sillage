@@ -112,6 +112,7 @@ REGRAS FINAIS:
 - Perfumes com muitas notas cítricas na abertura precisam ter o profile Cítrico junto dos outros extraídos de "Classification".
 - Um perfume com acordes dominantes Cítrico, Aquático ou Fresco é de primavera/verão e uso diurno.
 - NUNCA classifique Gourmand como primavera/verão ou diurno.
+- NUNCA combine Casual com Eventos formais
 - Aquáticos com Cedro ou Sândalo no fundo: formais, diurnos, eventos formais, Primavera, Verão e Outono.
 - Aquáticos com Âmbar, Incenso ou Patchouli no fundo: formais mas noturnos, Outono e Inverno.
 - Aquáticos lineares com ozônico, pepino ou melancia: casuais, diurnos, Primavera e Verão.
