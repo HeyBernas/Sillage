@@ -96,6 +96,7 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 REGRAS FINAIS:
 - notes deve ser a parte mais detalhada do JSON.
 - occasions e seasons devem ser inferidos com base NO RESUMO OFICIAL, e na família olfativa. 
+- Se o profile contiver Chipre e as notas de topo forem predominantemente cítricas (Bergamota, Toranja, Limão, Abacaxi, Laranja) e as notas de fundo não contiverem Âmbar, Baunilha ou Oud, classifique como versátil — primavera/outono, uso diurno e eventos formais.
 - Não determine estação ou ocasião com base apenas nos primeiros acordes. Os acordes representam facetas do perfume, não sua sensação geral. Priorize a família olfativa e considere notas densas como Oud, Âmbar, Açafrão, Ládano, Couro, Resina e Balsâmico como evidências de peso quando presentes no coração ou fundo.
 - Perfumes com Muitas notas cítricas na abertura precisam ter o perfil olfativo/profile Cítrico junto dos outros extraídos de "Classification"
 - Um perfume com acordes dominantes Cítrico, Aquático ou Fresco é de primavera/verão e uso diurno.
