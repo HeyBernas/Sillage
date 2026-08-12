@@ -95,12 +95,9 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 
 REGRAS FINAIS:
 - notes deve ser a parte mais detalhada do JSON.
-- O profile deve refletir o primeiro e segundo acordes prioritariamente.
-- Para ocasião e estação, ignore os acordes e use APENAS o Resumo oficial e as notas de fundo como referência.
+- Para ocasião e estação, use o Resumo oficial como referência principal. Se o Resumo for vazio ou genérico, use as notas de fundo como referência secundária. Ignore os acordes para essa inferência.
 - Perfumes com Muitas notas cítricas na abertura precisam ter o perfil olfativo/profile Cítrico junto dos outros extraídos de "Classification"
-- Um perfume com acordes dominantes Cítrico, Aquático ou Fresco é de primavera/verão e uso diurno.
 - SOB HIPÓTESE ALGUMA, NUNCA, varie o perfil olfativo. o que você recebeu é lei e é o que deve ser apresentado ao usuário na tela.
-- Não classifique como noturno ou outono/inverno sem evidência nos acordes dominantes.
 - NUNCA combine Casual com Eventos formais ou Escritório na mesma lista.
 - NUNCA combine Encontros românticos com Eventos formais ou Escritório na mesma lista.
 - NUNCA combine Encontros românticos com Uso diurno na mesma lista.
