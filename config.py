@@ -114,7 +114,6 @@ REGRAS FINAIS:
 - NUNCA classifique Gourmand como primavera/verão ou diurno.
 - NUNCA combine Casual com Eventos formais
 - Aquáticos com Cedro ou Sândalo no fundo: formais, diurnos, eventos formais, Primavera, Verão e Outono.
-- Aquáticos com Âmbar, Incenso ou Patchouli no fundo: formais mas noturnos, Outono e Inverno.
 - Aquáticos lineares com ozônico, pepino ou melancia: casuais, diurnos, Primavera e Verão.
 - SOB HIPÓTESE ALGUMA, NUNCA, varie o perfil olfativo. o que você recebeu é lei e é o que deve ser apresentado ao usuário na tela.
 - concentration e brand devem refletir exatamente o que foi fornecido no contexto.
