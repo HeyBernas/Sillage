@@ -99,7 +99,7 @@ REGRAS FINAIS:
 - SOB HIPÓTESE ALGUMA, NUNCA, varie o perfil olfativo. o que você recebeu é lei e é o que deve ser apresentado ao usuário na tela.
 - Se o profile contiver Chipre e as notas de topo forem predominantemente cítricas (Bergamota, Toranja, Limão, Abacaxi, Laranja) e as notas de fundo não contiverem Âmbar, Baunilha ou Oud, classifique como versátil — primavera/outono, uso diurno e eventos formais.
 - NUNCA combine Encontros românticos com Uso diurno na mesma lista.
-- Se o perfume tiver notas cítricas no topo mas Âmbar, Ládano, Patchouli ou Ambroxan no fundo, é versátil — inclua tanto uso diurno quanto noturno, e todas as estações exceto primavera.
+- Se o perfume tiver notas cítricas no topo mas Âmbar, Ládano, Patchouli ou Ambroxan no fundo, é versátil — inclua tanto uso diurno quanto noturno, e todas as estações exceto primavera. Essa regra não se aplica a aquáticos, mesmo com fundo pesado ainda é diurno, eventos formais, verão e primavera.
 - NUNCA combine Encontros românticos com Casual na mesma lista.
 - NUNCA, SOB NENHUMA HIPÓTESE, combine escritório com casual, escritório é eventos formais.
 - NUNCA combine Uso noturno com Primavera ou Verão nas estações.
