@@ -95,23 +95,13 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 
 REGRAS FINAIS:
 - notes deve ser a parte mais detalhada do JSON.
+- occasions e seasons devem ser inferidos com base NO RESUMO OFICIAL, e na família olfativa. 
 - Não determine estação ou ocasião com base apenas nos primeiros acordes. Os acordes representam facetas do perfume, não sua sensação geral. Priorize a família olfativa e considere notas densas como Oud, Âmbar, Açafrão, Ládano, Couro, Resina e Balsâmico como evidências de peso quando presentes no coração ou fundo.
 - Perfumes com Muitas notas cítricas na abertura precisam ter o perfil olfativo/profile Cítrico junto dos outros extraídos de "Classification"
-- SOB HIPÓTESE ALGUMA, NUNCA, varie o perfil olfativo. o que você recebeu é lei e é o que deve ser apresentado ao usuário na tela.
-- Se o profile contiver Chipre e as notas de topo forem predominantemente cítricas (Bergamota, Toranja, Limão, Abacaxi, Laranja) e as notas de fundo não contiverem Âmbar, Baunilha ou Oud, classifique como versátil — primavera/outono, uso diurno e eventos formais.
-- NUNCA combine Encontros românticos com Uso diurno na mesma lista.
-- Se o perfume tiver notas cítricas no topo mas Âmbar, Ládano, Patchouli ou Ambroxan no fundo, é versátil — inclua tanto uso diurno quanto noturno, e todas as estações. Essa regra não se aplica a aquáticos, mesmo com fundo pesado ainda é diurno, eventos formais, verão e primavera.
-- NUNCA combine Encontros românticos com Casual na mesma lista.
-- NUNCA, SOB NENHUMA HIPÓTESE, combine escritório com casual, escritório é eventos formais.
-- NUNCA combine Uso noturno com Primavera ou Verão nas estações.
-- INVERNO JAMAIS DEVE SER COLOCADO JUNTO DE VERÃO.
-- Se receberes o perfil olfativo EXCLUSIVAMENTE Chipre doce, que tenha em suas notas, Pralinê ou Baunilha ele é indiscutívelmente noturno e de outono/inverno, para encontros românticos ou Jantares, NUNCA o classifique como uso diário e NUNCA classifique como primavera/verão ou uso diurno.
-- SOB NENHUMA HIPÓTESE, JAMAIS, misture ocasiões e estações contraditórias. As regras acima são absolutas e invioláveis.
+- Um perfume com acordes dominantes Cítrico, Aquático ou Fresco é de primavera/verão e uso diurno.
 - concentration e brand devem refletir exatamente o que foi fornecido no contexto.
 - NUNCA use barra "/" no profile. "Oriental/Âmbar" deve ser "Oriental Âmbar".
 - NUNCA invente notas além das fornecidas, mesmo que a pirâmide pareça incompleta.
-- Se o profile contiver Gourmand em QUALQUER posição, é automaticamente noturno e outono/inverno. O Gourmand cancela qualquer inferência de diurno ou primavera/verão, independente dos outros termos.
-- NUNCA combine Casual com Eventos formais ou Escritório na mesma lista.
-- NUNCA combine Encontros românticos com Eventos formais ou Escritório na mesma lista.
-- NUNCA combine Uso diurno com Uso noturno na mesma lista.
+- NUNCA classifique Gourmand como primavera/verão ou diurno.
+- SOB HIPÓTESE ALGUMA, NUNCA, varie o perfil olfativo. o que você recebeu é lei e é o que deve ser apresentado ao usuário na tela.
 """
