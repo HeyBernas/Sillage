@@ -100,7 +100,7 @@ REGRAS FINAIS:
 - SOB HIPÓTESE ALGUMA, NUNCA, varie o perfil olfativo. o que você recebeu é lei e é o que deve ser apresentado ao usuário na tela.
 - Se o profile contiver Chipre e as notas de topo forem predominantemente cítricas (Bergamota, Toranja, Limão, Abacaxi, Laranja) e as notas de fundo não contiverem Âmbar, Baunilha ou Oud, classifique como versátil — primavera/outono, uso diurno e eventos formais.
 - NUNCA combine Encontros românticos com Uso diurno na mesma lista.
-- Se o perfume tiver notas cítricas no topo mas Âmbar, Ládano, ou Patchouli no fundo, é versátil — inclua tanto uso diurno quanto noturno, e todas as estações exceto primavera.
+- Se o perfume tiver notas cítricas no topo mas Âmbar, Ládano, ou Patchouli no fundo, é versátil — escreva explicitamente num unico badge "Uso diurno e noturno", e todas as estações exceto primavera.
 - NUNCA combine Encontros românticos com Casual na mesma lista.
 - NUNCA combine Uso noturno com Primavera ou Verão nas estações.
 - Se receberes o perfil olfativo EXCLUSIVAMENTE Chipre doce, que tenha em suas notas, Pralinê ou Baunilha ele é indiscutívelmente noturno e de outono/inverno, para encontros românticos ou Jantares, NUNCA o classifique como uso diário e NUNCA classifique como primavera/verão ou uso diurno.
