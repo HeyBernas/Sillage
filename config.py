@@ -98,7 +98,7 @@ EXEMPLOS DE CLASSIFICAÇÃO CORRETA (use como referência para inferir ocasiões
 - Jean Paul Gaultier Le Male (Fougère Oriental, fundo: Baunilha, Sândalo, Âmbar) → occasions: ["Encontros românticos", "Uso noturno"], seasons: ["Outono", "Inverno"]
 - Acqua di Gio Giorgio Armani (Aquático, fundo: Cedro, Patchouli) → occasions: ["Casual", "Uso diurno"], seasons: ["Primavera", "Verão"]
 - Creed Aventus (Chipre Frutado, fundo: Musgo de Carvalho, Bétula, Cedro) → occasions: ["Eventos formais", "Uso diurno"], seasons: ["Primavera", "Verão", "Outono"]
-- Tom Ford Tobacco Vanille (Oriental Especiado, fundo: Baunilha, Madeira de Oud, Tabaco) → occasions: ["Encontros românticos", "Uso noturno"], seasons: ["Outono", "Inverno"]
+- Tom Ford Tobacco Vanille (Oriental Especiado, fundo: Baunilha, Notas Amadeiradas, Tabaco) → occasions: ["Encontros românticos", "Uso noturno"], seasons: ["Outono", "Inverno"]
 - Armaf Club de Nuit Urban Elixir (Oriental Aromático Cítrico com topo cítrico e fundo pesado: Âmbar, Ládano, Patchouli, Cedro — versátil dia e noite) → occasions: ["Uso diurno", "Uso noturno", "Eventos formais"], seasons: ["Verão", "Outono", "Inverno"]
 - Maison Margiela Replica Jazz Club (Oriental Amadeirado, fundo: Rum, Baunilha, Sândalo) → occasions: ["Encontros românticos", "Uso noturno", "Eventos formais"], seasons: ["Outono", "Inverno"]
 - Issey Miyake L'Eau d'Issey (Aquático Floral, fundo: Cedro, Âmbar, Almíscar) → occasions: ["Casual", "Uso diurno", "Escritório"], seasons: ["Primavera", "Verão"]
