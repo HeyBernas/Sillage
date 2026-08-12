@@ -95,13 +95,13 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 
 REGRAS FINAIS:
 - notes deve ser a parte mais detalhada do JSON.
-- Para ocasião e estação, use o Resumo oficial como referência principal. Se o Resumo for vazio ou genérico, use as notas de fundo como referência secundária. Ignore os acordes para essa inferência.
-- Perfumes com Muitas notas cítricas na abertura precisam ter o perfil olfativo/profile Cítrico junto dos outros extraídos de "Classification"
+- Não determine estação ou ocasião com base apenas nos primeiros acordes. Os acordes representam facetas do perfume, não sua sensação geral. Priorize a família olfativa e considere notas densas como Oud, Âmbar, Açafrão, Ládano, Couro, Resina e Balsâmico como evidências de peso quando presentes no coração ou fundo.- Perfumes com Muitas notas cítricas na abertura precisam ter o perfil olfativo/profile Cítrico junto dos outros extraídos de "Classification"
 - SOB HIPÓTESE ALGUMA, NUNCA, varie o perfil olfativo. o que você recebeu é lei e é o que deve ser apresentado ao usuário na tela.
 - Se o profile contiver Chipre e as notas de topo forem predominantemente cítricas (Bergamota, Toranja, Limão, Abacaxi, Laranja) e as notas de fundo não contiverem Âmbar, Baunilha ou Oud, classifique como versátil — primavera/outono, uso diurno e eventos formais.
 - NUNCA combine Encontros românticos com Uso diurno na mesma lista.
 - Se o perfume tiver notas cítricas no topo mas Âmbar, Ládano, Patchouli ou Ambroxan no fundo, é versátil — inclua tanto uso diurno quanto noturno, e todas as estações exceto primavera.
 - NUNCA combine Encontros românticos com Casual na mesma lista.
+- NUNCA, SOB NENHUMA HIPÓTESE, combine escritório com casual, escritório é eventos formais.
 - NUNCA combine Uso noturno com Primavera ou Verão nas estações.
 - Se receberes o perfil olfativo EXCLUSIVAMENTE Chipre doce, que tenha em suas notas, Pralinê ou Baunilha ele é indiscutívelmente noturno e de outono/inverno, para encontros românticos ou Jantares, NUNCA o classifique como uso diário e NUNCA classifique como primavera/verão ou uso diurno.
 - SOB NENHUMA HIPÓTESE, JAMAIS, misture ocasiões e estações contraditórias. As regras acima são absolutas e invioláveis.
