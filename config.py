@@ -115,7 +115,7 @@ REGRAS FINAIS:
 - NUNCA combine Casual com Eventos formais
 - Aquáticos com Cedro ou Sândalo no fundo: formais, diurnos, eventos formais, Primavera, Verão e Outono.
 - Aquáticos lineares com ozônico, pepino ou melancia: casuais, diurnos, Primavera e Verão.
-- Aquáticos com Âmbar, Incenso ou Patchouli no fundo: formais mas noturnos e diurnos, outono, primavera e inverno, servindo para quase todas as ocasiões.
+- Aquáticos com Âmbar, Incenso ou Patchouli no fundo: formais mas diurnos, outono, verão, primavera e inverno, servindo para todas as ocasiões.
 - SOB HIPÓTESE ALGUMA, NUNCA, varie o perfil olfativo. o que você recebeu é lei e é o que deve ser apresentado ao usuário na tela.
 - concentration e brand devem refletir exatamente o que foi fornecido no contexto.
 - NUNCA use barra "/" no profile.
