@@ -93,8 +93,7 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
   "seasons": ["Estação 1", "Estação 2"]
 }
 
-REGRAS FINAIS:
-- Se o nome do perfume contiver 'Elixir' E o fundo contiver Couro, Ládano, Patchouli ou Âmbar E o perfume tiver caráter aquático ou cítrico dominante no topo ou coração: occasions: noturno e formal, seasons: todas as estações. Esta regra sobrepõe qualquer inferência por notas de topo cítricas ou aquáticas."
+REGRAS FINAIS
 - notes deve ser a parte mais detalhada do JSON.
 - occasions e seasons devem ser inferidos com base na familia olfativa do perfume.
 - Perfumes com Muitas notas cítricas na abertura precisam ter o perfil olfativo/profile Cítrico junto dos outros extraídos de "Classification"
