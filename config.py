@@ -83,7 +83,7 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
   "name": "Nome do perfume sem concentração embutida",
   "concentration": "Concentração oficial (use o valor do contexto se fornecido; se não, infira conforme REGRA DE CONCENTRAÇÃO)",
   "brand": "Marca (use o valor do contexto se fornecido, nunca altere)",
-  "profile": "Se um 'Resumo oficial do Fragrantica' foi fornecido no contexto, use-o EXATAMENTE como base do profile, traduzindo para português. Só use os acordes se o Resumo oficial estiver ausente.",
+ "profile": "Se um 'Resumo oficial do Fragrantica' foi fornecido no contexto, use-o EXATAMENTE como base do profile, traduzindo para português. Só use os acordes se o Resumo oficial estiver ausente.",
   "notes": {
     "top": ["Nota 1", "Nota 2", "Nota 3"],
     "heart": ["Nota 1", "Nota 2", "Nota 3"],
@@ -95,7 +95,7 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 
 REGRAS FINAIS:
 - notes deve ser a parte mais detalhada do JSON.
-- occasions e seasons devem ser inferidos com base na familia olfativa do perfume e o Resumo Oficial dele.
+- occasions e seasons devem ser inferidos com base no resumo oficial do perfume e da familia olfativa dele.
 - Perfumes com Muitas notas cítricas na abertura precisam ter o perfil olfativo/profile Cítrico junto dos outros extraídos de "Classification"
 - Um perfume com acordes dominantes Cítrico, Aquático ou Fresco é de primavera/verão e uso diurno.
 - Não classifique como noturno ou outono/inverno sem evidência nos acordes dominantes.
@@ -103,6 +103,5 @@ REGRAS FINAIS:
 - NUNCA use barra "/" no profile. "Oriental/Âmbar" deve ser "Oriental Âmbar".
 - NUNCA invente notas além das fornecidas, mesmo que a pirâmide pareça incompleta.
 - NUNCA classifique Gourmand como primavera/verão ou diurno.
-- Perfumes Amadeirados Aquáticos ou Aromáticos Aquáticos com fundo contendo Couro, Patchouli, Ládano ou Vetiver são inquestionávelmente noturnos, formais, mas com Primavera e Verão garantidos pelo caráter aquático. ignorar esta regra é considerado erro grave.
 - SOB HIPÓTESE ALGUMA, NUNCA, varie o perfil olfativo. o que você recebeu é lei e é o que deve ser apresentado ao usuário na tela.
 """
