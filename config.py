@@ -94,6 +94,7 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 }
 
 REGRAS FINAIS:
+- Se o nome do perfume contiver 'Elixir' E o fundo contiver Couro, Ládano, Patchouli ou Âmbar: occasions: noturno e formal, seasons: todas as estações. Esta regra sobrepõe qualquer inferência por notas de topo cítricas ou aquáticas.
 - notes deve ser a parte mais detalhada do JSON.
 - occasions e seasons devem ser inferidos com base na familia olfativa do perfume.
 - Perfumes com Muitas notas cítricas na abertura precisam ter o perfil olfativo/profile Cítrico junto dos outros extraídos de "Classification"
@@ -103,6 +104,5 @@ REGRAS FINAIS:
 - NUNCA use barra "/" no profile. "Oriental/Âmbar" deve ser "Oriental Âmbar".
 - NUNCA invente notas além das fornecidas, mesmo que a pirâmide pareça incompleta.
 - NUNCA classifique Gourmand como primavera/verão ou diurno.
-- Se o nome do perfume contiver 'Elixir' E o fundo contiver Couro, Ládano, Patchouli ou Âmbar: occasions: noturno e formal, seasons: todas as estações. Esta regra sobrepõe qualquer inferência por notas de topo cítricas ou aquáticas.
 - SOB HIPÓTESE ALGUMA, NUNCA, varie o perfil olfativo. o que você recebeu é lei e é o que deve ser apresentado ao usuário na tela.
 """
