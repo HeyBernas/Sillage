@@ -324,15 +324,7 @@ def montar_classification(classification: str | None, accords: list) -> str:
                 if acorde.lower() in {"âmbar", "ambarado", "oriental"} and "oriental" not in base_lower:
                     return " ".join(["Oriental"] + base)
                 return " ".join(base + [acorde])
-        # Após o loop: se tem especiado na base sem qualificador, tenta adicionar Quente ou Fresco
-        if any("especiado" in t.lower() for t in base):
-            especiado_qualif = next(
-                (a for a in accords if a.lower() in {"especiado quente", "especiado fresco"}
-                 and a.lower() not in {t.lower() for t in base}),
-                None
-            )
-            if especiado_qualif:
-                return " ".join(base + [especiado_qualif])
+
         return " ".join(base)
     if len(termos) == 1:
         for acorde in accords:
@@ -516,21 +508,11 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
         contexto_marca += f"\nAno: {fonte['year']}"
     if fonte.get("accords"):
         contexto_marca += f"\nAcordes principais (ordem de peso nas barrinhas do Fragrantica): {', '.join(fonte['accords'])}"
-    # Badge visual — com acorde bônus
     classification_enriquecida = montar_classification(
         fonte.get("classification"), fonte.get("accords", [])
     )
-    # O que vai pro LLM — classification pura + fundo real, sem acorde bônus distorcendo occasions/seasons
-    classification_llm = montar_classification(
-        fonte.get("classification"), []
-    )
-    if classification_llm:
-        base_notes = ", ".join((perfume_oficial or {}).get("notes", {}).get("base", []))
-        resumo_llm = classification_llm
-        if base_notes:
-            resumo_llm += f" | Fundo: {base_notes}"
-        contexto_marca += f"\nResumo oficial do Fragrantica (frase descritiva do perfume): {resumo_llm}"
-
+    if classification_enriquecida:
+        contexto_marca += f"\nResumo oficial do Fragrantica (frase descritiva do perfume): {classification_enriquecida}"
     if not contexto_marca and algolia and algolia.get("nome"):
         contexto_marca = f"\nNome oficial: {algolia['nome']}"
 
@@ -581,6 +563,9 @@ IMPORTANTE:
 
     if "erba pura" in dados["name"].lower():
         dados["profile"] = "Oriental Frutado"
+    
+    if "oud for greatness" in dados["name"].lower():
+        dados["profile"] = "Oriental amadeirado especiado"
 
     if "secretions magnifiques" in dados["name"].lower():
         dados["profile"] = "Por que diabos você pesquisaria esse perfume seu louco do caralho"
@@ -589,6 +574,7 @@ IMPORTANTE:
             "heart": ["Ainda dá tempo de fechar essa aba"],
             "base": ["Arrependimento eterno"],
             "unified": [],
+    
         }
 
     dados["profile"] = (
