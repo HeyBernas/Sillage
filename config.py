@@ -93,34 +93,15 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
   "seasons": ["Estação 1", "Estação 2"]
 }
 
-EXEMPLOS DE CLASSIFICAÇÃO CORRETA (use como referência para inferir ocasiões e estações):
-- Dior Sauvage (Fougère Aromático Fresco, fundo: Âmbar, Cedro, Labdano) → occasions: ["Casual", "Uso diurno"], seasons: ["Primavera", "Verão", "Outono"]
-- Jean Paul Gaultier Le Male (Fougère Oriental, fundo: Baunilha, Sândalo, Âmbar) → occasions: ["Encontros românticos", "Uso noturno"], seasons: ["Outono", "Inverno"]
-- Acqua di Gio Giorgio Armani (Aquático, fundo: Cedro, Patchouli) → occasions: ["Casual", "Uso diurno"], seasons: ["Primavera", "Verão"]
-- Creed Aventus (Chipre Frutado, fundo: Musgo de Carvalho, Bétula, Cedro) → occasions: ["Eventos formais", "Uso diurno"], seasons: ["Primavera", "Verão", "Outono"]
-- Tom Ford Tobacco Vanille (Oriental Especiado, fundo: Baunilha, Notas Amadeiradas, Tabaco) → occasions: ["Encontros românticos", "Uso noturno"], seasons: ["Outono", "Inverno"]
-- Armaf Club de Nuit Urban Elixir (Oriental Aromático Cítrico com topo cítrico e fundo pesado: Âmbar, Ládano, Patchouli, Cedro — versátil dia e noite) → occasions: ["Uso diurno", "Uso noturno", "Eventos formais"], seasons: ["Verão", "Outono", "Inverno"]
-- Maison Margiela Replica Jazz Club (Oriental Amadeirado, fundo: Rum, Baunilha, Sândalo) → occasions: ["Encontros românticos", "Uso noturno", "Eventos formais"], seasons: ["Outono", "Inverno"]
-- Issey Miyake L'Eau d'Issey (Aquático Floral, fundo: Cedro, Âmbar, Almíscar) → occasions: ["Casual", "Uso diurno", "Escritório"], seasons: ["Primavera", "Verão"]
-- Acqua di Giò Elixir Giorgio Armani (Amadeirado Aromático Aquático, topo cítrico: Bergamota/Mandarina, fundo pesado: Couro, Patchouli, Ládano — versatilidade expandida pelo aquático) → occasions: ["Uso noturno", "Eventos formais"], seasons: ["Primavera", "Verão", "Outono", "Inverno"]
 REGRAS FINAIS:
 - notes deve ser a parte mais detalhada do JSON.
-- occasions e seasons devem ser inferidos com base no Resumo oficial e na família olfativa. Não determine estação ou ocasião com base apenas nos primeiros acordes — os acordes representam facetas do perfume, não sua sensação geral.
-- Priorize a família olfativa e considere notas densas como Oud, Âmbar, Açafrão, Ládano, Couro, Resina e Balsâmico como evidências de peso quando presentes no coração ou fundo.
-- Perfumes versáteis podem ter 3 estações — não force sempre Outono/Inverno juntos se o perfume suportar também o Outono sozinho ou com Verão.
-- Se o profile contiver Chipre e as notas de topo forem predominantemente cítricas (Bergamota, Toranja, Limão, Abacaxi, Laranja) e as notas de fundo não contiverem Âmbar, Baunilha ou Oud, classifique como versátil — Primavera, Verão, Outono, uso diurno e eventos formais.
-- Perfumes com muitas notas cítricas na abertura precisam ter o profile Cítrico junto dos outros extraídos de "Classification".
+- occasions e seasons devem ser inferidos com base na familia olfativa do perfume.
+- Perfumes com Muitas notas cítricas na abertura precisam ter o perfil olfativo/profile Cítrico junto dos outros extraídos de "Classification"
 - Um perfume com acordes dominantes Cítrico, Aquático ou Fresco é de primavera/verão e uso diurno.
-- NUNCA classifique Gourmand como primavera/verão ou diurno.
-- NUNCA combine Casual com Eventos formais
-- Aquáticos com Cedro ou Sândalo no fundo: formais, diurnos, eventos formais, Primavera, Verão e Outono.
-- Aquáticos lineares com ozônico, pepino ou melancia: casuais, diurnos, Primavera e Verão.
-- Aquáticos com Âmbar, Ládano, Incenso ou Patchouli no fundo: mantenha Primavera, Verão
-  (garantidos pelo caráter aquático e cítrico) E adicione Outono e Inverno, uso diurno E noturno.
-  Eventos formais. O fundo pesado expande a versatilidade, não substitui as estações frescas.
-- SOB HIPÓTESE ALGUMA, NUNCA, varie o perfil olfativo. o que você recebeu é lei e é o que deve ser apresentado ao usuário na tela.
+- Não classifique como noturno ou outono/inverno sem evidência nos acordes dominantes.
 - concentration e brand devem refletir exatamente o que foi fornecido no contexto.
-- NUNCA use barra "/" no profile.
+- NUNCA use barra "/" no profile. "Oriental/Âmbar" deve ser "Oriental Âmbar".
 - NUNCA invente notas além das fornecidas, mesmo que a pirâmide pareça incompleta.
+- NUNCA classifique Gourmand como primavera/verão ou diurno.
 - SOB HIPÓTESE ALGUMA, NUNCA, varie o perfil olfativo. o que você recebeu é lei e é o que deve ser apresentado ao usuário na tela.
 """
