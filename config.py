@@ -101,7 +101,7 @@ REGRAS FINAIS:
 - Não classifique como noturno ou outono/inverno sem evidência nos acordes dominantes.
 - concentration e brand devem refletir exatamente o que foi fornecido no contexto.
 - NUNCA use barra "/" no profile. "Oriental/Âmbar" deve ser "Oriental Âmbar".
-- Acqua di Giò Elixir (Amadeirado Aromático Aquático, fundo: Couro, Patchouli, Vetiver, Ládano) → occasions: ["Uso noturno", "Eventos formais"], seasons: ["Primavera", "Verão", "Outono", "Inverno"]
+- Acqua di Giò Elixir (Amadeirado Aromático Aquático, fundo: Couro, Patchouli, Vetiver, Ládano) → occasions: ["Uso noturno", "Eventos formais"], seasons: ["Verão", "Outono", "Inverno"]
 - NUNCA invente notas além das fornecidas, mesmo que a pirâmide pareça incompleta.
 - NUNCA classifique Gourmand como primavera/verão ou diurno.
 - Perfumes Amadeirados Aquáticos ou Aromáticos Aquáticos com fundo contendo Couro, Patchouli, Ládano ou Vetiver são inquestionávelmente noturnos, formais, mas com Primavera e Verão garantidos pelo caráter aquático. ignorar esta regra é considerado erro grave.
