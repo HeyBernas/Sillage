@@ -102,7 +102,7 @@ EXEMPLOS DE CLASSIFICAÇÃO CORRETA (use como referência para inferir ocasiões
 - Armaf Club de Nuit Urban Elixir (Oriental Aromático Cítrico com topo cítrico e fundo pesado: Âmbar, Ládano, Patchouli, Cedro — versátil dia e noite) → occasions: ["Uso diurno", "Uso noturno", "Eventos formais"], seasons: ["Verão", "Outono", "Inverno"]
 - Maison Margiela Replica Jazz Club (Oriental Amadeirado, fundo: Rum, Baunilha, Sândalo) → occasions: ["Encontros românticos", "Uso noturno", "Eventos formais"], seasons: ["Outono", "Inverno"]
 - Issey Miyake L'Eau d'Issey (Aquático Floral, fundo: Cedro, Âmbar, Almíscar) → occasions: ["Casual", "Uso diurno", "Escritório"], seasons: ["Primavera", "Verão"]
-
+- Acqua di Giò Elixir Giorgio Armani (Amadeirado Aromático Aquático, topo cítrico: Bergamota/Mandarina, fundo pesado: Couro, Patchouli, Ládano — versatilidade expandida pelo aquático) → occasions: ["Uso noturno", "Eventos formais"], seasons: ["Primavera", "Verão", "Outono", "Inverno"]
 REGRAS FINAIS:
 - notes deve ser a parte mais detalhada do JSON.
 - occasions e seasons devem ser inferidos com base no Resumo oficial e na família olfativa. Não determine estação ou ocasião com base apenas nos primeiros acordes — os acordes representam facetas do perfume, não sua sensação geral.
