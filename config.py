@@ -116,8 +116,9 @@ REGRAS FINAIS:
 - Aquáticos com Cedro ou Sândalo no fundo: formais, diurnos, eventos formais, Primavera, Verão e Outono.
 - Aquáticos lineares com ozônico, pepino ou melancia: casuais, diurnos, Primavera e Verão.
 - Aquáticos com Âmbar, Ládano, Incenso ou Patchouli no fundo: mantenha Primavera, Verão
-  (garantidos pelo caráter aquático e cítrico) E adicione Outono e Inverno, uso diurno E noturno,
-  Eventos formais. O fundo pesado expande a versatilidade, não substitui as estações frescas.- SOB HIPÓTESE ALGUMA, NUNCA, varie o perfil olfativo. o que você recebeu é lei e é o que deve ser apresentado ao usuário na tela.
+  (garantidos pelo caráter aquático e cítrico) E adicione Outono e Inverno, uso diurno E noturno.
+  Eventos formais. O fundo pesado expande a versatilidade, não substitui as estações frescas.
+- SOB HIPÓTESE ALGUMA, NUNCA, varie o perfil olfativo. o que você recebeu é lei e é o que deve ser apresentado ao usuário na tela.
 - concentration e brand devem refletir exatamente o que foi fornecido no contexto.
 - NUNCA use barra "/" no profile.
 - NUNCA invente notas além das fornecidas, mesmo que a pirâmide pareça incompleta.
