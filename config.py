@@ -100,7 +100,7 @@ REGRAS FINAIS:
 - Perfumes com Muitas notas cítricas na abertura precisam ter o perfil olfativo/profile Cítrico junto dos outros extraídos de "Classification"
 - SOB HIPÓTESE ALGUMA, NUNCA, varie o perfil olfativo. o que você recebeu é lei e é o que deve ser apresentado ao usuário na tela.
 - NUNCA combine Casual com Eventos formais ou Escritório na mesma lista.
-- NUNCA combine Encontros românticos com Eventos formais ou Escritório na mesma lista.
+- NUNCA combine Encontros românticos com Eventos formais ou Escritório na mesma lista. Combinar encontros românticos com eventos formais é considerado erro grave.
 - NUNCA combine Encontros românticos com Uso diurno na mesma lista.
 - NUNCA combine Encontros românticos com Casual na mesma lista.
 - NUNCA combine Uso diurno com Uso noturno na mesma lista.
