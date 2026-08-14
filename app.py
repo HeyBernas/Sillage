@@ -324,7 +324,6 @@ def montar_classification(classification: str | None, accords: list) -> str:
                 if acorde.lower() in {"âmbar", "ambarado", "oriental"} and "oriental" not in base_lower:
                     return " ".join(["Oriental"] + base)
                 return " ".join(base + [acorde])
-
         return " ".join(base)
     if len(termos) == 1:
         for acorde in accords:
@@ -563,9 +562,6 @@ IMPORTANTE:
 
     if "erba pura" in dados["name"].lower():
         dados["profile"] = "Oriental Frutado"
-    
-    if "oud for greatness" in dados["name"].lower():
-        dados["profile"] = "Oriental amadeirado especiado"
 
     if "secretions magnifiques" in dados["name"].lower():
         dados["profile"] = "Por que diabos você pesquisaria esse perfume seu louco do caralho"
@@ -574,7 +570,6 @@ IMPORTANTE:
             "heart": ["Ainda dá tempo de fechar essa aba"],
             "base": ["Arrependimento eterno"],
             "unified": [],
-    
         }
 
     dados["profile"] = (
