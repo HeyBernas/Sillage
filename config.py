@@ -94,6 +94,7 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 }
 
 REGRAS FINAIS:
+- REGRA ABSOLUTAMENTE INVIOLÁVEL: Não substitua Encontros românticos por Eventos formais nem vice-versa automaticamente. Cada um deve ser aplicado quando for coerente com o perfume.
 - REGRA INVIOLÁVEL: Se um perfume foi classificado como "Encontros românticos" ou "Uso noturno" e tiver como estação: "Inverno" e "Outono" ELE NÃO PODE SER CONSIDERADO USO DIÁRIO E DIURNO. Precisa ser categorizado como Uso noturno. ESCONDER "Uso noturno" e "Eventos formais" da interface é considerado erro grave, MOSTRE A BADGE com Uso noturno escrito.
 - REGRA INVIOLÁVEL: Não combine "Encontros Românticos" com Eventos Formais. 
 - REGRA INVIOLÁVEL: Se "Cereja" estiver nas notas do perfume, somadas as notas de "Baunilha" E "Fava Tonka" ELE OBRIGATORIAMENTE É CATEGORIZADO COMO NOTURNO, encontros românticos, inverno e outono.
