@@ -94,6 +94,7 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 }
 
 REGRAS FINAIS:
+- Se o profile contiver Chipre e as notas de topo forem predominantemente cítricas (Bergamota, Toranja, Limão, Abacaxi, Laranja) e as notas de fundo não contiverem Âmbar, Baunilha ou Oud, classifique como versátil — Primavera, Verão, Outono, uso diurno e eventos formais.
 - notes deve ser a parte mais detalhada do JSON.
 - Para ocasião e estação, use o Resumo oficial como referência principal. Se o Resumo for vazio ou genérico, use as notas de fundo como referência secundária. Ignore os acordes para essa inferência.
 - Perfumes com Muitas notas cítricas na abertura precisam ter o perfil olfativo/profile Cítrico junto dos outros extraídos de "Classification"
@@ -103,7 +104,6 @@ REGRAS FINAIS:
 - NUNCA combine Encontros românticos com Uso diurno na mesma lista.
 - NUNCA combine Encontros românticos com Casual na mesma lista.
 - NUNCA combine Uso diurno com Uso noturno na mesma lista.
-- Se o profile contiver Chipre e as notas de topo forem predominantemente cítricas (Bergamota, Toranja, Limão, Abacaxi, Laranja) e as notas de fundo não contiverem Âmbar, Baunilha ou Oud, classifique como versátil — Primavera, Verão, Outono, uso diurno e eventos formais.
 - NUNCA combine Uso noturno com Primavera ou Verão nas estações.
 - Se receberes o perfil olfativo EXCLUSIVAMENTE Chipre doce, que tenha em suas notas, Pralinê ou Baunilha ele é indiscutívelmente noturno e de outono/inverno, para encontros românticos ou Jantares, NUNCA o classifique como uso diário e NUNCA classifique como primavera/verão ou uso diurno.
 - SOB NENHUMA HIPÓTESE, JAMAIS, misture ocasiões e estações contraditórias. As regras acima são absolutas e invioláveis.
