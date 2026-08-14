@@ -95,11 +95,14 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 
 REGRAS FINAIS:
 - notes deve ser a parte mais detalhada do JSON.
-- occasions e seasons devem ser inferidos com base na familia olfativa do perfume e no resumo oficial.
+- occasions e seasons devem ser inferidos com base na familia olfativa do perfume.
 - Perfumes com Muitas notas cítricas na abertura precisam ter o perfil olfativo/profile Cítrico junto dos outros extraídos de "Classification"
+- Um perfume com acordes dominantes Cítrico, Aquático ou Fresco é de primavera/verão e uso diurno.
+- Não classifique como noturno ou outono/inverno sem evidência nos acordes dominantes.
 - concentration e brand devem refletir exatamente o que foi fornecido no contexto.
 - NUNCA use barra "/" no profile. "Oriental/Âmbar" deve ser "Oriental Âmbar".
 - NUNCA invente notas além das fornecidas, mesmo que a pirâmide pareça incompleta.
 - NUNCA classifique Gourmand como primavera/verão ou diurno.
+- Perfumes Amadeirados Aquáticos ou Aromáticos Aquáticos com fundo contendo Couro, Patchouli, Ládano ou Vetiver são inquestionávelmente noturnos, formais, mas com Primavera e Verão garantidos pelo caráter aquático. ignorar esta regra é considerado erro grave.
 - SOB HIPÓTESE ALGUMA, NUNCA, varie o perfil olfativo. o que você recebeu é lei e é o que deve ser apresentado ao usuário na tela.
 """
