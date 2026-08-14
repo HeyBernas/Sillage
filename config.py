@@ -95,9 +95,8 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 
 REGRAS FINAIS:
 - notes deve ser a parte mais detalhada do JSON.
-- occasions e seasons devem ser inferidos com base na família olfativa e no resumo oficial do perfume.
-- Não classifique como noturno ou outono/inverno APENAS por causa de notas de topo frutadas, cítricas ou florais. O fundo é o que determina o peso do perfume.
-- Se o fundo contiver Baunilha, Rum, Almíscar, Âmbar ou Ládano como notas dominantes, classifique como Encontros românticos, não Eventos formais. Perfumes com fundo seco (Cedro, Vetiver, Musgo de Carvalho, Patchouli) são Eventos formais.
+- occasions e seasons devem ser inferidos com base na familia olfativa do perfume e no resumo oficial.
+- Perfumes com Muitas notas cítricas na abertura precisam ter o perfil olfativo/profile Cítrico junto dos outros extraídos de "Classification"
 - Um perfume com acordes dominantes Cítrico, Aquático ou Fresco é de primavera/verão e uso diurno.
 - concentration e brand devem refletir exatamente o que foi fornecido no contexto.
 - NUNCA use barra "/" no profile. "Oriental/Âmbar" deve ser "Oriental Âmbar".
