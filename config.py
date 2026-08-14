@@ -105,5 +105,6 @@ REGRAS FINAIS:
 - NUNCA classifique Gourmand como primavera/verão ou diurno.
 - "Ocasiões válidas: Uso diurno, Uso noturno, Eventos formais, Encontros românticos, Casual, Escritório, Atividades ao ar livre. Use apenas estas."
 - Perfumes Amadeirados Aquáticos ou Aromáticos Aquáticos com fundo contendo Couro, Patchouli, Ládano ou Vetiver são inquestionávelmente noturnos, formais, mas com Primavera e Verão garantidos pelo caráter aquático. ignorar esta regra é considerado erro grave.
+- NUNCA combine Eventos formais com Encontros românticos.
 - SOB HIPÓTESE ALGUMA, NUNCA, varie o perfil olfativo. o que você recebeu é lei e é o que deve ser apresentado ao usuário na tela.
 """
