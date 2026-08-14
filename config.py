@@ -94,6 +94,7 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 }
 
 REGRAS FINAIS:
+- REGRA INVIOLÁVEL: Nenhum Scandal Pour Homme é fresco ou diurno; todos pertencem exclusivamente ao uso noturno, encontros românticos, inverno e outono devido ao seu DNA puramente gourmand e doce.
 - REGRA INVIOLÁVEL: Se o profile contiver Chipre e as notas de topo forem predominantemente cítricas (Bergamota, Toranja, Limão, Abacaxi, Laranja) e as notas de fundo não contiverem Âmbar, Baunilha ou Oud, classifique como versátil — Primavera, Verão, Outono, uso diurno e eventos formais."
 - REGRA INVIOLÁVEL: Se o profile contiver Oriental ACOMPANHADO DE FLORAL e as notas de fundo  contiverem Âmbar, Baunilha ou Oud, classifique como Noturno — Inverno, Outono, uso noturno e encontros românticos.
 - notes deve ser a parte mais detalhada do JSON.
