@@ -505,7 +505,8 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
         contexto_marca += f"\nNome oficial: {fonte['name']}"
     if fonte.get("year"):
         contexto_marca += f"\nAno: {fonte['year']}"
-    # Acordes não são enviados ao LLM para evitar distorção na inferência de occasions/seasons
+    if fonte.get("accords"):
+        contexto_marca += f"\nAcordes principais (ordem de peso nas barrinhas do Fragrantica): {', '.join(fonte['accords'])}"
     classification_enriquecida = montar_classification(
         fonte.get("classification"), fonte.get("accords", [])
     )
