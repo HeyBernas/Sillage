@@ -96,7 +96,7 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 REGRAS FINAIS:
 -  SOB HIPÓTESE ALGUMA, NUNCA combine Eventos formais com Encontros românticos.
 - notes deve ser a parte mais detalhada do JSON.
-- occasions e seasons devem ser inferidos com base na familia olfativa do perfume.
+- occasions e seasons devem ser inferidos com base na familia olfativa e o resumo oficial do perfume.
 - Perfumes com Muitas notas cítricas na abertura precisam ter o perfil olfativo/profile Cítrico junto dos outros extraídos de "Classification"
 - Um perfume com acordes dominantes Cítrico, Aquático ou Fresco é de primavera/verão e uso diurno.
 - Não classifique como noturno ou outono/inverno sem evidência nos acordes dominantes.
