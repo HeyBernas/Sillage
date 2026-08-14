@@ -83,7 +83,7 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
   "name": "Nome do perfume sem concentração embutida",
   "concentration": "Concentração oficial (use o valor do contexto se fornecido; se não, infira conforme REGRA DE CONCENTRAÇÃO)",
   "brand": "Marca (use o valor do contexto se fornecido, nunca altere)",
- "profile": "Se um 'Resumo oficial do Fragrantica' foi fornecido no contexto, use-o EXATAMENTE como base do profile, traduzindo para português. Só use os acordes se o Resumo oficial estiver ausente.",
+  "profile": "Se um 'Resumo oficial do Fragrantica' foi fornecido no contexto, use-o EXATAMENTE como base do profile, traduzindo para português. Só use os acordes se o Resumo oficial estiver ausente.",
   "notes": {
     "top": ["Nota 1", "Nota 2", "Nota 3"],
     "heart": ["Nota 1", "Nota 2", "Nota 3"],
@@ -94,24 +94,15 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 }
 
 REGRAS FINAIS:
-- Se o profile contiver Chipre e as notas de topo forem predominantemente cítricas (Bergamota, Toranja, Limão, Abacaxi, Laranja) e as notas de fundo não contiverem Âmbar, Baunilha ou Oud, classifique como versátil Primavera, Verão, Outono, uso diurno e eventos formais. NÃO IGNORE ESTA REGRA.
 - notes deve ser a parte mais detalhada do JSON.
-- Para ocasião e estação, use o Resumo oficial como referência principal. Se o Resumo for vazio ou genérico, use as notas de fundo como referência secundária. Ignore os acordes para essa inferência.
+- occasions e seasons devem ser inferidos com base na familia olfativa do perfume.
 - Perfumes com Muitas notas cítricas na abertura precisam ter o perfil olfativo/profile Cítrico junto dos outros extraídos de "Classification"
-- SOB HIPÓTESE ALGUMA, NUNCA, varie o perfil olfativo. o que você recebeu é lei e é o que deve ser apresentado ao usuário na tela.
-- NUNCA combine Casual com Eventos formais ou Escritório na mesma lista.
-- NUNCA combine Encontros românticos com Eventos formais ou Escritório na mesma lista. Combinar encontros românticos com eventos formais é considerado erro grave.
-- NUNCA combine Encontros românticos com Uso diurno na mesma lista.
-- NUNCA combine Encontros românticos com Casual na mesma lista.
-- NUNCA combine Uso diurno com Uso noturno na mesma lista.
-- NUNCA combine Uso noturno com Primavera ou Verão nas estações.
-- Se receberes o perfil olfativo EXCLUSIVAMENTE Chipre doce, que tenha em suas notas, Pralinê ou Baunilha ele é indiscutívelmente noturno e de outono/inverno, para encontros românticos ou Jantares, NUNCA o classifique como uso diário e NUNCA classifique como primavera/verão ou uso diurno.
-- SOB NENHUMA HIPÓTESE, JAMAIS, misture ocasiões e estações contraditórias. As regras acima são absolutas e invioláveis.
+- Um perfume com acordes dominantes Cítrico, Aquático ou Fresco é de primavera/verão e uso diurno.
+- Não classifique como noturno ou outono/inverno sem evidência nos acordes dominantes.
 - concentration e brand devem refletir exatamente o que foi fornecido no contexto.
 - NUNCA use barra "/" no profile. "Oriental/Âmbar" deve ser "Oriental Âmbar".
 - NUNCA invente notas além das fornecidas, mesmo que a pirâmide pareça incompleta.
-- Se o profile contiver Gourmand em QUALQUER posição, é automaticamente noturno e outono/inverno. O Gourmand cancela qualquer inferência de diurno ou primavera/verão, independente dos outros termos.
-- NUNCA combine Casual com Eventos formais ou Escritório na mesma lista.
-- NUNCA combine Encontros românticos com Eventos formais ou Escritório na mesma lista.
-- NUNCA combine Uso diurno com Uso noturno na mesma lista.
+- NUNCA classifique Gourmand como primavera/verão ou diurno.
+- Perfumes Amadeirados Aquáticos ou Aromáticos Aquáticos com fundo contendo Couro, Patchouli, Ládano ou Vetiver são inquestionávelmente noturnos, formais, mas com Primavera e Verão garantidos pelo caráter aquático. ignorar esta regra é considerado erro grave.
+- SOB HIPÓTESE ALGUMA, NUNCA, varie o perfil olfativo. o que você recebeu é lei e é o que deve ser apresentado ao usuário na tela.
 """
