@@ -98,7 +98,7 @@ REGRAS FINAIS:
 - occasions e seasons devem ser inferidos com base na familia olfativa do perfume.
 - Perfumes com Muitas notas cítricas na abertura precisam ter o perfil olfativo/profile Cítrico junto dos outros extraídos de "Classification"
 - Um perfume com acordes dominantes Cítrico, Aquático ou Fresco é de primavera/verão e uso diurno.
-- Não classifique como noturno ou outono/inverno sem evidência nos acordes dominantes.
+- Não classifique como noturno ou outono/inverno sem evidência na familia olfativa ou no resumo oficial.
 - concentration e brand devem refletir exatamente o que foi fornecido no contexto.
 - NUNCA use barra "/" no profile. "Oriental/Âmbar" deve ser "Oriental Âmbar".
 - NUNCA invente notas além das fornecidas, mesmo que a pirâmide pareça incompleta.
