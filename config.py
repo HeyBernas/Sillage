@@ -97,7 +97,6 @@ REGRAS FINAIS:
 - notes deve ser a parte mais detalhada do JSON.
 - occasions e seasons devem ser inferidos com base na familia olfativa do perfume e no resumo oficial.
 - Perfumes com Muitas notas cítricas na abertura precisam ter o perfil olfativo/profile Cítrico junto dos outros extraídos de "Classification"
-- Um perfume com acordes dominantes Cítrico, Aquático ou Fresco é de primavera/verão e uso diurno.
 - concentration e brand devem refletir exatamente o que foi fornecido no contexto.
 - NUNCA use barra "/" no profile. "Oriental/Âmbar" deve ser "Oriental Âmbar".
 - NUNCA invente notas além das fornecidas, mesmo que a pirâmide pareça incompleta.
