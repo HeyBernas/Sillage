@@ -94,6 +94,7 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 }
 
 REGRAS FINAIS:
+- Regra obrigatória: Formal e noturno não são excludentes. Um perfume pode ser simultaneamente Uso noturno e Eventos formais.
 - Eventos formais pode coexistir com Uso noturno.
 - REGRA INVIOLÁVEL: Se um perfume foi classificado como "Encontros românticos" ou "Uso noturno" e tiver como estação: "Inverno" e "Outono" ELE NÃO PODE SER CONSIDERADO USO DIÁRIO E DIURNO. Precisa ser categorizado como Uso noturno. 
 - REGRA INVIOLÁVEL: Não combine "Encontros Românticos" com Eventos Formais. 
@@ -108,7 +109,8 @@ REGRAS FINAIS:
 - concentration e brand devem refletir exatamente o que foi fornecido no contexto.
 - NUNCA use barra "/" no profile. "Oriental/Âmbar" deve ser "Oriental Âmbar".
 - NUNCA invente notas além das fornecidas, mesmo que a pirâmide pareça incompleta.
-- NUNCA classifique Gourmand como primavera/verão ou diurno.
+- NUNCA classifique Floral frutado gourmand como primavera/verão ou uso diário.
+- Perfumes amadeirados, couro, chipre ou especiados secos são frequentemente formais. Inclua Eventos formais sempre que o profile ou fundo sugerir sofisticação e peso sem doçura excessiva
 - Perfumes Amadeirados Aquáticos ou Aromáticos Aquáticos com fundo contendo Couro, Patchouli, Ládano ou Vetiver são inquestionávelmente noturnos, formais, mas com Primavera e Verão garantidos pelo caráter aquático. ignorar esta regra é considerado erro grave.
 - SOB HIPÓTESE ALGUMA, NUNCA, varie o perfil olfativo. o que você recebeu é lei e é o que deve ser apresentado ao usuário na tela.
 """
