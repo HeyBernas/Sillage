@@ -94,7 +94,7 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 }
 
 REGRAS FINAIS:
-- Perfumes amadeirados, couro, chipre ou especiados secos são frequentemente formais. Inclua Eventos formais sempre que o profile ou fundo sugerir sofisticação e peso sem doçura excessiva — EXCETO quando o profile contiver 'Acoureado' acompanhado de Floral Branco, Notas Solares ou Ylang-Ylang, caso em que é Encontros românticos.
+- REGRA INVIOLÁVEL: Perfumes com profile 'Acoureado Floral Branco' ou 'Acoureado Solar' são estritamente Encontros românticos e Uso noturno. NUNCA Eventos formais.
 - REGRA ABSOLUTA E INVIOLÁVEL: Não combine Encontros Românticos com Eventos Formais.
 - Regra obrigatória: Formal e noturno não são excludentes. Um perfume pode ser simultaneamente Uso noturno e Eventos formais.
 - REGRA ABSOLUTA E SOBERANA: Perfumes com profile Amadeirado Especiado são frequentemente usados em contextos formais noturnos, enquanto Fougère Oriental e Oriental Especiado frequentemente são associados com Encontros românticos. Para amadeirados especiados Inclua "Eventos formais" junto de "Uso noturno" e para fougères orientais ou orientais especiados Inclua encontros românticos junto de uso noturno.
@@ -113,5 +113,6 @@ REGRAS FINAIS:
 - NUNCA invente notas além das fornecidas, mesmo que a pirâmide pareça incompleta.
 - NUNCA classifique Floral frutado gourmand como primavera/verão ou uso diário. É ESTRITAMENTE ENCONTROS ROMÂNTICOS NOTURNO OUTONO E INVERNO.
 - Perfumes Amadeirados Aquáticos ou Aromáticos Aquáticos com fundo contendo Couro, Patchouli, Ládano ou Vetiver são inquestionávelmente noturnos, formais, mas com Primavera e Verão garantidos pelo caráter aquático. ignorar esta regra é considerado erro grave.
+- Perfumes amadeirados, couro, chipre ou especiados secos são frequentemente formais. Inclua Eventos formais sempre que o profile ou fundo sugerir sofisticação e peso sem doçura excessiva.
 - SOB HIPÓTESE ALGUMA, NUNCA, varie o perfil olfativo. o que você recebeu é lei e é o que deve ser apresentado ao usuário na tela.
 """
