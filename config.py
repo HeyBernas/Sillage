@@ -94,9 +94,9 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 }
 
 REGRAS FINAIS:
-- Não combine Encontros Românticos com Eventos Formais.
+- REGRA ABSOLUTA E INVIOLÁVEL: Não combine Encontros Românticos com Eventos Formais.
 - Regra obrigatória: Formal e noturno não são excludentes. Um perfume pode ser simultaneamente Uso noturno e Eventos formais.
-- REGRA ABSOLUTA E SOBERANA: Perfumes com profile Amadeirado Especiado são frequentemente usados em contextos formais noturnos, enquanto Fougère Oriental frequentemente é associado com Encontros românticos e festas. Inclua Eventos formais e encontros românticos junto de Uso noturno para esses perfis.
+- REGRA ABSOLUTA E SOBERANA: Perfumes com profile Amadeirado Especiado são frequentemente usados em contextos formais noturnos, enquanto Fougère Oriental e Oriental Especiado frequentemente são associados com Encontros românticos. Para amadeirados especiados Inclua "Eventos formais" e para fougères orientais ou orientais especiados Inclua encontros românticos.
 - REGRA INVIOLÁVEL: Se um perfume foi classificado como "Encontros românticos" ou "Uso noturno" e tiver como estação: "Inverno" e "Outono" ELE NÃO PODE SER CONSIDERADO USO DIÁRIO E DIURNO. Precisa ser categorizado como Uso noturno. 
 - REGRA INVIOLÁVEL: Se "Cereja" estiver nas notas do perfume, somadas as notas de "Baunilha" E "Fava Tonka" ELE OBRIGATORIAMENTE É CATEGORIZADO COMO NOTURNO, encontros românticos, inverno e outono.
 - REGRA INVIOLÁVEL: Se o profile contiver Chipre e as notas de topo forem predominantemente cítricas (Bergamota, Toranja, Limão, Abacaxi, Laranja) e as notas de fundo não contiverem Âmbar, Baunilha ou Oud, classifique como versátil — Primavera, Verão, Outono, uso diurno e eventos formais."
