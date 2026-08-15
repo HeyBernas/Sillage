@@ -94,7 +94,7 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 }
 
 REGRAS FINAIS:
-- Não combine Encontros Românticos com Eventos Formais EXCETO quando o perfume for simultaneamente sofisticado e sensual — nesse caso ambos podem coexistir.
+- Não combine Encontros Românticos com Eventos Formais.
 - Regra obrigatória: Formal e noturno não são excludentes. Um perfume pode ser simultaneamente Uso noturno e Eventos formais.
 - REGRA ABSOLUTA E SOBERANA: Perfumes com profile Amadeirado Especiado são frequentemente usados em contextos formais noturnos, enquanto Fougère Oriental frequentemente é associado com Encontros românticos e festas. Inclua Eventos formais e encontros românticos junto de Uso noturno para esses perfis.
 - REGRA INVIOLÁVEL: Se um perfume foi classificado como "Encontros românticos" ou "Uso noturno" e tiver como estação: "Inverno" e "Outono" ELE NÃO PODE SER CONSIDERADO USO DIÁRIO E DIURNO. Precisa ser categorizado como Uso noturno. 
@@ -109,7 +109,7 @@ REGRAS FINAIS:
 - concentration e brand devem refletir exatamente o que foi fornecido no contexto.
 - NUNCA use barra "/" no profile. "Oriental/Âmbar" deve ser "Oriental Âmbar".
 - NUNCA invente notas além das fornecidas, mesmo que a pirâmide pareça incompleta.
-- NUNCA classifique Floral frutado gourmand como primavera/verão ou uso diário.
+- NUNCA classifique Floral frutado gourmand como primavera/verão ou uso diário. É ESTRITAMENTE ENCONTROS ROMÂNTICOS NOTURNO OUTONO E INVERNO.
 - Perfumes amadeirados, couro, chipre ou especiados secos são frequentemente formais. Inclua Eventos formais sempre que o profile ou fundo sugerir sofisticação e peso sem doçura excessiva
 - Perfumes Amadeirados Aquáticos ou Aromáticos Aquáticos com fundo contendo Couro, Patchouli, Ládano ou Vetiver são inquestionávelmente noturnos, formais, mas com Primavera e Verão garantidos pelo caráter aquático. ignorar esta regra é considerado erro grave.
 - SOB HIPÓTESE ALGUMA, NUNCA, varie o perfil olfativo. o que você recebeu é lei e é o que deve ser apresentado ao usuário na tela.
