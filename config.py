@@ -94,7 +94,7 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 }
 
 REGRAS FINAIS:
-- REGRA INVIOLÁVEL: Perfumes com profile 'Acoureado Floral Branco' ou 'Acoureado Solar' são estritamente Encontros românticos e Uso noturno. NUNCA Eventos formais.
+- REGRA INVIOLÁVEL: Perfumes com profile 'Acoureado Floral Branco' ou 'Acoureado Solar' são estritamente Encontros românticos e Uso noturno. NUNCA Eventos formais. NÃO IGNORE ESTA REGRA SOB NENHUMA HIPÓTESE.
 - REGRA ABSOLUTA E INVIOLÁVEL: Não combine Encontros Românticos com Eventos Formais.
 - Regra obrigatória: Formal e noturno não são excludentes. Um perfume pode ser simultaneamente Uso noturno e Eventos formais.
 - REGRA ABSOLUTA E SOBERANA: Perfumes com profile Amadeirado Especiado são frequentemente usados em contextos formais noturnos, enquanto Fougère Oriental e Oriental Especiado frequentemente são associados com Encontros românticos. Para amadeirados especiados Inclua "Eventos formais" junto de "Uso noturno" e para fougères orientais ou orientais especiados Inclua encontros românticos junto de uso noturno.
