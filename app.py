@@ -565,8 +565,8 @@ IMPORTANTE:
         dados["seasons"] = ["Outono", "Inverno"]
 
     if "malbec black" in dados["name"].lower() and "boticário" in dados["brand"].lower():
-    dados["occasions"] = ["Encontros românticos", "Uso noturno"]
-    dados["seasons"] = ["Outono", "Inverno"]
+        dados["occasions"] = ["Encontros românticos", "Uso noturno"]
+        dados["seasons"] = ["Outono", "Inverno"]
 
     if "erba pura" in dados["name"].lower():
         dados["profile"] = "Oriental Frutado"
