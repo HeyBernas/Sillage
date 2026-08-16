@@ -94,7 +94,7 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 }
 
 REGRAS FINAIS:
-- REGRA INVIOLÁVEL: Se "Notas solares" estiver nas notas do perfume, somadas as notas de "óleo de monoi", "Ylang-ylang" e "Sal" ELE OBRIGATORIAMENTE É CATEGORIZADO COMO noturno, encontros românticos, inverno e outono. 
+- REGRA INVIOLÁVEL: Se "Notas solares" estiver nas notas do perfume, somadas as notas de "óleo de monoi", "Ylang-ylang" e "Sal" ELE OBRIGATORIAMENTE É CATEGORIZADO COMO noturno, encontros românticos, inverno e outono. SOB HIPÓTESE ALGUMA IGNORE ESTA REGRA. ela se sobrepõe a QUALQUER OUTRA.
 - REGRA INVIOLÁVEL: Se 'Framboesa' estiver nas notas do perfume, somadas as notas de 'Maçã Verde' E 'Rum', ELE OBRIGATORIAMENTE É CATEGORIZADO COMO NOTURNO, encontros românticos, inverno e outono.
 - REGRA ABSOLUTA E INVIOLÁVEL: Não combine Encontros Românticos com Eventos Formais.
 - REGRA INVIOLÁVEL: Se 'Framboesa' estiver nas notas do perfume, somadas as notas de 'Maçã Verde' E 'Rum', ELE OBRIGATORIAMENTE É CATEGORIZADO COMO NOTURNO, encontros românticos, inverno e outono.
