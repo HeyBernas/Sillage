@@ -94,11 +94,12 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 }
 
 REGRAS FINAIS:
+- REGRA INVIOLÁVEL: Se 'Pitaia', 'Toffee' E 'Conhaque' estiverem nas notas do perfume, ELE OBRIGATORIAMENTE É CATEGORIZADO COMO NOTURNO, Encontros românticos, Inverno e Outono.
 - REGRA INVIOLÁVEL: Se "Notas solares" estiver nas notas do perfume, somadas as notas de "óleo de monoi", "Ylang-ylang" e "Sal" ELE OBRIGATORIAMENTE É CATEGORIZADO COMO NOTURNO, encontros românticos, inverno e outono.
 - REGRA INVIOLÁVEL: Se "Framboesa" estiver nas notas do perfume, somadas as notas de "Maçã Verde" E "Rum", ELE OBRIGATORIAMENTE É CATEGORIZADO COMO NOTURNO, encontros românticos, inverno e outono
 - REGRA ABSOLUTA E INVIOLÁVEL: Não combine Encontros Românticos com Eventos Formais.
 - Regra obrigatória: Formal e noturno não são excludentes. Um perfume pode ser simultaneamente Uso noturno e Eventos formais.
-- REGRA ABSOLUTA E SOBERANA: Perfumes com profile Amadeirado Especiado são frequentemente usados em contextos formais noturnos, enquanto Fougère Oriental, Oriental Especiado Amadeirado e Oriental Especiado frequentemente são associados com Encontros românticos. Para amadeirados especiados Inclua "Eventos formais" junto de "Uso noturno" e para fougères orientais ou orientais especiados Inclua encontros românticos junto de uso noturno.
+- REGRA ABSOLUTA E SOBERANA: Perfumes com profile Amadeirado Especiado são frequentemente usados em contextos formais noturnos, enquanto Fougère Oriental, e Oriental Especiado frequentemente são associados com Encontros românticos. Para amadeirados especiados Inclua "Eventos formais" junto de "Uso noturno" e para fougères orientais ou orientais especiados Inclua encontros românticos junto de uso noturno.
 - REGRA INVIOLÁVEL: Se um perfume foi classificado como "Encontros românticos" ou "Uso noturno" e tiver como estação: "Inverno" e "Outono" ELE NÃO PODE SER CONSIDERADO USO DIÁRIO E DIURNO. Precisa ser categorizado como Uso noturno. 
 - REGRA IMPRESCINDÍVEL: Perfumes com profile Aquático fresco, aquático linear, Fougère aromático fresco, Cítrico puro ou Aromático Fresco são casuais e de uso diário. Inclua Casual nas occasions para esses perfis
 - REGRA INVIOLÁVEL: Se "Cereja" estiver nas notas do perfume, somadas as notas de "Baunilha" E "Fava Tonka" ELE OBRIGATORIAMENTE É CATEGORIZADO COMO NOTURNO, encontros românticos, inverno e outono.
