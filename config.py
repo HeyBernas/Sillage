@@ -94,6 +94,7 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 }
 
 REGRAS FINAIS:
+- REGRA INVIOLÁVEL: Se 'Cominho', 'Açafrão' E 'Yuzu' estiverem nas notas do perfume, ELE OBRIGATORIAMENTE É CATEGORIZADO COMO Encontros românticos, Uso diurno, Outono e Inverno
 - REGRA INVIOLÁVEL: Se 'Pitaia', 'Toffee' E 'Conhaque' estiverem nas notas do perfume, ELE OBRIGATORIAMENTE É CATEGORIZADO COMO NOTURNO, Encontros românticos, Inverno e Outono.
 - REGRA INVIOLÁVEL: Se "Notas solares" estiver nas notas do perfume, somadas as notas de "óleo de monoi", "Ylang-ylang" e "Sal" ELE OBRIGATORIAMENTE É CATEGORIZADO COMO NOTURNO, encontros românticos, inverno e outono.
 - REGRA INVIOLÁVEL: Se "Framboesa" estiver nas notas do perfume, somadas as notas de "Maçã Verde" E "Rum", ELE OBRIGATORIAMENTE É CATEGORIZADO COMO NOTURNO, encontros românticos, inverno e outono
