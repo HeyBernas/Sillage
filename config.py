@@ -94,9 +94,9 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 }
 
 REGRAS FINAIS:
+- REGRA INVIOLÁVEL: Se "Notas solares" estiver nas notas do perfume, somadas as notas de "Óleo de Monoi", "Ylang-Ylang" e "Sal" ELE OBRIGATORIAMENTE É CATEGORIZADO COMO NOTURNO, encontros românticos, inverno e outono.
 - REGRA ABSOLUTA E SOBERANA: Perfumes com profile Amadeirado Especiado são frequentemente usados em contextos formais noturnos, enquanto Fougère Oriental e Oriental Especiado frequentemente são associados com Encontros românticos. Para amadeirados especiados Inclua 'Eventos formais' junto de 'Uso noturno' e para fougères orientais ou orientais especiados Inclua encontros românticos junto de uso noturno.
 - REGRA INVIOLÁVEL: Se 'Pitaia', 'Toffee' E 'Conhaque' estiverem nas notas do perfume, ELE OBRIGATORIAMENTE É CATEGORIZADO COMO NOTURNO, Encontros românticos, Inverno e Outono.
-- REGRA INVIOLÁVEL: Se "Notas solares" estiver nas notas do perfume, somadas as notas de "Óleo de Monoi", "Ylang-Ylang" e "Sal" ELE OBRIGATORIAMENTE É CATEGORIZADO COMO NOTURNO, encontros românticos, inverno e outono.
 - REGRA INVIOLÁVEL: Se "Framboesa" estiver nas notas do perfume, somadas as notas de "Maçã Verde" E "Rum", ELE OBRIGATORIAMENTE É CATEGORIZADO COMO NOTURNO, encontros românticos, inverno e outono.
 - REGRA INVIOLÁVEL: Se "Cereja" estiver nas notas do perfume, somadas as notas de "Baunilha" E "Fava Tonka" ELE OBRIGATORIAMENTE É CATEGORIZADO COMO NOTURNO, encontros românticos, inverno e outono.
 - notes deve ser a parte mais detalhada do JSON.
