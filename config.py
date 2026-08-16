@@ -95,7 +95,6 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 
 REGRAS FINAIS:
 - REGRA INVIOLÁVEL: Se 'Framboesa' estiver nas notas do perfume, somadas as notas de 'Maçã Verde' E 'Rum', ELE OBRIGATORIAMENTE É CATEGORIZADO COMO NOTURNO, encontros românticos, inverno e outono.
-- REGRA INVIOLÁVEL: Se o perfume contiver 'Cítrico gourmand' em seu profile, ele não pode JAMAIS ser considerado Diurno, é noturno, Encontros românticos, Inverno e outono.
 - REGRA INVIOLÁVEL: Se "Notas solares" estiver nas notas do perfume, somadas as notas de "óleo de monoi", "Ylang-ylang" e "Sal" ELE OBRIGATORIAMENTE É CATEGORIZADO COMO NOTURNO, encontros românticos, inverno e outono. 
 - REGRA ABSOLUTA E INVIOLÁVEL: Não combine Encontros Românticos com Eventos Formais.
 - Regra obrigatória: Formal e noturno não são excludentes. Um perfume pode ser simultaneamente Uso noturno e Eventos formais.
