@@ -94,7 +94,6 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 }
 
 REGRAS FINAIS:
-- REGRA INVIOLÁVEL: Se o profile contiver "Oriental Amadeirado Especiado" E as notas de topo contiverem "Gengibre', "Zimbro", "Olíbano", "Cashmeran" E "Canela", ELE OBRIGATORIAMENTE É CATEGORIZADO COMO NOTURNO, Encontros românticos, Inverno e Outono.
 - REGRA INVIOLÁVEL: Se 'Pitaia', 'Toffee' E 'Conhaque' estiverem nas notas do perfume, ELE OBRIGATORIAMENTE É CATEGORIZADO COMO NOTURNO, Encontros românticos, Inverno e Outono.
 - REGRA INVIOLÁVEL: Se "Notas solares" estiver nas notas do perfume, somadas as notas de "óleo de monoi", "Ylang-ylang" e "Sal" ELE OBRIGATORIAMENTE É CATEGORIZADO COMO NOTURNO, encontros românticos, inverno e outono.
 - REGRA INVIOLÁVEL: Se "Framboesa" estiver nas notas do perfume, somadas as notas de "Maçã Verde" E "Rum", ELE OBRIGATORIAMENTE É CATEGORIZADO COMO NOTURNO, encontros românticos, inverno e outono
@@ -116,6 +115,5 @@ REGRAS FINAIS:
 - NUNCA invente notas além das fornecidas, mesmo que a pirâmide pareça incompleta.
 - NUNCA classifique Floral frutado gourmand como primavera/verão ou uso diário. É ESTRITAMENTE ENCONTROS ROMÂNTICOS NOTURNO OUTONO E INVERNO.
 - Perfumes Amadeirados Aquáticos ou Aromáticos Aquáticos com fundo contendo Couro, Patchouli, Ládano ou Vetiver são inquestionávelmente noturnos, formais, mas com Primavera e Verão garantidos pelo caráter aquático. ignorar esta regra é considerado erro grave.
-- Perfumes amadeirados, couro, chipre ou especiados secos são frequentemente formais. Inclua Eventos formais sempre que o profile ou fundo sugerir sofisticação e peso sem doçura excessiva — EXCETO se as notas contiverem Gengibre, Zimbro, Canela E Olíbano juntos, caso em que é Encontros românticos e Uso noturno.
-- SOB HIPÓTESE ALGUMA, NUNCA, varie o perfil olfativo. o que você recebeu é lei e é o que deve ser apresentado ao usuário na tela.
+- Perfumes amadeirados, couro, chipre ou especiados secos são frequentemente formais. Inclua Eventos formais sempre que o profile ou fundo sugerir sofisticação e peso sem doçura excessiva.
 """
