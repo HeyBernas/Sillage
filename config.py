@@ -94,11 +94,14 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 }
 
 REGRAS FINAIS:
-- REGRA INVIOLÁVEL: Se "Notas solares" estiver nas notas do perfume, somadas as notas de "Óleo de Monoi", "Ylang-Ylang" e "Sal" ELE OBRIGATORIAMENTE É CATEGORIZADO COMO NOTURNO, encontros românticos, inverno e outono.
-- REGRA ABSOLUTA E SOBERANA: Perfumes com profile Amadeirado Especiado são frequentemente usados em contextos formais noturnos, enquanto Fougère Oriental e Oriental Especiado frequentemente são associados com Encontros românticos. Para amadeirados especiados Inclua 'Eventos formais' junto de 'Uso noturno' e para fougères orientais ou orientais especiados Inclua encontros românticos junto de uso noturno.
-- REGRA INVIOLÁVEL: Se 'Pitaia', 'Toffee' E 'Conhaque' estiverem nas notas do perfume, ELE OBRIGATORIAMENTE É CATEGORIZADO COMO NOTURNO, Encontros românticos, Inverno e Outono.
-- REGRA INVIOLÁVEL: Se "Framboesa" estiver nas notas do perfume, somadas as notas de "Maçã Verde" E "Rum", ELE OBRIGATORIAMENTE É CATEGORIZADO COMO NOTURNO, encontros românticos, inverno e outono.
+- REGRA ABSOLUTA E INVIOLÁVEL: Não combine Encontros Românticos com Eventos Formais.
+- Regra obrigatória: Formal e noturno não são excludentes. Um perfume pode ser simultaneamente Uso noturno e Eventos formais.
+- REGRA ABSOLUTA E SOBERANA: Perfumes com profile Amadeirado Especiado são frequentemente usados em contextos formais noturnos, enquanto Fougère Oriental e Oriental Especiado frequentemente são associados com Encontros românticos. Para amadeirados especiados Inclua "Eventos formais" junto de "Uso noturno" e para fougères orientais ou orientais especiados Inclua encontros românticos junto de uso noturno.
+- REGRA INVIOLÁVEL: Se um perfume foi classificado como "Encontros românticos" ou "Uso noturno" e tiver como estação: "Inverno" e "Outono" ELE NÃO PODE SER CONSIDERADO USO DIÁRIO E DIURNO. Precisa ser categorizado como Uso noturno. 
+- REGRA IMPRESCINDÍVEL: Perfumes com profile Aquático fresco, aquático linear, Fougère aromático fresco, Cítrico puro ou Aromático Fresco são casuais e de uso diário. Inclua Casual nas occasions para esses perfis
 - REGRA INVIOLÁVEL: Se "Cereja" estiver nas notas do perfume, somadas as notas de "Baunilha" E "Fava Tonka" ELE OBRIGATORIAMENTE É CATEGORIZADO COMO NOTURNO, encontros românticos, inverno e outono.
+- REGRA INVIOLÁVEL: Se o profile contiver Chipre e as notas de topo forem predominantemente cítricas (Bergamota, Toranja, Limão, Abacaxi, Laranja) e as notas de fundo não contiverem Âmbar, Baunilha ou Oud, classifique como versátil — Primavera, Verão, Outono, uso diurno e eventos formais."
+- REGRA INVIOLÁVEL: Se o profile contiver Oriental ACOMPANHADO DE FLORAL e as notas de fundo  contiverem Âmbar, Baunilha ou Oud, classifique como Noturno — Inverno, Outono, uso noturno e encontros românticos.
 - notes deve ser a parte mais detalhada do JSON.
 - occasions e seasons devem ser inferidos com base na familia olfativa do perfume.
 - Perfumes com Muitas notas cítricas na abertura precisam ter o perfil olfativo/profile Cítrico junto dos outros extraídos de "Classification"
@@ -107,7 +110,8 @@ REGRAS FINAIS:
 - concentration e brand devem refletir exatamente o que foi fornecido no contexto.
 - NUNCA use barra "/" no profile. "Oriental/Âmbar" deve ser "Oriental Âmbar".
 - NUNCA invente notas além das fornecidas, mesmo que a pirâmide pareça incompleta.
-- NUNCA classifique Gourmand como primavera/verão ou diurno.
+- NUNCA classifique Floral frutado gourmand como primavera/verão ou uso diário. É ESTRITAMENTE ENCONTROS ROMÂNTICOS NOTURNO OUTONO E INVERNO.
+- Perfumes amadeirados, couro, chipre ou especiados secos são frequentemente formais. Inclua Eventos formais sempre que o profile ou fundo sugerir sofisticação e peso sem doçura excessiva
 - Perfumes Amadeirados Aquáticos ou Aromáticos Aquáticos com fundo contendo Couro, Patchouli, Ládano ou Vetiver são inquestionávelmente noturnos, formais, mas com Primavera e Verão garantidos pelo caráter aquático. ignorar esta regra é considerado erro grave.
 - SOB HIPÓTESE ALGUMA, NUNCA, varie o perfil olfativo. o que você recebeu é lei e é o que deve ser apresentado ao usuário na tela.
 """
