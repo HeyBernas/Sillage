@@ -94,6 +94,7 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 }
 
 REGRAS FINAIS:
+- Perfumes Amadeirados Aromáticos com Vetiver, Cedro seco ou Musgo de Carvalho no fundo são para uso diurno, formais, para verão e primavera
 - REGRA INVIOLÁVEL: Se "Notas solares" estiver nas notas do perfume, somadas as notas de "óleo de monoi", "Ylang-ylang" e "Sal" ELE OBRIGATORIAMENTE É CATEGORIZADO COMO NOTURNO, encontros românticos, inverno e outono. 
 - REGRA ABSOLUTA E INVIOLÁVEL: Não combine Encontros Românticos com Eventos Formais.
 - Regra obrigatória: Formal e noturno não são excludentes. Um perfume pode ser simultaneamente Uso noturno e Eventos formais.
