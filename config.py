@@ -94,6 +94,7 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 }
 
 REGRAS FINAIS:
+- REGRA INVIOLÁVEL: Se "Notas solares" estiver nas notas do perfume, somadas as notas de "óleo de monoi", "Ylang-ylang" e "Sal" ELE OBRIGATORIAMENTE É CATEGORIZADO COMO NOTURNO, encontros românticos, inverno e outono. 
 - REGRA ABSOLUTA E INVIOLÁVEL: Não combine Encontros Românticos com Eventos Formais.
 - Regra obrigatória: Formal e noturno não são excludentes. Um perfume pode ser simultaneamente Uso noturno e Eventos formais.
 - REGRA ABSOLUTA E SOBERANA: Perfumes com profile Amadeirado Especiado são frequentemente usados em contextos formais noturnos, enquanto Fougère Oriental e Oriental Especiado frequentemente são associados com Encontros românticos. Para amadeirados especiados Inclua "Eventos formais" junto de "Uso noturno" e para fougères orientais ou orientais especiados Inclua encontros românticos junto de uso noturno.
