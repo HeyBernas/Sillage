@@ -94,6 +94,7 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 }
 
 REGRAS FINAIS:
+- REGRA INVIOLÁVEL: Se o profile contiver 'Oriental Amadeirado Especiado' E as notas de topo contiverem 'Gengibre', 'Zimbro' E 'Canela', ELE OBRIGATORIAMENTE É CATEGORIZADO COMO Noturno, Encontros românticos, Inverno e Outono.
 - REGRA INVIOLÁVEL: Se "Notas solares" estiver nas notas do perfume, somadas as notas de "óleo de monoi", "Ylang-ylang" e "Sal" ELE OBRIGATORIAMENTE É CATEGORIZADO COMO NOTURNO, encontros românticos, inverno e outono.
 - REGRA INVIOLÁVEL: Se "Framboesa" estiver nas notas do perfume, somadas as notas de "Maçã Verde" E "Rum", ELE OBRIGATORIAMENTE É CATEGORIZADO COMO NOTURNO, encontros românticos, inverno e outono
 - REGRA ABSOLUTA E INVIOLÁVEL: Não combine Encontros Românticos com Eventos Formais.
