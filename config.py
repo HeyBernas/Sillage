@@ -107,7 +107,7 @@ REGRAS FINAIS:
 - REGRA IMPRESCINDÍVEL: Perfumes Amadeirados Aromáticos com Vetiver, Cedro seco ou Musgo de Carvalho no fundo são para uso diurno, formais, para verão e primavera.
 - occasions e seasons devem ser inferidos com base na familia olfativa do perfume.
 - Perfumes com Muitas notas cítricas na abertura precisam ter o perfil olfativo/profile Cítrico junto dos outros extraídos de "Classification"
-- Um perfume com acordes dominantes Cítrico, Aquático ou Fresco é de primavera/verão e uso diurno.
+- Um perfume com acordes dominantes Cítrico, Aquático ou Fresco é de primavera/verão, casual e uso diurno.
 - Não classifique como noturno ou outono/inverno sem evidência nos acordes dominantes.
 - concentration e brand devem refletir exatamente o que foi fornecido no contexto.
 - NUNCA use barra "/" no profile. "Oriental/Âmbar" deve ser "Oriental Âmbar".
