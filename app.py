@@ -560,25 +560,13 @@ IMPORTANTE:
                 dados["profile"], fonte.get("accords", [])
             )
 
-    if "spice bazaar" in dados["name"].lower() and "nishane" in dados["brand"].lower():
+    if "oud mystery" in dados["name"].lower():
         dados["occasions"] = ["Encontros românticos", "Uso noturno"]
         dados["seasons"] = ["Outono", "Inverno"]
 
     if "sport" in dados["name"].lower() and "malbec" not in dados["name"].lower():
         dados["occasions"] = ["Casual", "Uso diurno"]
         dados["seasons"] = ["Primavera", "Verão"]
-
-    if "malbec black" in dados["name"].lower() and "boticário" in dados["brand"].lower():
-        dados["occasions"] = ["Encontros românticos", "Uso noturno"]
-        dados["seasons"] = ["Outono", "Inverno"]
-
-    if dados["name"].lower().strip() == "encre noire" and "lalique" in dados["brand"].lower():
-        dados["occasions"] = ["Eventos formais", "Uso noturno"]
-        dados["seasons"] = ["Outono", "Inverno"]
-
-    if "gourmand" in dados["profile"].lower() and "cítrico" in dados["profile"].lower():
-        dados["occasions"] = ["Encontros românticos", "Uso noturno"]
-        dados["seasons"] = ["Outono", "Inverno"]
 
     if "erba pura" in dados["name"].lower():
         dados["profile"] = "Oriental Frutado"
