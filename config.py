@@ -94,7 +94,7 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 }
 
 REGRAS FINAIS:
-- Se o nome do perfume contiver 'Sport', classifique obrigatoriamente como Casual, Uso diurno, Primavera e Verão.
+Se o nome do perfume contiver 'Sport' MAS NÃO for Malbec Sport, classifique como Casual, Uso diurno, Primavera e Verão.
 - REGRA INVIOLÁVEL: Se "Notas solares" estiver nas notas do perfume, somadas as notas de "óleo de monoi", "Ylang-ylang", "sal" e "Cashmeran" ELE OBRIGATORIAMENTE É CATEGORIZADO COMO "Uso noturno", "encontros românticos", "inverno" e "outono". SOB HIPÓTESE ALGUMA IGNORE ESTA REGRA. ela se sobrepõe a QUALQUER OUTRA. Ignorá-la é considerado erro especialmente grave.
 - REGRA INVIOLÁVEL: Se 'pitaia' estiver nas notas do perfume, somadas as notas de 'Maçã Verde', 'Akigalawood', 'Ambrofix', 'Mahonial' E 'Rum', ELE OBRIGATORIAMENTE É CATEGORIZADO COMO NOTURNO, encontros românticos, inverno e outono. SOB HIPÓTESE ALGUMA IGNORE ESTA REGRA. ela se sobrepõe a QUALQUER OUTRA. Ignorá-la é considerado erro especialmente grave.
 - REGRA ABSOLUTA E INVIOLÁVEL: Não combine Encontros Românticos com Eventos Formais.
