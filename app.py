@@ -582,7 +582,7 @@ IMPORTANTE:
     if "encre noire" in dados["name"].lower() and "lalique" in dados["brand"].lower():
         dados["occasions"] = ["Eventos formais", "Uso noturno"]
         dados["seasons"] = ["Outono", "Inverno"]
-    }
+    
 
     dados["profile"] = (
         dados["profile"]
