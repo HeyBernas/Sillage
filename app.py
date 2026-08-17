@@ -560,12 +560,16 @@ IMPORTANTE:
                 dados["profile"], fonte.get("accords", [])
             )
 
-    if "spice bazaar" in dados["name"].lower() and "nishane" in dados["brand"].lower():
+if "spice bazaar" in dados["name"].lower() and "nishane" in dados["brand"].lower():
         dados["occasions"] = ["Encontros românticos", "Uso noturno"]
         dados["seasons"] = ["Outono", "Inverno"]
 
     if "malbec black" in dados["name"].lower() and "boticário" in dados["brand"].lower():
         dados["occasions"] = ["Encontros românticos", "Uso noturno"]
+        dados["seasons"] = ["Outono", "Inverno"]
+
+    if "encre noire" in dados["name"].lower() and "lalique" in dados["brand"].lower():
+        dados["occasions"] = ["Eventos formais", "Uso noturno"]
         dados["seasons"] = ["Outono", "Inverno"]
 
     if "erba pura" in dados["name"].lower():
@@ -578,12 +582,7 @@ IMPORTANTE:
             "heart": ["Ainda dá tempo de fechar essa aba"],
             "base": ["Arrependimento eterno"],
             "unified": [],
-
-    if "encre noire" in dados["name"].lower() and "lalique" in dados["brand"].lower():
-        dados["occasions"] = ["Eventos formais", "Uso noturno"]
-        dados["seasons"] = ["Outono", "Inverno"]
         }
-    
 
     dados["profile"] = (
         dados["profile"]
