@@ -98,7 +98,6 @@ REGRAS FINAIS:
 - REGRA INVIOLÁVEL: Se 'pitaia' estiver nas notas do perfume, somadas as notas de 'Maçã Verde', 'Akigalawood', 'Ambrofix', 'Mahonial' E 'Rum', ELE OBRIGATORIAMENTE É CATEGORIZADO COMO NOTURNO, encontros românticos, inverno e outono. SOB HIPÓTESE ALGUMA IGNORE ESTA REGRA. ela se sobrepõe a QUALQUER OUTRA. Ignorá-la é considerado erro especialmente grave.
 - REGRA ABSOLUTA E INVIOLÁVEL: Não combine Encontros Românticos com Eventos Formais.
 - REGRA INVIOLÁVEL: Se 'Framboesa' estiver nas notas do perfume, somadas as notas de 'Maçã Verde','rum', e 'jasmin', ELE OBRIGATORIAMENTE É CATEGORIZADO COMO NOTURNO, encontros românticos, inverno e outono. SOB HIPÓTESE ALGUMA IGNORE ESTA REGRA. ela se sobrepõe a QUALQUER OUTRA. Ignorá-la é considerado erro especialmente grave.
-- Regra obrigatória: Formal e noturno não são excludentes. Um perfume pode ser simultaneamente Uso noturno e Eventos formais.
 - REGRA INVIOLÁVEL: Se um perfume foi classificado como "Encontros românticos" ou "Uso noturno" e tiver como estação: "Inverno" e "Outono" ELE NÃO PODE SER CONSIDERADO USO DIÁRIO E DIURNO. Precisa ser categorizado como Uso noturno. 
 - REGRA IMPRESCINDÍVEL: Perfumes com profile Aquático fresco, aquático linear, Fougère aromático fresco, Cítrico puro ou Aromático Fresco são casuais e de uso diário. Inclua Casual nas occasions para esses perfis
 - REGRA INVIOLÁVEL: Se "Cereja" estiver nas notas do perfume, somadas as notas de "Baunilha" E "Fava Tonka" ELE OBRIGATORIAMENTE É CATEGORIZADO COMO NOTURNO, encontros românticos, inverno e outono.
