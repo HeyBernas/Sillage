@@ -568,7 +568,7 @@ IMPORTANTE:
         dados["occasions"] = ["Encontros românticos", "Uso noturno"]
         dados["seasons"] = ["Outono", "Inverno"]
 
-    if "encre noire" in dados["name"].lower() and "lalique" in dados["brand"].lower():
+    if dados["name"].lower().strip() == "encre noire" and "lalique" in dados["brand"].lower():
         dados["occasions"] = ["Eventos formais", "Uso noturno"]
         dados["seasons"] = ["Outono", "Inverno"]
 
