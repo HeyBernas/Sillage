@@ -564,6 +564,10 @@ IMPORTANTE:
         dados["occasions"] = ["Encontros românticos", "Uso noturno"]
         dados["seasons"] = ["Outono", "Inverno"]
 
+    if "sport" in dados["name"].lower() and "malbec" not in dados["name"].lower():
+        dados["occasions"] = ["Casual", "Uso diurno"]
+        dados["seasons"] = ["Primavera", "Verão"]
+
     if "malbec black" in dados["name"].lower() and "boticário" in dados["brand"].lower():
         dados["occasions"] = ["Encontros românticos", "Uso noturno"]
         dados["seasons"] = ["Outono", "Inverno"]
