@@ -105,7 +105,7 @@ REGRAS FINAIS:
 - REGRA IMPRESCINDÍVEL: Perfumes com profile Aquático fresco, aquático linear, Fougère aromático fresco, Cítrico puro ou Aromático Fresco são casuais e de uso diário. Inclua Casual nas occasions para esses perfis
 - REGRA INVIOLÁVEL: Se "Cereja" estiver nas notas do perfume, somadas as notas de "Baunilha" E "Fava Tonka" ELE OBRIGATORIAMENTE É CATEGORIZADO COMO NOTURNO, encontros românticos, inverno e outono.
 - REGRA INVIOLÁVEL: Se o profile contiver Chipre e as notas de topo forem predominantemente cítricas (Bergamota, Toranja, Limão, Abacaxi, Laranja) e as notas de fundo não contiverem Âmbar, Baunilha ou Oud, classifique como versátil — Primavera, Verão, Outono, uso diurno e eventos formais."
-- REGRA INVIOLÁVEL: Se o profile contiver Oriental ACOMPANHADO DE FLORAL e as notas de fundo  contiverem Âmbar, Baunilha ou Oud, classifique como Noturno — Inverno, Outono, uso noturno e encontros românticos.
+- REGRA INVIOLÁVEL: Se o profile contiver Oriental ACOMPANHADO DE FLORAL, ou apenas floral mas as notas de fundo contiverem Âmbar, Baunilha, mel, sândalo ou Oud, classifique como Noturno — Inverno, Outono, uso noturno e encontros românticos.
 - notes deve ser a parte mais detalhada do JSON.
 - REGRA IMPRESCINDÍVEL: Perfumes Amadeirados Aromáticos com Vetiver, Cedro seco ou Musgo de Carvalho no fundo são diurno, formais, verão e primavera — EXCETO se o fundo também contiver Couro, caso em que é noturno e formal com Primavera e Verão garantidos. Ignorar isto é considerado erro grave.
 - occasions e seasons devem ser inferidos com base na familia olfativa do perfume.
