@@ -94,7 +94,7 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 }
 
 REGRAS FINAIS:
-- NUNCA classifique Oriental floral como primavera/verão ou diurno. IGNORAR ESTA REGRA É CONSIDERADO ERRO CRASSO.
+- NUNCA classifique Oriental floral como primavera/verão ou diurno, EXCETO se o perfume for o Soleil Blanc. IGNORAR ESTA REGRA É CONSIDERADO ERRO CRASSO.
 - NUNCA classifique Gourmand como primavera/verão ou diurno. IGNORAR ESTA REGRA É CONSIDERADO ERRO GRAVÍSSIMO.
 - notes deve ser a parte mais detalhada do JSON.
 - Os acordes são listados em ordem de dominância — o PRIMEIRO é o mais importante.
