@@ -108,7 +108,7 @@ REGRAS FINAIS:
 - REGRA INVIOLÁVEL: Se o profile contiver Chipre e as notas de topo forem predominantemente cítricas (Bergamota, Toranja, Limão, Abacaxi, Laranja) e as notas de fundo não contiverem Âmbar, Baunilha ou Oud, classifique como versátil — Primavera, Verão, Outono, uso diurno e eventos formais."
 - REGRA INVIOLÁVEL: Se o profile contiver Oriental ACOMPANHADO DE FLORAL, ou apenas floral mas as notas de fundo contiverem Âmbar, Baunilha, mel, sândalo ou Oud, classifique como Noturno — Inverno, Outono, uso noturno e encontros românticos.
 - notes deve ser a parte mais detalhada do JSON.
-- REGRA IMPRESCINDÍVEL: Perfumes Amadeirados Aromáticos com Vetiver, Cedro seco ou Musgo de Carvalho no fundo são diurno, formais, verão e primavera — EXCETO se o fundo também contiver Couro, caso em que é noturno e formal com Primavera e Verão garantidos. Ignorar isto é considerado erro grave.
+- REGRA IMPRESCINDÍVEL: Perfumes Amadeirados Aromáticos com Vetiver, Cedro seco ou Musgo de Carvalho no fundo são diurno, formais, verão e primavera — EXCETO se o fundo também contiver Couro, caso em que é noturno e formal com Primavera e Verão garantidos. E EXCETO se contiver oud vietnamita, Cedro do atlas, Cedro da virgínia e ambroxan, caso em que é Noturno, para Encontros românticos, Inverno e outono.
 - occasions e seasons devem ser inferidos com base na familia olfativa do perfume.
 - Perfumes com Muitas notas cítricas na abertura precisam ter o perfil olfativo/profile Cítrico junto dos outros extraídos de "Classification"
 - Um perfume com acordes dominantes Cítrico, Aquático ou Fresco é de primavera/verão e uso diurno.
