@@ -568,6 +568,10 @@ IMPORTANTE:
         dados["occasions"] = ["Casual", "Uso diurno"]
         dados["seasons"] = ["Primavera", "Verão"]
 
+    if "gourmand" in dados["profile"].lower() and "cítrico" in dados["profile"].lower():
+        dados["occasions"] = ["Encontros românticos", "Uso noturno"]
+        dados["seasons"] = ["Outono", "Inverno"]
+
     if "erba pura" in dados["name"].lower():
         dados["profile"] = "Oriental Frutado"
 
