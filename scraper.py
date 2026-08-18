@@ -21,7 +21,7 @@ HEADERS_FRAG = {
 ALGOLIA_URL = "https://fgvi612dfz-dsn.algolia.net/1/indexes/*/queries"
 ALGOLIA_PARAMS = {
     "x-algolia-agent": "Algolia for JavaScript (4.26.0); Browser (lite); autocomplete-core (1.17.4); autocomplete-js (1.17.4)",
-    "x-algolia-api-key": "YTg5MzhlNGI2ZDQ0MGVmMjczYWVkYWE1ZDUzMDk2MDU0YTY5Y2Y1ODBmNDljMzUzNTNiZjc2MDYyNTNmNjQzZHZhbGlkVW50aWw9MTc4NzA3OTk2Nw==",
+    "x-algolia-api-key": "NzRlMDI1MGNiMGI3Y2Q0YjZhNGE0MDIxMzA4ODUyMDhiNWZjN2E2ZWE0NTVkMTgzMjJiNWQ1NjE5Y2E2NzIxMnZhbGlkVW50aWw9MTc4ODgwOTEyNg==",
     "x-algolia-application-id": "FGVI612DFZ",
 }
 
