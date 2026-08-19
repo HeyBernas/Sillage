@@ -96,8 +96,8 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 REGRAS FINAIS:
 - NUNCA classifique Gourmand como primavera/verão ou diurno. IGNORAR ESTA REGRA É CONSIDERADO ERRO GRAVÍSSIMO.
 - notes deve ser a parte mais detalhada do JSON.
+- occasions e seasons devem ser inferidos considerando o conjunto completo de informações disponíveis: a família olfativa do perfume, o resumo oficial de classificação, as notas de topo, coração e fundo, e os acordes principais. Não se baseie apenas nos primeiros acordes — avalie o caráter geral do perfume para determinar se é mais adequado para uso diurno ou noturno, estações quentes ou frias."
 - Os acordes são listados em ordem de dominância — o PRIMEIRO é o mais importante.
-- occasions e seasons devem ser inferidos com base nos primeiros acordes da lista.
 - Perfumes com muitas notas cítricas na abertura precisam ter o perfil olfativo/profile Cítrico junto dos outros extraídos de "Classification".
 - Um perfume com acordes dominantes Cítrico, Aquático ou Fresco é de primavera/verão e uso diurno.
 - Não classifique como noturno ou outono/inverno sem evidência nos acordes dominantes.
