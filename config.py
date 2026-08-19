@@ -63,6 +63,8 @@ Ex:
 - Fresh Spicy -> Fresco Especiado
 - Brazilian Rosewood -> Pau-Rosa
 - Rosewood -> Pau-Rosa
+
+NÃO IGNORE ESTAS TRADUÇÕES
 """
 
 NOTAS_NAO_ENCONTRADAS = """
