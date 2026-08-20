@@ -96,6 +96,12 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 }
 
 REGRAS FINAIS:
+- Perfumes orientais mas que tenham acordes dominantes cítricos, aromáticos ou frescos são considerados para o ano todo e para todas as estações, mas avalie o conjunto completo de informações para determinar a classificação correta.
+- Encontros românticos e jantares formais são considerados ocasiões noturnas. Geralmente, classificados para outono/inverno, mas avalie o conjunto completo de informações para determinar a classificação correta.
+- Fragrâncias 'Fougère aromático' não são automaticamente primavera/verão ou diurnas. Avalie o conjunto completo de informações para determinar a classificação correta.
+- Fragrâncias Aromáticas frutadas doces não são automaticamente primavera/verão ou diurnas. Avalie o conjunto completo de informações para determinar a classificação correta.
+- Fragrâncias orientais florais não são automaticamente inverno/outono ou noturnas. Avalie o conjunto completo de informações para determinar a classificação correta.
+- Fragrâncias orientais florais frutadas não são automaticamente primavera/verão ou diurnas. Avalie o conjunto completo de informações para determinar a classificação correta.
 - NUNCA classifique Gourmand como primavera/verão ou diurno. IGNORAR ESTA REGRA É CONSIDERADO ERRO GRAVÍSSIMO.
 - notes deve ser a parte mais detalhada do JSON.
 - occasions e seasons devem ser inferidos considerando o conjunto completo de informações disponíveis: a família olfativa do perfume, o resumo oficial de classificação, as notas de topo, coração e fundo, e os acordes principais. Não se baseie apenas nos primeiros acordes — avalie o caráter geral do perfume para determinar se é mais adequado para uso diurno ou noturno, estações quentes ou frias."
