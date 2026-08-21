@@ -99,11 +99,11 @@ REGRAS FINAIS:
 - Fragrâncias Florais amadeiradas almiscaradas tendem a ser primavera/verão e uso diurno, mas avalie o conjunto completo de informações para determinar a classificação correta.
 - Fragrâncias aquáticas mas que são pesadas e densas não são automaticamente casuais ou diurnas. Avalie o conjunto completo de informações para determinar a classificação correta.
 - Fragrâncias Orientais especiadas aromáticas não são automaticamente primavera/verão ou diurnas. Avalie o conjunto completo de informações para determinar a classificação correta.
-- o perfume club 6 cassino de eudora é um perfume noturno, para encontros românticos e eventos sociais. Classifique como Noturno, Outono/Inverno e decida as ocasiões com base no conjunto completo de informações.
+- o perfume club 6 cassino de eudora é um perfume noturno. Classifique como Noturno, Outono/Inverno e decida as ocasiões com base no conjunto completo de informações.
 - o perfume versace eros é um perfume baladeiro, para festas e baladas, e encontros românticos. Classifique como Noturno, Outono/Inverno e Encontros românticos.
 - Não conclua imediatamente que uma fragrância chipre amadeirada é outono/inverno, ela pode ser, mas não faça essa conclusão de imediato. Avalie o conjunto completo de informações para determinar a classificação correta.
 - Não misture estações e ocasiões que são contraditórias. Por exemplo, não classifique um perfume como verão e outono ao mesmo tempo, ou diurno e noturno ao mesmo tempo.
-- O perfume Soleil Blanc de Tom Ford não é Noturno, mesmo que seja um perfume oriental. Classifique o como uso diário, Eventos sociais, Primavera e Verão.
+- O perfume Soleil Blanc de Tom Ford não é Noturno, mesmo que seja um perfume oriental. 
 - SEMPRE SEMPRE avalie o conjunto completo de informações para determinar a ocasions e seasons corretos, não apenas os acordes dominantes.
 - Perfumes orientais mas que tenham acordes dominantes cítricos, aromáticos ou frescos são considerados para o ano todo e para todas as estações, mas avalie o conjunto completo de informações para determinar a classificação correta.
 - Encontros românticos e jantares formais são considerados ocasiões noturnas. Geralmente, classificados para outono/inverno, mas avalie o conjunto completo de informações para determinar a classificação correta.
