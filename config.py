@@ -96,6 +96,7 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 }
 
 REGRAS FINAIS:
+- Nem todo perfume aquático é para eventos sociais. Alguns são para uso casual. Avalie o conjunto completo de informações para determinar a classificação correta.
 - Fragrâncias Orientais especiadas aromáticas não são automaticamente primavera/verão ou diurnas. Avalie o conjunto completo de informações para determinar a classificação correta.
 - o perfume club 6 cassino de eudora é um perfume noturno, para encontros românticos e eventos sociais. Classifique como Noturno, Outono/Inverno e decida as ocasiões com base no conjunto completo de informações.
 - o perfume versace eros é um perfume baladeiro, para festas e baladas, e encontros românticos. Classifique como Noturno, Outono/Inverno e Encontros românticos.
