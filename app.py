@@ -560,9 +560,7 @@ IMPORTANTE:
                 dados["profile"], fonte.get("accords", [])
             )
 
-    if "oud mystery" in dados["name"].lower():
-        dados["occasions"] = ["Encontros românticos", "Uso noturno"]
-        dados["seasons"] = ["Outono", "Inverno"]
+
 
     if "erba pura" in dados["name"].lower():
         dados["profile"] = "Oriental Frutado"
