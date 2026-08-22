@@ -560,11 +560,21 @@ IMPORTANTE:
                 dados["profile"], fonte.get("accords", [])
             )
 
-
+    if "oud mystery" in dados["name"].lower():
+        dados["occasions"] = ["Encontros românticos", "Uso noturno"]
+        dados["seasons"] = ["Outono", "Inverno"]
 
     if "erba pura" in dados["name"].lower():
         dados["profile"] = "Oriental Frutado"
 
+    if "secretions magnifiques" in dados["name"].lower():
+        dados["profile"] = "Por que diabos você pesquisaria esse perfume seu louco do caralho"
+        dados["notes"] = {
+            "top": ["Bom senso"],
+            "heart": ["Ainda dá tempo de fechar essa aba"],
+            "base": ["Arrependimento eterno"],
+            "unified": [],
+        }
 
     dados["profile"] = (
         dados["profile"]
