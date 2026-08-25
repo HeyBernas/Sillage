@@ -265,7 +265,7 @@ def corrigir_marca_e_nome(dados: dict, marca_scraper: str | None = None) -> dict
 
 def corrigir_nome(dados: dict, nome_busca: str) -> dict:
     nome = dados.get("name", "").strip()
-    lixos = ["for men", "for women", "and men", "and women", "pour homme", "pour femme"]
+    lixos = ["for men", "and men", "and women", "pour homme", "pour femme"]
     changed = True
     while changed:
         changed = False
