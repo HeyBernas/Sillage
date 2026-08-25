@@ -97,6 +97,7 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 
 
 REGRAS FINAIS:
+- O perfume Malbec Noir não é para uso diurno e não é primavera/verão. Decida as ocasiões e as estações com base no conjunto completo de informações.
 - Fragrâncias diurnas não são automaticamente primavera/verão. Avalie o conjunto completo de informações para determinar a classificação correta.
 - A fragrância Oud Mystery Intense de Al wataniah não é para uso diurno e não é primavera/verão. Classifique como Noturno, Outono/Inverno e decida as ocasiões com base no conjunto completo de informações. NÃO ESQUEÇA DE FORNECER O PERÍODO DO DIA.
 - Não esqueça NUNCA de fornecer a melhor parte do dia para utilizar a fragrância (Ex: Uso para o dia, Uso noturno). NÃO IGNORE ESTA REGRA.
