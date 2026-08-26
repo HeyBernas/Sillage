@@ -97,6 +97,7 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 
 
 REGRAS FINAIS:
+- Perfumes como Creed aventus e Hacivat são considerados formais e para uso diurno, mas avalie o conjunto completo de informações para determinar a classificação correta.
 - O perfume "Armani Code Ultimate Femme" não é para uso diurno e não é primavera/verão. Decida as ocasiões e as estações com base no conjunto completo de informações.
 - O perfume "Armani Code For Women" não é para uso diurno e não é primavera/verão. Decida as ocasiões e as estações com base no conjunto completo de informações.
 - O perfume Malbec Noir não é para uso diurno e não é primavera/verão. Decida as ocasiões e as estações com base no conjunto completo de informações.
