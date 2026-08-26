@@ -97,6 +97,7 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 
 
 REGRAS FINAIS:
+- não utilize mais do que duas ocasiões por perfume, a menos que o conjunto completo de informações indique claramente que mais de uma ocasião é adequada.
 - O perfume "Armani Code Ultimate Femme" não é para uso diurno e não é primavera/verão. Decida as ocasiões e as estações com base no conjunto completo de informações.
 - O perfume "Armani Code For Women" não é para uso diurno e não é primavera/verão. Decida as ocasiões e as estações com base no conjunto completo de informações.
 - O perfume Malbec Noir não é para uso diurno e não é primavera/verão. Decida as ocasiões e as estações com base no conjunto completo de informações.
