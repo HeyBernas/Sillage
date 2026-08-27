@@ -98,7 +98,7 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 
 REGRAS FINAIS:
 - Não esqueça NUNCA de fornecer a melhor parte do dia para utilizar a fragrância (Ex: Uso para o dia, Uso noturno). NÃO IGNORE ESTA REGRA.
-- Não misture Primavera e verão com Outono e Inverno, a menos que o perfume seja claramente para o ano todo.
+- NUNCA, sob nenhuma hipótese misture estações contraditórias, como verão e inverno, primavera e inverno. NÃO IGNORE ISTO.
 - O perfume Floratta Red Passion não é para uso diurno e não é primavera/verão. Classifique como Noturno, Outono/Inverno e decida as ocasiões com base no conjunto completo de informações.
 - Não combine Uso Casual com Uso formal.
 - Perfumes como Creed aventus e Hacivat são considerados formais e para uso diurno, mas avalie o conjunto completo de informações para determinar a classificação correta.
