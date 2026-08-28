@@ -97,6 +97,7 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 
 
 REGRAS FINAIS:
+- Sempre forneça o melhor período do dia para uso do perfume (diurno ou noturno). Não ignore esta regra SOB NENHUMA HIPÓTESE.
 - O perfume Karus Gold Absolu não é para uso diurno e não é primavera/verão. Classifique como NOTURNO, NÃO ESQUEÇA DE CLÁSSIFICÁ-LO COMO NOTURNO, Outono/Inverno e decida as ocasiões com base no conjunto completo de informações.
 - O perfume Aquatica da marca Rayhaan apesar de ser cítrico gourmand, não é outono/inverno. Classifique como Primavera/Verão e decida as ocasiões com base no conjunto completo de informações.
 - Não esqueça NUNCA de fornecer a melhor parte do dia para utilizar a fragrância (Ex: Uso para o dia, Uso noturno). NÃO IGNORE ESTA REGRA.
