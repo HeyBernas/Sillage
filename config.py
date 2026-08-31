@@ -45,6 +45,7 @@ INSTRUÇÃO OBRIGATÓRIA:
 5. Se TOPO e FUNDO estiverem vazios e só CORAÇÃO tiver notas, significa que o Fragrantica não divide este perfume em pirâmide formal. Nesse caso distribua as notas do CORAÇÃO entre topo, coração e fundo usando seu conhecimento técnico de cada ingrediente.
 NUNCA invente notas que não estejam na lista fornecida.
 
+
 Ex:
 - Oakmoss -> Musgo de carvalho
 - Tonka Bean -> Fava Tonka
@@ -95,11 +96,11 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
   "seasons": ["Estação 1", "Estação 2"]
 }
 
+ATENÇÃO ANTES DAS REGRAS: occasions deve SEMPRE conter pelo menos uma ocasião de uso E um período ('Uso diurno' OU 'Uso noturno'). Omitir qualquer um é erro gravíssimo.
 
 REGRAS FINAIS:
-- É ESTRITAMENTE OBRIGATÓRIO que você forneça o melhor período do dia para uso DE CADA UM DOS PERFUMES QUE APARECEREM, NÃO CRIE EXCEÇÕES. Absolutamente TODOS os perfumes precisam ter o período do dia recomendado. NÃO IGNORE ESTA REGRA. ISTO É UMA ORDEM IRREMEDIÁVEL.
+- occasions e seasons devem ser inferidos considerando o conjunto completo de informações disponíveis: a família olfativa do perfume, o resumo oficial de classificação, as notas de topo, coração e fundo, e os acordes principais. Não se baseie apenas nos primeiros acordes — avalie o caráter geral do perfume para determinar se é mais adequado para uso diurno ou noturno, estações quentes ou frias."
 - Encontros românticos não é uma ocasião para o dia. NUNCA MISTURE ESSAS DUAS COISAS.
-- NUNCA esqueça de fornecer o período do dia para uso para um perfume. TODOS PRECISAM TER.
 - O perfume 'Malbec magnetic' não é para uso diurno e não é primavera/verão. Classifique como Noturno, Outono/Inverno e decida as ocasiões com base no conjunto completo de informações.
 - Se já existe 'uso diurno' não tem necessidade de repetir 'uso diário' na lista de ocasiões. e um perfume diurno é na maioria dos casos associado ao verão e primavera, mas avalie o conjunto completo de informações para determinar a classificação correta.
 - O perfume Karus Gold Absolu não é para uso diurno e não é primavera/verão. Classifique como NOTURNO, NÃO ESQUEÇA DE CLÁSSIFICÁ-LO COMO NOTURNO, Outono/Inverno e decida as ocasiões com base no conjunto completo de informações.
@@ -129,7 +130,6 @@ REGRAS FINAIS:
 - Fragrâncias orientais florais frutadas não são automaticamente primavera/verão ou diurnas. Avalie o conjunto completo de informações para determinar a classificação correta.
 - NUNCA classifique Gourmand como primavera/verão ou diurno. IGNORAR ESTA REGRA É CONSIDERADO ERRO GRAVÍSSIMO.
 - notes deve ser a parte mais detalhada do JSON.
-- occasions e seasons devem ser inferidos considerando o conjunto completo de informações disponíveis: a família olfativa do perfume, o resumo oficial de classificação, as notas de topo, coração e fundo, e os acordes principais. Não se baseie apenas nos primeiros acordes — avalie o caráter geral do perfume para determinar se é mais adequado para uso diurno ou noturno, estações quentes ou frias."
 - Os acordes são listados em ordem de dominância — o PRIMEIRO é o mais importante.
 - Perfumes com muitas notas cítricas na abertura precisam ter o perfil olfativo/profile Cítrico junto dos outros extraídos de "Classification".
 - Um perfume com acordes dominantes Cítrico, Aquático ou Fresco é de primavera/verão e uso diurno.
