@@ -97,6 +97,7 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 
 
 REGRAS FINAIS:
+- NUNCA misture Encontros românticos com uso diurno e primavera e verão, são considerados coisas opostas.
 - Não coloque mais do que 2 ocasiões em cada perfume. 
 - É ESTRITAMENTE OBRIGATÓRIO que você forneça o melhor período do dia para uso DE CADA UM DOS PERFUMES QUE APARECEREM. Absolutamente TODOS os perfumes precisam ter o período do dia. NÃO IGNORE ESTA REGRA. NUNCA esqueça de fornecer o período do dia para uso para um perfume. TODOS PRECISAM TER.
 - O perfume 'Malbec magnetic' não é para uso diurno e não é primavera/verão. Classifique como Noturno, Outono/Inverno e decida as ocasiões com base no conjunto completo de informações.
