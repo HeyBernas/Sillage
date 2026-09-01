@@ -542,7 +542,6 @@ IMPORTANTE:
     )
 
     dados = extract_json(response.choices[0].message.content)
-    st.caption(f"🔍 Raw: {dados.get('occasions', [])} | {dados.get('seasons', [])}")
     dados = corrigir_nome(dados, nome)
     marca_scraper = (perfume_oficial or {}).get("brand")
     dados = corrigir_marca_e_nome(dados, marca_scraper)
