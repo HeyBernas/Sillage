@@ -1,3 +1,5 @@
+import random
+import time
 import requests
 from bs4 import BeautifulSoup
 import re
@@ -17,6 +19,14 @@ HEADERS_FRAG = {
     "Referer": "https://www.google.com.br/",
     "Cache-Control": "max-age=0",
 }
+
+USER_AGENTS = [
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36",
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:127.0) Gecko/20100101 Firefox/127.0",
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Safari/605.1.15",
+]
 
 ALGOLIA_URL = "https://fgvi612dfz-dsn.algolia.net/1/indexes/*/queries"
 ALGOLIA_PARAMS = {
@@ -264,10 +274,12 @@ def buscar_perfume_algolia(nome: str) -> dict | None:
 
 class FragranticaScraper:
     def __init__(self):
-        self.headers = HEADERS_FRAG
+        self.headers = HEADERS_FRAG.copy()
 
     def get_perfume_data(self, url: str) -> dict | None:
         try:
+            self.headers["User-Agent"] = random.choice(USER_AGENTS)
+            time.sleep(random.uniform(0.5, 1.0))
             response = requests.get(url, headers=self.headers, timeout=15)
             if response.status_code != 200:
                 return None
