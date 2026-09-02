@@ -98,9 +98,8 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 
 
 REGRAS FINAIS:
-- Um perfume pode ter mais de uma ocasião, com o limite de duas, mas que siga o período do dia corretamente a qual ele pertence.
 - Uma fragrância para o verão/primavera é geralmente para uso diurno, mas avalie o conjunto completo de informações para determinar a classificação correta.
-- Uma fragrância para o inverno/outono é geralmente para uso noturno, mas avalie o conjunto completo de informações para determinar a classificação correta.
+- Uma fragrância para o inverno/outono é geralmente noturna, mas avalie o conjunto — pode ser formal, romântica ou para ocasiões especiais, as vezes 2 dessas ocasiões juntas.
 - NUNCA esqueça de fornecer o período do dia para uso para um perfume. TODOS PRECISAM TER.
 - O perfume 'Malbec magnetic' não é para uso diurno e não é primavera/verão. Classifique como Noturno, Outono/Inverno e decida as ocasiões com base no conjunto completo de informações.
 - Se já existe 'uso diurno' não tem necessidade de repetir 'uso diário' na lista de ocasiões. e um perfume diurno é na maioria dos casos associado ao verão e primavera, mas avalie o conjunto completo de informações para determinar a classificação correta.
