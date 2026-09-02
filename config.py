@@ -97,6 +97,7 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 
 
 REGRAS FINAIS:
+- As fragrâncias noturnas e de inverno são versáteis, sendo ideais tanto para jantares formais como para encontros românticos. Não é necessário limitá-las a apenas uma dessas ocasiões; pode usar uma ou as duas.
 - Uma fragrância para o verão/primavera é geralmente diurna, mas avalie o conjunto completo de informações para determinar a classificação correta.
 - Uma fragrância para o inverno/outono é geralmente noturna, mas avalie o conjunto completo de informações para determinar a classificação correta.
 - Não coloque mais do que 2 ocasiões em cada perfume. 
