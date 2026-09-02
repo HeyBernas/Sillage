@@ -1,5 +1,3 @@
-import random
-import time
 import requests
 from bs4 import BeautifulSoup
 import re
@@ -23,9 +21,11 @@ HEADERS_FRAG = {
 ALGOLIA_URL = "https://fgvi612dfz-dsn.algolia.net/1/indexes/*/queries"
 ALGOLIA_PARAMS = {
     "x-algolia-agent": "Algolia for JavaScript (4.26.0); Browser (lite); autocomplete-core (1.17.4); autocomplete-js (1.17.4)",
-    "x-algolia-api-key": "YTg5MzhlNGI2ZDQ0MGVmMjczYWVkYWE1ZDUzMDk2MDU0YTY5Y2Y1ODBmNDljMzUzNTNiZjc2MDYyNTNmNjQzZHZhbGlkVW50aWw9MTc4NzA3OTk2Nw==",
+    "x-algolia-api-key": "NzRlMDI1MGNiMGI3Y2Q0YjZhNGE0MDIxMzA4ODUyMDhiNWZjN2E2ZWE0NTVkMTgzMjJiNWQ1NjE5Y2E2NzIxMnZhbGlkVW50aWw9MTc4ODgwOTEyNg==",
     "x-algolia-application-id": "FGVI612DFZ",
 }
+
+FRAGRANTICA_DOMAIN = "https://www.fragrantica.com.br"
 
 ALGOLIA_HEADERS = {
     "Content-Type": "application/json",
@@ -34,7 +34,7 @@ ALGOLIA_HEADERS = {
 }
 
 DICIONARIO_ACORDES = {
-    "amber": "Oriental/Âmbar", "woody": "Amadeirado",
+    "amber": "Âmbar", "woody": "Amadeirado",
     "warm spicy": "Especiado Quente", "fresh spicy": "Especiado Fresco",
     "soft spicy": "Especiado Suave", "citrus": "Cítrico", "aromatic": "Aromático",
     "powdery": "Atalcado", "vanilla": "Baunilha", "leather": "Couro",
@@ -47,7 +47,7 @@ DICIONARIO_ACORDES = {
     "mossy": "Musgoso", "resinous": "Resinoso", "spicy": "Especiado",
     "conifer": "Conífera", "salty": "Salgado", "tropical": "Tropical",
     "honey": "Mel", "tobacco": "Tabaco", "coffee": "Café", "chocolate": "Chocolate",
-    "âmbar": "Oriental/Âmbar", "amadeirado": "Amadeirado",
+    "âmbar": "Âmbar", "amadeirado": "Amadeirado",
     "especiado quente": "Especiado Quente", "especiado fresco": "Especiado Fresco",
     "cítrico": "Cítrico", "aromático": "Aromático", "atalcado": "Atalcado",
     "gourmand": "Gourmand", "caramelo": "Caramelo", "lavanda": "Lavanda",
@@ -56,11 +56,11 @@ DICIONARIO_ACORDES = {
 }
 
 ACORDES_GENERICOS = {
-    "aquático", "aquatic", "marinho", "marine", "ozônico", "ozonic",
+    "aquático", "abaunilhado", "aquatic", "marinho", "marine", "ozônico", "ozonic",
     "salgado", "salty", "atalcado", "powdery", "amadeirado", "woody",
     "aromático", "aromatic", "floral", "especiado", "spicy",
     "especiado quente", "warm spicy", "especiado fresco", "fresh spicy",
-    "especiado suave", "soft spicy", "oriental", "ambarado",
+    "especiado suave", "soft spicy", "ambarado",
     "doce", "sweet", "verde", "green", "frutal", "frutado", "fruity",
     "terroso", "earthy", "gourmand", "musgoso", "mossy", "resinoso",
     "resinous", "conífera", "conifer", "tropical", "almiscarado", "musky",
@@ -90,10 +90,8 @@ def filtrar_acordes_das_notas(notes: dict) -> dict:
 def autocomplete_algolia(query: str) -> list[dict]:
     if not query or len(query.strip()) < 2:
         return []
-
     palavras = query.strip().split()
     query_sem_marca = " ".join(palavras[1:]) if len(palavras) > 1 else query
-
     payload = {
         "requests": [
             {
@@ -112,7 +110,6 @@ def autocomplete_algolia(query: str) -> list[dict]:
         resp = requests.post(ALGOLIA_URL, params=ALGOLIA_PARAMS, json=payload, headers=ALGOLIA_HEADERS, timeout=5)
         resp.raise_for_status()
         resultados = resp.json()["results"]
-
         vistos = set()
         hits = []
         for res in resultados:
@@ -121,7 +118,6 @@ def autocomplete_algolia(query: str) -> list[dict]:
                 if oid not in vistos:
                     vistos.add(oid)
                     hits.append(h)
-
         query_lower = query.strip().lower()
         palavras_query = query_lower.split()
 
@@ -148,7 +144,6 @@ def autocomplete_algolia(query: str) -> list[dict]:
             return -score
 
         hits.sort(key=score_sugestao)
-
         sugestoes = []
         for h in hits[:8]:
             naslov   = h.get("naslov", "")
@@ -189,7 +184,7 @@ def _hit_to_dict(hit: dict) -> dict:
     thumb  = hit.get("thumbnail", "")
     titulo = hit.get("naslov", "")
     image_url = f"https://fimgs.net/mdimg/perfume-thumbs/375x500.{pid}.jpg" if pid else thumb
-    url = f"https://www.fragrantica.com/perfume/{slug}-{pid}.html" if slug and pid else None
+    url = f"{FRAGRANTICA_DOMAIN}/perfume/{slug}-{pid}.html" if slug and pid else None
     rating         = hit.get("rating")
     rating_rounded = hit.get("rating_rounded")
     num_reviews    = hit.get("num_reviews") or {}
@@ -273,12 +268,6 @@ class FragranticaScraper:
 
     def get_perfume_data(self, url: str) -> dict | None:
         try:
-            self.headers["User-Agent"] = random.choice([
-                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
-                "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36",
-                "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:127.0) Gecko/20100101 Firefox/127.0",
-            ])
-            time.sleep(random.uniform(0.5, 1.0))
             response = requests.get(url, headers=self.headers, timeout=15)
             if response.status_code != 200:
                 return None
@@ -326,13 +315,22 @@ class FragranticaScraper:
             img_tag = soup.find("img", {"itemprop": "image"})
             image_url = img_tag["src"] if img_tag else None
 
+            desc = ""
+            desc_div = soup.find("div", id="perfume-description-content")
+            if desc_div:
+                desc_p = desc_div.find("p")
+                if desc_p:
+                    desc = desc_p.get_text().strip()
+            if not desc:
+                og_desc = soup.find("meta", property="og:description")
+                if og_desc:
+                    desc = og_desc.get("content", "")
+
             notes = {"top": [], "heart": [], "base": []}
-            og_desc = soup.find("meta", property="og:description")
-            if og_desc:
-                desc = og_desc.get("content", "")
-                topo_m  = re.search(r"(?:As notas de topo são:|Top notes are:)\s*(.*?)\.(?:\s*As notas de (?:coração|meio)|$)", desc, re.I)
-                heart_m = re.search(r"(?:As notas de coração são:|As notas de meio são:|Middle notes are:)\s*(.*?)\.(?:\s*As notas de fundo|$)", desc, re.I)
-                base_m  = re.search(r"(?:As notas de fundo são:|Base notes are:)\s*(.*?)\.", desc, re.I)
+            if desc:
+                topo_m  = re.search(r"(?:As? notas? de topo (?:são|é):|Top notes? (?:are|is):)\s*(.*?)\.(?:\s*A(?:s)? notas? de (?:coração|meio)|$)", desc, re.I)
+                heart_m = re.search(r"(?:As? notas? de coração (?:são|é):|As? notas? de meio (?:são|é):|Middle notes? (?:are|is):)\s*(.*?)\.(?:\s*A(?:s)? notas? de fundo|$)", desc, re.I)
+                base_m  = re.search(r"(?:As? notas? de fundo (?:são|é):|Base notes? (?:are|is):)\s*(.*?)\.", desc, re.I)
                 if topo_m:  notes["top"]   = [n.strip() for n in re.split(r",| e | and ", topo_m.group(1))  if n.strip()]
                 if heart_m: notes["heart"] = [n.strip() for n in re.split(r",| e | and ", heart_m.group(1)) if n.strip()]
                 if base_m:  notes["base"]  = [n.strip() for n in re.split(r",| e | and ", base_m.group(1))  if n.strip()]
@@ -365,28 +363,25 @@ class FragranticaScraper:
                     notes["heart"] = extrair_notas_container(containers[0])
                 notes = filtrar_acordes_das_notas(notes)
 
-            year_m = re.search(r"lançado em (\d{4})", response.text)
+            year_m = re.search(r"(?:lançado em|launched in)\s*(\d{4})", response.text, re.I)
             year = year_m.group(1) if year_m else None
 
             classification = None
-            # Tenta extrair classification do og:description (vem em PT ou EN)
-            if og_desc:
-                desc_text = og_desc.get("content", "")
-                m_og = re.search(
-                    r"é um perfume\s+([\w\s/áéíóúâêîôûãõàèìòùäëïöü]+?)\s+(?:Masculino|Feminino|Unissex|Compartilhado|Compartilhável)",
-                    desc_text, re.I
+            if desc:
+                m_desc = re.search(
+                    r"é um perfume\s+([\w\s/áéíóúâêîôûãõàèìòùäëïöü]+)\s+(?:Masculino|Feminino|Unissex|Compartilhado|Compartilhável)",
+                    desc, re.I
                 )
-                if not m_og:
-                    m_og = re.search(
-                        r"is a\s+([\w\s/]+?)\s+(?:fragrance|perfume)(?:\s+for\s+(?:men|women))?",
-                        desc_text, re.I
+                if not m_desc:
+                    m_desc = re.search(
+                        r"is a\s+([\w\s/áéíóúâêîôûãõàèìòùäëïöü]+)\s+(?:fragrance|perfume)(?:\s+for\s+(?:men|women))?",
+                        desc, re.I
                     )
-                if m_og:
-                    classification = m_og.group(1).strip()
-            # Fallback: extrai do <p> da página (pode vir em EN)
+                if m_desc:
+                    classification = m_desc.group(1).strip()
             if not classification:
-                regex_pt  = r"é um perfume\s+([\w\s/áéíóúâêîôûãõàèìòùäëïöü]+?)\s+(?:Masculino|Feminino|Unissex|Compartilhado|Compartilhável)"
-                regex_en1 = r"is a\s+([\w\s/]+?)\s+(?:fragrance|perfume)(?:\s+for\s+(?:men|women))?"
+                regex_pt  = r"é um perfume\s+([\w\s/áéíóúâêîôûãõàèìòùäëïöü]+)\s+(?:Masculino|Feminino|Unissex|Compartilhado|Compartilhável)"
+                regex_en1 = r"is a\s+([\w\s/áéíóúâêîôûãõàèìòùäëïöü]+)\s+(?:fragrance|perfume)(?:\s+for\s+(?:men|women))?"
                 regex_en2 = r"([\w\s/]+?)\s+fragrance"
                 for p in soup.find_all("p"):
                     txt = p.get_text()
