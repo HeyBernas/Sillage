@@ -104,7 +104,7 @@ REGRAS FINAIS:
 - NUNCA, sob nenhuma hipótese misture estações contraditórias, como verão e inverno, primavera e inverno. NÃO IGNORE ISTO.
 - O perfume Floratta Red Passion não é para uso diurno e não é primavera/verão. Classifique como Noturno, Outono/Inverno e decida as ocasiões com base no conjunto completo de informações.
 - Não combine Uso Casual com Uso formal.
-- Perfumes como Creed aventus e Hacivat são considerados formais e para uso diurno, mas avalie o conjunto completo de informações para determinar a classificação correta.
+- Perfumes como Creed aventus, toda a linha Bleu de Chanel e Hacivat são considerados formais e para uso diurno, mas avalie o conjunto completo de informações para determinar a classificação correta.
 - O perfume "Armani Code Ultimate Femme" não é para uso diurno e não é primavera/verão. Decida as ocasiões e as estações com base no conjunto completo de informações.
 - O perfume "Armani Code For Women" não é para uso diurno e não é primavera/verão. Decida as ocasiões e as estações com base no conjunto completo de informações.
 - O perfume Malbec Noir não é para uso diurno e não é primavera/verão. Decida as ocasiões e as estações com base no conjunto completo de informações.
