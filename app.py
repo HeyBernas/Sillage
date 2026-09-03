@@ -85,38 +85,37 @@ st.markdown(
 /* Remove foco azul dos inputs */
 input:focus { border-color: transparent !important; box-shadow: none !important; outline: none !important; }
 [data-baseweb="input"]:focus-within { border-color: transparent !important; box-shadow: none !important; }
-/* Wrapper da busca com X overlay */
-.search-wrapper {
-    position: relative;
+/* Remove gap entre colunas da barra de busca */
+div[data-testid="stColumns"]:has(div[data-testid="stTextInput"]) {
+    gap: 0 !important;
+    align-items: center !important;
 }
-/* Botão X — posicionado absolutamente sobre o input */
-.search-wrapper + div button[kind="secondary"],
-.search-wrapper ~ div button[kind="secondary"] {
-    position: absolute !important;
-}
-/* Botão X flutuante — usando o elemento logo após o wrapper */
-div:has(> .search-wrapper) {
-    position: relative;
+div[data-testid="stColumns"]:has(div[data-testid="stTextInput"]) > div[data-testid="stColumn"]:last-child {
+    flex: 0 0 36px !important;
+    min-width: 36px !important;
+    max-width: 36px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
 }
 /* Botão X — sem borda, parece ícone */
-button[data-testid="stBaseButton-secondary"]:has(> p:only-child) {
+div[data-testid="stColumns"]:has(div[data-testid="stTextInput"]) > div[data-testid="stColumn"]:last-child button {
     background: transparent !important;
     border: none !important;
     box-shadow: none !important;
     color: #888 !important;
     font-size: 1rem !important;
-    padding: 0 2px !important;
+    padding: 0 !important;
     min-height: unset !important;
     min-width: unset !important;
-    width: auto !important;
-    position: absolute !important;
-    right: 10px !important;
-    top: 0px !important;
-    z-index: 999 !important;
-    height: 42px !important;
-    line-height: 42px !important;
+    width: 28px !important;
+    height: 28px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
 }
-button[data-testid="stBaseButton-secondary"]:has(> p:only-child):hover {
+div[data-testid="stColumns"]:has(div[data-testid="stTextInput"]) > div[data-testid="stColumn"]:last-child button:hover {
     color: #ccc !important;
     background: transparent !important;
 }
@@ -662,22 +661,21 @@ if "query_confirmada" not in st.session_state:
 
 query_confirmada = st.session_state.get("query_confirmada")
 
-# Wrapper com posição relativa para o X absoluto
-st.markdown('<div class="search-wrapper">', unsafe_allow_html=True)
-texto = st.text_input(
-    "Busca",
-    value=query_confirmada or "",
-    placeholder="Ex: Sauvage, Tobacco Vanille, Malbec...",
-    key="campo_busca",
-    label_visibility="collapsed",
-)
-st.markdown('</div>', unsafe_allow_html=True)
-
-if query_confirmada:
-    if st.button("✕", key="btn_limpar"):
-        st.session_state["query_confirmada"] = None
-        st.session_state["query_confirmada_id"] = None
-        st.rerun()
+col_busca, col_x = st.columns([20, 1])
+with col_busca:
+    texto = st.text_input(
+        "Busca",
+        value=query_confirmada or "",
+        placeholder="Ex: Sauvage, Tobacco Vanille, Malbec...",
+        key="campo_busca",
+        label_visibility="collapsed",
+    )
+with col_x:
+    if query_confirmada:
+        if st.button("✕", key="btn_limpar"):
+            st.session_state["query_confirmada"] = None
+            st.session_state["query_confirmada_id"] = None
+            st.rerun()
 
 if query_confirmada and not texto.strip():
     st.session_state["query_confirmada"] = None
