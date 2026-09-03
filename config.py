@@ -97,7 +97,7 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 
 
 REGRAS FINAIS:
-- Não esqueça NUNCA de fornecer a melhor parte do dia, e duas ocasiões para utilizar a fragrância (Ex: Uso diurno, Uso noturno, casual e encontros românticos). NÃO IGNORE ESTA REGRA.
+- Não esqueça NUNCA de fornecer a melhor parte do dia, e duas ocasiões para utilizar a fragrância (Ex: Uso diurno, Uso noturno, casual e encontros românticos). Apenas cuide para não colocar uso diurno e encontros românticos, eles são opostos.
 - O perfume 'Malbec magnetic' não é para uso diurno e não é primavera/verão. Classifique como Noturno, Outono/Inverno e decida as ocasiões com base no conjunto completo de informações.
 - O perfume Karus Gold Absolu não é para uso diurno e não é primavera/verão. Classifique como NOTURNO, NÃO ESQUEÇA DE CLÁSSIFICÁ-LO COMO NOTURNO, Outono/Inverno e decida as ocasiões com base no conjunto completo de informações.
 - O perfume Aquatica da marca Rayhaan apesar de ser cítrico gourmand, não é outono/inverno. Classifique como Primavera/Verão e decida as ocasiões com base no conjunto completo de informações.
