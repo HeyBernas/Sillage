@@ -652,7 +652,7 @@ with col_busca:
     )
 with col_x:
     if query_confirmada:
-        if st.button("X", key="btn_limpar"):
+        if st.button("✕", key="btn_limpar"):
             st.session_state["query_confirmada"] = None
             st.session_state["query_confirmada_id"] = None
             st.rerun()
