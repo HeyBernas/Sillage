@@ -87,17 +87,15 @@ input:focus { border-color: transparent !important; box-shadow: none !important;
 [data-baseweb="input"]:focus-within { border-color: transparent !important; box-shadow: none !important; }
 /* Remove gap entre colunas da barra de busca */
 div[data-testid="stColumns"]:has(div[data-testid="stTextInput"]) {
-    gap: 0 !important;
+    gap: 4px !important;
     align-items: center !important;
 }
 div[data-testid="stColumns"]:has(div[data-testid="stTextInput"]) > div[data-testid="stColumn"]:last-child {
-    flex: 0 0 36px !important;
-    min-width: 36px !important;
-    max-width: 36px !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
     padding: 0 !important;
+    overflow: visible !important;
 }
 /* Botão X — sem borda, parece ícone */
 div[data-testid="stColumns"]:has(div[data-testid="stTextInput"]) > div[data-testid="stColumn"]:last-child button {
@@ -105,15 +103,14 @@ div[data-testid="stColumns"]:has(div[data-testid="stTextInput"]) > div[data-test
     border: none !important;
     box-shadow: none !important;
     color: #888 !important;
-    font-size: 1rem !important;
-    padding: 0 !important;
+    font-size: 1.1rem !important;
+    padding: 4px 8px !important;
     min-height: unset !important;
     min-width: unset !important;
-    width: 28px !important;
-    height: 28px !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
+    width: auto !important;
+    height: auto !important;
+    overflow: visible !important;
+    line-height: 1 !important;
 }
 div[data-testid="stColumns"]:has(div[data-testid="stTextInput"]) > div[data-testid="stColumn"]:last-child button:hover {
     color: #ccc !important;
@@ -661,7 +658,7 @@ if "query_confirmada" not in st.session_state:
 
 query_confirmada = st.session_state.get("query_confirmada")
 
-col_busca, col_x = st.columns([20, 1])
+col_busca, col_x = st.columns([15, 1])
 with col_busca:
     texto = st.text_input(
         "Busca",
