@@ -94,8 +94,6 @@ div[data-testid="stColumns"] div[data-testid="stVerticalBlock"]:last-child butto
     font-size: 1rem !important;
     padding: 0 !important;
     min-height: unset !important;
-    height: 38px !important;
-    width: 100% !important;
 }
 div[data-testid="stColumns"] div[data-testid="stVerticalBlock"]:last-child button:hover {
     color: #ccc !important;
