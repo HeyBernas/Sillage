@@ -85,17 +85,38 @@ st.markdown(
 /* Remove foco azul dos inputs */
 input:focus { border-color: transparent !important; box-shadow: none !important; outline: none !important; }
 [data-baseweb="input"]:focus-within { border-color: transparent !important; box-shadow: none !important; }
+/* Wrapper da busca com X overlay */
+.search-wrapper {
+    position: relative;
+}
+/* Botão X — posicionado absolutamente sobre o input */
+.search-wrapper + div button[kind="secondary"],
+.search-wrapper ~ div button[kind="secondary"] {
+    position: absolute !important;
+}
+/* Botão X flutuante — usando o elemento logo após o wrapper */
+div:has(> .search-wrapper) {
+    position: relative;
+}
 /* Botão X — sem borda, parece ícone */
-div[data-testid="stColumns"] div[data-testid="stVerticalBlock"]:last-child button {
+button[data-testid="stBaseButton-secondary"]:has(> p:only-child) {
     background: transparent !important;
     border: none !important;
     box-shadow: none !important;
     color: #888 !important;
     font-size: 1rem !important;
-    padding: 0 !important;
+    padding: 0 2px !important;
     min-height: unset !important;
+    min-width: unset !important;
+    width: auto !important;
+    position: absolute !important;
+    right: 10px !important;
+    top: 0px !important;
+    z-index: 999 !important;
+    height: 42px !important;
+    line-height: 42px !important;
 }
-div[data-testid="stColumns"] div[data-testid="stVerticalBlock"]:last-child button:hover {
+button[data-testid="stBaseButton-secondary"]:has(> p:only-child):hover {
     color: #ccc !important;
     background: transparent !important;
 }
@@ -641,21 +662,22 @@ if "query_confirmada" not in st.session_state:
 
 query_confirmada = st.session_state.get("query_confirmada")
 
-col_busca, col_x = st.columns([20, 1])
-with col_busca:
-    texto = st.text_input(
-        "Busca",
-        value=query_confirmada or "",
-        placeholder="Ex: Sauvage, Tobacco Vanille, Malbec...",
-        key="campo_busca",
-        label_visibility="collapsed",
-    )
-with col_x:
-    if query_confirmada:
-        if st.button("✕", key="btn_limpar"):
-            st.session_state["query_confirmada"] = None
-            st.session_state["query_confirmada_id"] = None
-            st.rerun()
+# Wrapper com posição relativa para o X absoluto
+st.markdown('<div class="search-wrapper">', unsafe_allow_html=True)
+texto = st.text_input(
+    "Busca",
+    value=query_confirmada or "",
+    placeholder="Ex: Sauvage, Tobacco Vanille, Malbec...",
+    key="campo_busca",
+    label_visibility="collapsed",
+)
+st.markdown('</div>', unsafe_allow_html=True)
+
+if query_confirmada:
+    if st.button("✕", key="btn_limpar"):
+        st.session_state["query_confirmada"] = None
+        st.session_state["query_confirmada_id"] = None
+        st.rerun()
 
 if query_confirmada and not texto.strip():
     st.session_state["query_confirmada"] = None
