@@ -97,7 +97,7 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 
 
 REGRAS FINAIS:
-- Fragrâncias de inverno e outono são OBRIGATÓRIAMENTE NOTURNAS, a menos que o conjunto completo de informações indique o contrário.
+- Fragrâncias de inverno e outono são OBRIGATÓRIAMENTE PARA USO NOTURNO, É ESTRITAMENTE PROIBIDO IGNORAR ESTA REGRA. 
 - NUNCA escreva "Uso diário". O correto é "Uso Diurno" para perfumes feitos para o período diurno. NÃO IGNORE ESTA REGRA E NÃO OMITA ESTA INFORMAÇÃO.
 - O perfume 'Malbec magnetic' não é para uso diurno e não é primavera/verão. Classifique como Noturno, Outono/Inverno e decida as ocasiões com base no conjunto completo de informações.
 - O perfume Karus Gold Absolu não é para uso diurno e não é primavera/verão. Classifique como NOTURNO, NÃO ESQUEÇA DE CLÁSSIFICÁ-LO COMO NOTURNO, Outono/Inverno e decida as ocasiões com base no conjunto completo de informações.
