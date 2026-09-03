@@ -97,7 +97,6 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 
 
 REGRAS FINAIS:
-- Encontros românticos e jantares formais são considerados ocasiões noturnas. Geralmente, classificados para outono/inverno, mas avalie o conjunto completo de informações para determinar a classificação correta.
 - NUNCA escreva "Uso diário". O correto é "Uso Diurno" para perfumes feitos para o período diurno. NÃO IGNORE ESTA REGRA E NÃO OMITA ESTA INFORMAÇÃO.
 - O perfume 'Malbec magnetic' não é para uso diurno e não é primavera/verão. Classifique como Noturno, Outono/Inverno e decida as ocasiões com base no conjunto completo de informações.
 - O perfume Karus Gold Absolu não é para uso diurno e não é primavera/verão. Classifique como NOTURNO, NÃO ESQUEÇA DE CLÁSSIFICÁ-LO COMO NOTURNO, Outono/Inverno e decida as ocasiões com base no conjunto completo de informações.
