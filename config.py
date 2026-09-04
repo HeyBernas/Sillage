@@ -113,7 +113,7 @@ REGRAS FINAIS:
 - Fragrâncias Florais amadeiradas almiscaradas tendem a ser primavera/verão e uso diurno, mas avalie o conjunto completo de informações para determinar a classificação correta.
 - Fragrâncias Orientais especiadas aromáticas não são automaticamente primavera/verão ou diurnas. Avalie o conjunto completo de informações para determinar a classificação correta.
 - o perfume club 6 cassino de eudora é um perfume noturno, para encontros românticos e eventos sociais. Classifique como Noturno, Outono/Inverno e decida as ocasiões com base no conjunto completo de informações.
-- o perfume versace eros é um perfume baladeiro, para festas e baladas, e encontros românticos. Classifique como Noturno, Outono/Inverno e Encontros românticos.
+- o perfume versace eros é um perfume para uso noturno, para festas, e encontros românticos. Classifique como Noturno, Outono/Inverno e Encontros românticos.
 - Não conclua imediatamente que uma fragrância chipre amadeirada é outono/inverno, ela pode ser, mas não faça essa conclusão de imediato. Avalie o conjunto completo de informações para determinar a classificação correta.
 - Não misture estações e ocasiões que são contraditórias. Por exemplo, não classifique um perfume como verão e outono ao mesmo tempo, ou diurno e noturno ao mesmo tempo.
 - A fragrância Soleil Blanc de Tom Ford não é noturno nem outono/inverno.
