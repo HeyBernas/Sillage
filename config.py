@@ -97,8 +97,8 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 
 
 REGRAS FINAIS:
-- Quando o perfume for adequado para Uso diurno e casual, adicione também 'Atividades ao ar livre' — se fizer sentido.
- - Quando o perfume for adequado para Encontros românticos, adicione também 'Jantares formais' OU 'Eventos sociais' — nunca ultrapasse 2 ocasiões.
+- Quando o perfume for adequado para Uso diurno e casual, adicione OBRIGATÓRIAMENTE também 'Atividades ao ar livre' — se fizer sentido. NÃO IGNORE ESTA REGRA.
+ - Quando o perfume for adequado para Encontros românticos, adicione OBRIGATÓRIAMENTE também 'Jantares formais' OU 'Eventos sociais' — nunca ultrapasse 2 ocasiões. NÃO IGNORE ESTA REGRA.
 - NUNCA combine encontros românticos com uso diurno e primavera/verão, e nunca use "uso diário" o correto é Uso DIURNO.
 - Não esqueça NUNCA de fornecer a melhor parte do dia, e duas ocasiões para utilizar a fragrância (Ex: Uso diurno, Uso noturno, casual e encontros românticos). Apenas cuide para não colocar uso diurno e encontros românticos, eles são opostos.
 - O perfume 'Malbec magnetic' não é para uso diurno e não é primavera/verão. Classifique como Noturno, Outono/Inverno e decida as ocasiões com base no conjunto completo de informações.
