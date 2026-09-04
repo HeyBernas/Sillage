@@ -97,13 +97,13 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 
 
 REGRAS FINAIS:
-- Quando o perfume for adequado para Uso diurno e casual, adicione OBRIGATÓRIAMENTE também 'Atividades ao ar livre' — se fizer sentido. NÃO IGNORE ESTA REGRA.
- - Quando o perfume for adequado para Encontros românticos, adicione OBRIGATÓRIAMENTE também 'Jantares formais' OU 'Eventos sociais' — nunca ultrapasse 2 ocasiões. NÃO IGNORE ESTA REGRA.
-- NUNCA combine encontros românticos com uso diurno e primavera/verão, e nunca use "uso diário" o correto é Uso DIURNO.
-- Não esqueça NUNCA de fornecer a melhor parte do dia, e duas ocasiões para utilizar a fragrância (Ex: Uso diurno, Uso noturno, casual e encontros românticos). Apenas cuide para não colocar uso diurno e encontros românticos, eles são opostos.
+- Não coloque mais do que 2 ocasiões em cada perfume. 
+- É ESTRITAMENTE OBRIGATÓRIO que você forneça o melhor período do dia para uso DE CADA UM DOS PERFUMES QUE APARECEREM. Absolutamente TODOS os perfumes precisam ter o período do dia. NÃO IGNORE ESTA REGRA. NUNCA esqueça de fornecer o período do dia para uso para um perfume. TODOS PRECISAM TER.
 - O perfume 'Malbec magnetic' não é para uso diurno e não é primavera/verão. Classifique como Noturno, Outono/Inverno e decida as ocasiões com base no conjunto completo de informações.
+- Se já existe 'uso diurno' não tem necessidade de repetir 'uso diário' na lista de ocasiões. e um perfume diurno é na maioria dos casos associado ao verão e primavera, mas avalie o conjunto completo de informações para determinar a classificação correta.
 - O perfume Karus Gold Absolu não é para uso diurno e não é primavera/verão. Classifique como NOTURNO, NÃO ESQUEÇA DE CLÁSSIFICÁ-LO COMO NOTURNO, Outono/Inverno e decida as ocasiões com base no conjunto completo de informações.
 - O perfume Aquatica da marca Rayhaan apesar de ser cítrico gourmand, não é outono/inverno. Classifique como Primavera/Verão e decida as ocasiões com base no conjunto completo de informações.
+- Não esqueça NUNCA de fornecer a melhor parte do dia para utilizar a fragrância (Ex: Uso para o dia, Uso noturno). NÃO IGNORE ESTA REGRA.
 - NUNCA, sob nenhuma hipótese misture estações contraditórias, como verão e inverno, primavera e inverno. NÃO IGNORE ISTO.
 - O perfume Floratta Red Passion não é para uso diurno e não é primavera/verão. Classifique como Noturno, Outono/Inverno e decida as ocasiões com base no conjunto completo de informações.
 - Não combine Uso Casual com Uso formal.
@@ -115,12 +115,13 @@ REGRAS FINAIS:
 - Fragrâncias Florais amadeiradas almiscaradas tendem a ser primavera/verão e uso diurno, mas avalie o conjunto completo de informações para determinar a classificação correta.
 - Fragrâncias Orientais especiadas aromáticas não são automaticamente primavera/verão ou diurnas. Avalie o conjunto completo de informações para determinar a classificação correta.
 - o perfume club 6 cassino de eudora é um perfume noturno, para encontros românticos e eventos sociais. Classifique como Noturno, Outono/Inverno e decida as ocasiões com base no conjunto completo de informações.
-- o perfume versace eros é um perfume para uso noturno, para festas, e encontros românticos. Classifique como Noturno, Outono/Inverno e Encontros românticos.
+- o perfume versace eros é um perfume baladeiro, para festas e baladas, e encontros românticos. Classifique como Noturno, Outono/Inverno e Encontros românticos.
 - Não conclua imediatamente que uma fragrância chipre amadeirada é outono/inverno, ela pode ser, mas não faça essa conclusão de imediato. Avalie o conjunto completo de informações para determinar a classificação correta.
 - Não misture estações e ocasiões que são contraditórias. Por exemplo, não classifique um perfume como verão e outono ao mesmo tempo, ou diurno e noturno ao mesmo tempo.
 - A fragrância Soleil Blanc de Tom Ford não é noturno nem outono/inverno.
 - SEMPRE SEMPRE avalie o conjunto completo de informações para determinar a ocasions e seasons corretos, não apenas os acordes dominantes.
 - Perfumes orientais mas que tenham acordes dominantes cítricos, aromáticos ou frescos são considerados para o ano todo e para todas as estações, mas avalie o conjunto completo de informações para determinar a classificação correta.
+- Encontros românticos e jantares formais são considerados ocasiões noturnas. Geralmente, classificados para outono/inverno, mas avalie o conjunto completo de informações para determinar a classificação correta.
 - Fragrâncias 'Fougère aromático' não são automaticamente primavera/verão ou diurnas. Avalie o conjunto completo de informações para determinar a classificação correta.
 - Fragrâncias Aromáticas frutadas doces não são automaticamente primavera/verão ou diurnas. Avalie o conjunto completo de informações para determinar a classificação correta.
 - Fragrâncias orientais florais não são automaticamente inverno/outono ou noturnas. Avalie o conjunto completo de informações para determinar a classificação correta.
