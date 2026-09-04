@@ -121,7 +121,7 @@ REGRAS FINAIS:
 - A fragrância Soleil Blanc de Tom Ford não é noturno nem outono/inverno.
 - SEMPRE SEMPRE avalie o conjunto completo de informações para determinar a ocasions e seasons corretos, não apenas os acordes dominantes.
 - Perfumes orientais mas que tenham acordes dominantes cítricos, aromáticos ou frescos são considerados para o ano todo e para todas as estações, mas avalie o conjunto completo de informações para determinar a classificação correta.
-- Encontros românticos e jantares formais são considerados ocasiões noturnas. Geralmente, classificados para outono/inverno, mas avalie o conjunto completo de informações para determinar a classificação correta.
+- Quando o perfume tiver Encontros românticos ou jantares formais nas occasions, INCLUA OBRIGATÓRIAMENTE 'Uso noturno' também nas occasions.
 - Fragrâncias 'Fougère aromático' não são automaticamente primavera/verão ou diurnas. Avalie o conjunto completo de informações para determinar a classificação correta.
 - Fragrâncias Aromáticas frutadas doces não são automaticamente primavera/verão ou diurnas. Avalie o conjunto completo de informações para determinar a classificação correta.
 - Fragrâncias orientais florais não são automaticamente inverno/outono ou noturnas. Avalie o conjunto completo de informações para determinar a classificação correta.
