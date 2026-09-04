@@ -97,7 +97,7 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 
 
 REGRAS FINAIS:
-- NUNCA combine encontros românticos com uso diurno e primavera/verão
+- NUNCA combine encontros românticos com uso diurno e primavera/verão, e nunca use "uso diário" o correto é Uso DIURNO.
 - Não esqueça NUNCA de fornecer a melhor parte do dia, e duas ocasiões para utilizar a fragrância (Ex: Uso diurno, Uso noturno, casual e encontros românticos). Apenas cuide para não colocar uso diurno e encontros românticos, eles são opostos.
 - O perfume 'Malbec magnetic' não é para uso diurno e não é primavera/verão. Classifique como Noturno, Outono/Inverno e decida as ocasiões com base no conjunto completo de informações.
 - O perfume Karus Gold Absolu não é para uso diurno e não é primavera/verão. Classifique como NOTURNO, NÃO ESQUEÇA DE CLÁSSIFICÁ-LO COMO NOTURNO, Outono/Inverno e decida as ocasiões com base no conjunto completo de informações.
