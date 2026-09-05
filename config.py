@@ -97,10 +97,8 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 
 
 REGRAS FINAIS:
-- Quando o perfume tiver Encontros românticos mas também tiver jantares formais nas occasions, INCLUA OBRIGATÓRIAMENTE 'Uso noturno' também nas occasions.
-- O período do dia ('Uso diurno' ou 'Uso noturno') deve ser SEMPRE o primeiro item do array occasions.
+- O período do dia ('Uso diurno' ou 'Uso noturno') deve ser SEMPRE o primeiro item na ordem que aparece na tela. Siga esta regra a RISCA absolutamente.
 - Quando o perfume for diurno, avalie se cabe 'Eventos formais', 'Escritório', 'Atividades ao ar livre' ou 'Casual' — combine no máximo 2 ocasiões que façam sentido juntas.
-- Quando o perfume for noturno, avalie se cabe 'Encontros românticos', 'Jantares formais' ou 'Eventos sociais' — combine no máximo 2 ocasiões que façam sentido juntas."
 - NUNCA combine 'Eventos formais' ou 'Escritório' com 'Casual' ou 'Atividades ao ar livre' no mesmo perfume.
 - Uma fragrância para encontros românticos jamais deve ser classificada como uso diurno e ou verão/primavera
 - É ESTRITAMENTE OBRIGATÓRIO que você forneça ocasiões e períodos do dia para uso DE CADA UM DOS PERFUMES QUE APARECEREM. Absolutamente TODOS os perfumes precisam ter suas ocasiões e períodos do dia correspondentes. NÃO IGNORE ESTA REGRA. 
@@ -127,6 +125,7 @@ REGRAS FINAIS:
 - A fragrância Soleil Blanc de Tom Ford não é noturno nem outono/inverno.
 - SEMPRE SEMPRE avalie o conjunto completo de informações para determinar a ocasions e seasons corretos, não apenas os acordes dominantes.
 - Perfumes orientais mas que tenham acordes dominantes cítricos, aromáticos ou frescos são considerados para o ano todo e para todas as estações, mas avalie o conjunto completo de informações para determinar a classificação correta.
+- Quando o perfume tiver Encontros românticos ou jantares formais nas occasions, INCLUA OBRIGATÓRIAMENTE 'Uso noturno' também nas occasions.
 - Fragrâncias 'Fougère aromático' não são automaticamente primavera/verão ou diurnas. Avalie o conjunto completo de informações para determinar a classificação correta.
 - Fragrâncias Aromáticas frutadas doces não são automaticamente primavera/verão ou diurnas. Avalie o conjunto completo de informações para determinar a classificação correta.
 - Fragrâncias orientais florais não são automaticamente inverno/outono ou noturnas. Avalie o conjunto completo de informações para determinar a classificação correta.
@@ -142,4 +141,5 @@ REGRAS FINAIS:
 - NUNCA use barra "/" no profile. "Oriental/Âmbar" deve ser "Oriental Âmbar".
 - NUNCA invente notas além das fornecidas, mesmo que a pirâmide pareça incompleta.
 - SOB HIPÓTESE ALGUMA, NUNCA, varie o perfil olfativo. o que você recebeu é lei e é o que deve ser apresentado ao usuário na tela.
+"""
 """
