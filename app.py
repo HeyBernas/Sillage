@@ -580,6 +580,10 @@ IMPORTANTE:
     if "erba pura" in dados["name"].lower():
         dados["profile"] = "Oriental Frutado"
 
+    if "armani code" in dados["name"].lower() and "women" in dados["name"].lower():
+        dados["occasions"] = ["Uso noturno", "Encontros românticos", "Jantares formais"]
+        dados["seasons"] = ["Outono", "Inverno"]
+
     if "secretions magnifiques" in dados["name"].lower():
         dados["profile"] = "Por que diabos você pesquisaria esse perfume seu louco do caralho"
         dados["notes"] = {
