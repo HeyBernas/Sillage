@@ -674,7 +674,7 @@ IMPORTANTE:
 # ── UI ─────────────────────────────────────────────────────────────────────────
 
 st.markdown("""
-<div style="text-align:center; padding: 3rem 0 1.5rem 0;">
+<div style="text-align:center; padding: 6rem 0 2rem 0;">
     <div style="font-size:2.2rem; font-weight:800; color:#fff; letter-spacing:0.02em;">✦ Sillage By Bernas</div>
     <div style="font-size:0.95rem; color:#ccc; margin-top:0.4rem;">Busque por qualquer perfume para ver sua pirâmide olfativa real.</div>
 </div>
