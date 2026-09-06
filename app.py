@@ -50,7 +50,7 @@ header[data-testid="stHeader"] {
     content: "";
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.25);
+    background: rgba(0, 0, 0, 0.15);
     z-index: 0;
 }
 [data-testid="stAppViewBlockContainer"],
