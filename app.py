@@ -41,6 +41,11 @@ st.markdown(
     background-position: center;
     background-attachment: fixed;
 }
+
+header[data-testid="stHeader"] {
+    display: none !important;
+}
+
 [data-testid="stAppViewContainer"]::before {
     content: "";
     position: fixed;
