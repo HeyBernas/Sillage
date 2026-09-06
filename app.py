@@ -34,25 +34,6 @@ st.markdown(
 st.markdown(
     """
 <style>
-/* Background image */
-[data-testid="stAppViewContainer"] {
-    background-image: url("./app/static/background.png");
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-}
-[data-testid="stAppViewContainer"]::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.6);
-    z-index: 0;
-}
-[data-testid="stAppViewBlockContainer"],
-[data-testid="stVerticalBlock"] {
-    position: relative;
-    z-index: 1;
-}
 /* Layout geral */
 .stMainBlockContainer { padding-top: 0.5rem !important; max-width: 860px !important; }
 /* Card do perfume */
