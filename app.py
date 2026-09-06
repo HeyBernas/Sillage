@@ -58,17 +58,6 @@ header[data-testid="stHeader"] {
     position: relative;
     z-index: 1;
 }
-[data-testid="stTextInputRootElement"] {
-    max-width: 600px !important;
-    margin: 0 auto !important;
-}
-/* Alinha botão X com a search bar */
-div[data-testid="stColumns"] div[data-testid="stVerticalBlock"]:last-child {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    margin-top: 0.15rem !important;
-}
 /* Layout geral */
 .stMainBlockContainer { padding-top: 0.5rem !important; max-width: 860px !important; }
 /* Card do perfume */
@@ -707,7 +696,7 @@ st.markdown(f"""
 </div>
 """, unsafe_allow_html=True)
 
-col_busca, col_x = st.columns([15, 1])
+_, col_busca, col_x, _ = st.columns([2, 11, 1, 2])
 with col_busca:
     texto = st.text_input(
         "Busca",
@@ -718,12 +707,11 @@ with col_busca:
     )
 with col_x:
     if query_confirmada:
-        if st.button("×", key="btn_limpar"):
+        if st.button("✕", key="btn_limpar"):
             st.session_state["query_confirmada"] = None
             st.session_state["query_confirmada_id"] = None
             st.rerun()
-    else:
-        st.empty()
+
 
 if query_confirmada and not texto.strip():
     st.session_state["query_confirmada"] = None
