@@ -678,17 +678,18 @@ IMPORTANTE:
 
 # ── UI ─────────────────────────────────────────────────────────────────────────
 
-st.markdown("""
-<div style="text-align:center; padding: 7rem 0 2.5rem 0;">
-    <div style="font-size:2.2rem; font-weight:800; color:#fff; letter-spacing:0.02em;">✦ Sillage By Bernas</div>
-    <div style="font-size:0.95rem; color:#ccc; margin-top:0.4rem;">Busque por qualquer perfume para ver sua pirâmide olfativa real.</div>
-</div>
-""", unsafe_allow_html=True)
-
 if "query_confirmada" not in st.session_state:
     st.session_state["query_confirmada"] = None
 
 query_confirmada = st.session_state.get("query_confirmada")
+
+_padding_hero = "1rem 0 0.5rem 0" if query_confirmada else "7rem 0 2.5rem 0"
+st.markdown(f"""
+<div style="text-align:center; padding: {_padding_hero};">
+    <div style="font-size:2.2rem; font-weight:800; color:#fff; letter-spacing:0.02em;">✦ Sillage By Bernas</div>
+    <div style="font-size:0.95rem; color:#ccc; margin-top:0.4rem;">Busque por qualquer perfume para ver sua pirâmide olfativa real.</div>
+</div>
+""", unsafe_allow_html=True)
 
 col_busca, col_x = st.columns([15, 1])
 with col_busca:
