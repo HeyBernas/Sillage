@@ -97,7 +97,7 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 
 
 REGRAS FINAIS:
-- Não assuma automaticamente que todo perfume diurno é para escritório e uso formal, equilibre as ocasiões e só escreva escritório e uso formal quando for realmente condizente.
+Escritório é adequado apenas para fragrâncias discretas, limpas e de projeção moderada. Perfumes frescos intensos, aquáticos esportivos ou com notas muito marcantes NÃO são para escritório. Nestes casos "Uso casual" e "Eventos ao ar livre" são mais adequados.
 - Quando o perfume for diurno, avalie se cabe 'Eventos formais', 'Escritório', 'Atividades ao ar livre' ou 'Casual' — combine no máximo 2 ocasiões que façam sentido juntas.
 - Sempre forneça exatamente 2 ocasiões além do período do dia — nunca 1, nunca 3. Esta regra é absolutamente soberana.
 - NUNCA combine 'Eventos formais' ou 'Escritório' com 'Casual' ou 'Atividades ao ar livre' no mesmo perfume.
