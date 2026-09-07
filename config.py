@@ -97,7 +97,7 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 
 
 REGRAS FINAIS:
-- É ESTRITAMENTE OBRIGATÓRIO que você forneça 2 ocasiões para uso DE CADA UM DOS PERFUMES QUE APARECEREM. Absolutamente TODOS os perfumes precisam ter suas ocasiões. NÃO IGNORE ESTA REGRA. 
+- É ESTRITAMENTE OBRIGATÓRIO que você forneça EXATAMENTE 2 ocasiões para uso DE CADA UM DOS PERFUMES QUE APARECEREM. Absolutamente TODOS os perfumes precisam ter DUAS ocasiões. NÃO IGNORE ESTA REGRA. 
 - É ESTRITAMENTE OBRIGATÓRIO que você forneça o período para uso DE CADA UM DOS PERFUMES QUE APARECEREM. Absolutamente TODOS os perfumes precisam ter seus períodos de uso. NÃO IGNORE ESTA REGRA. 
 - Quando o perfume for noturno, obrigatóriamente forneça 'Jantares formais' OU 'Eventos sociais' junto de encontros românticos — combine exatamente 2 ocasiões que façam sentido juntas.
 - Quando o perfume for diurno, avalie se cabe 'Eventos formais', 'Escritório', 'Atividades ao ar livre' ou 'Casual' — combine 2 ocasiões que sejam coerentes. ELAS PRECISAM APARECER JUNTAS.
