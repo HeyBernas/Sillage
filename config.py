@@ -97,14 +97,12 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 
 
 REGRAS FINAIS:
-- Não force que todo perfume diurno é para eventos formais ou escritório. Caso o perfume seja diurno e casual, combine com eventos ao ar livre, uso casual, etc. Avalie o conjunto completo de informações para determinar a classificação correta.
-- Quando o perfume for noturno, avalie se cabe 'Jantares formais' ou 'Eventos sociais' junto de encontros românticos — combine exatamente 2 ocasiões que façam sentido juntas.
+- Quando o perfume for noturno, obrigatóriamente forneça 'Jantares formais' OU 'Eventos sociais' junto de encontros românticos — combine exatamente 2 ocasiões que façam sentido juntas.
+- É ESTRITAMENTE OBRIGATÓRIO que você forneça 2 ocasiões para uso DE CADA UM DOS PERFUMES QUE APARECEREM. Absolutamente TODOS os perfumes precisam ter suas ocasiões. NÃO IGNORE ESTA REGRA. 
 - Quando o perfume for diurno, avalie se cabe 'Eventos formais' junto de 'Escritório' ou 'Atividades ao ar livre' junto de 'Casual' — combine exatamente essas duas ocasiões. ELAS PRECISAM APARECER JUNTAS.
-- Sempre forneça exatamente 2 ocasiões além do período do dia — nunca 1, nunca 3. Esta regra é absolutamente soberana.
 - NUNCA combine 'Eventos formais' ou 'Escritório' com 'Casual' ou 'Atividades ao ar livre' no mesmo perfume.
 - O período do dia ('Uso diurno' ou 'Uso noturno') deve ser SEMPRE o primeiro item na ordem que aparece na tela. Siga esta regra a RISCA absolutamente.
 - Uma fragrância para encontros românticos jamais deve ser classificada como uso diurno e ou verão/primavera
-- É ESTRITAMENTE OBRIGATÓRIO que você forneça ocasiões e períodos do dia para uso DE CADA UM DOS PERFUMES QUE APARECEREM. Absolutamente TODOS os perfumes precisam ter suas ocasiões e períodos do dia correspondentes. NÃO IGNORE ESTA REGRA. 
 - É ESTRITAMENTE OBRIGATÓRIO que você forneça o melhor período do dia para uso DE CADA UM DOS PERFUMES QUE APARECEREM. Absolutamente TODOS os perfumes precisam ter o período do dia. NÃO IGNORE ESTA REGRA. NUNCA esqueça de fornecer o período do dia para uso para um perfume. TODOS PRECISAM TER.
 - O perfume 'Malbec magnetic' não é para uso diurno e não é primavera/verão. Classifique como Noturno, Outono/Inverno e decida as ocasiões com base no conjunto completo de informações.
 - Se já existe 'uso diurno' não tem necessidade de repetir 'uso diário' na lista de ocasiões. e um perfume diurno é na maioria dos casos associado ao verão e primavera, mas avalie o conjunto completo de informações para determinar a classificação correta.
