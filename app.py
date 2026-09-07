@@ -696,6 +696,8 @@ if query_confirmada:
         st.session_state["query_confirmada_id"] = None
         st.rerun()
 
+    st.markdown('<div style="padding-top: 7rem"></div>', unsafe_allow_html=True)
+
     with st.spinner("Buscando dados reais no Fragrantica..."):
         try:
             pid_selecionado = st.session_state.get("query_confirmada_id")
