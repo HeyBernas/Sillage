@@ -62,7 +62,7 @@ header[data-testid="stHeader"] {
 .stMainBlockContainer { padding-top: 0.5rem !important; max-width: 860px !important; }
 /* Card do perfume */
 .perfume-card-inner {
-    background: rgba(0, 0, 0, 0.55);
+    background: rgba(0, 0, 0, 0.75);
     border-radius: 12px;
     padding: 12px;
 }
@@ -70,8 +70,8 @@ header[data-testid="stHeader"] {
 .perfume-brand { color: #bbb; font-size: 0.82rem; margin-bottom: 0.35rem; }
 .profile-badge {
     display: inline-block;
-    background: #e8f0fe;
-    color: #1a56db;
+    background: #1a3a8f;
+    color: #c8d8ff;
     border-radius: 20px;
     padding: 1px 10px;
     font-size: 0.75rem;
@@ -80,7 +80,7 @@ header[data-testid="stHeader"] {
 /* Tags ocasião/estação */
 .occ-tag {
     display: inline-block;
-    background: #2a2a3e;
+    background: #111118;
     border-radius: 20px;
     padding: 2px 9px;
     font-size: 0.72rem;
@@ -690,13 +690,12 @@ query_confirmada = st.session_state.get("query_confirmada")
 
 # ── TELA DO PERFUME ──────────────────────────────────────────────────────────
 if query_confirmada:
-    # Botão voltar
+    # Espaço invisível equivalente ao hero da home
+    st.markdown('<div style="padding-top: 7rem; padding-bottom: 2.5rem"></div>', unsafe_allow_html=True)
     if st.button("← Voltar", key="btn_voltar"):
         st.session_state["query_confirmada"] = None
         st.session_state["query_confirmada_id"] = None
         st.rerun()
-
-    st.markdown('<div style="padding-top: 7.5rem"></div>', unsafe_allow_html=True)
 
     with st.spinner("Buscando dados reais no Fragrantica..."):
         try:
