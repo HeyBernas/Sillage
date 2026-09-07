@@ -97,10 +97,10 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 
 
 REGRAS FINAIS:
+- Quando o perfume for diurno, avalie se cabe 'Eventos formais', 'Escritório', 'Atividades ao ar livre' ou 'Casual' — combine 2 ocasiões que sejam coerentes. ELAS PRECISAM APARECER JUNTAS.
+- Quando o perfume for noturno, obrigatóriamente forneça 'Jantares formais' OU 'Eventos sociais' junto de encontros românticos — combine exatamente 2 ocasiões que façam sentido juntas.
 - É ESTRITAMENTE OBRIGATÓRIO que você forneça EXATAMENTE 2 ocasiões para uso DE CADA UM DOS PERFUMES QUE APARECEREM. Absolutamente TODOS os perfumes precisam ter DUAS ocasiões. NÃO IGNORE ESTA REGRA. 
 - É ESTRITAMENTE OBRIGATÓRIO que você forneça o período para uso DE CADA UM DOS PERFUMES QUE APARECEREM. Absolutamente TODOS os perfumes precisam ter seus períodos de uso. NÃO ESQUEÇA NUNCA DISTO.
-- Quando o perfume for noturno, obrigatóriamente forneça 'Jantares formais' OU 'Eventos sociais' junto de encontros românticos — combine exatamente 2 ocasiões que façam sentido juntas.
-- Quando o perfume for diurno, avalie se cabe 'Eventos formais', 'Escritório', 'Atividades ao ar livre' ou 'Casual' — combine 2 ocasiões que sejam coerentes. ELAS PRECISAM APARECER JUNTAS.
 - NUNCA combine 'Eventos formais' ou 'Escritório' com 'Casual' ou 'Atividades ao ar livre' no mesmo perfume.
 - É considerado erro gravíssimo forçar escritório ou eventos formais para todo perfume diurno, você deve equilibrar a classificação com base no conjunto completo de informações. Perfumes diurnos podem ser para uso casual, eventos ao ar livre, etc. Não force escritório ou eventos formais para perfumes diurnos.
 - Uma fragrância para encontros românticos jamais deve ser classificada como uso diurno e ou verão/primavera
