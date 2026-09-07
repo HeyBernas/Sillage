@@ -97,6 +97,7 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 
 
 REGRAS FINAIS:
+- Quando o perfume for noturno, avalie se cabe 'Jantares formais' ou 'Eventos sociais' junto de encontros românticos — combine exatamente 2 ocasiões que façam sentido juntas.
 - Nem todo perfume diurno é para eventos formais ou escritório, caso em que o perfume seja diurno e casual, combine com eventos ao ar livre, uso casual, etc. Avalie o conjunto completo de informações para determinar a classificação correta.
 - Quando o perfume for diurno, avalie se cabe 'Eventos formais', 'Escritório', 'Atividades ao ar livre' ou 'Casual' — combine exatamente 2 ocasiões que façam sentido juntas.
 - Sempre forneça exatamente 2 ocasiões além do período do dia — nunca 1, nunca 3. Esta regra é absolutamente soberana.
