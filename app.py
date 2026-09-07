@@ -688,62 +688,18 @@ if "query_confirmada" not in st.session_state:
 
 query_confirmada = st.session_state.get("query_confirmada")
 
-_padding_hero = "1rem 0 0.5rem 0" if query_confirmada else "7rem 0 2.5rem 0"
-st.markdown(f"""
-<div style="text-align:center; padding: {_padding_hero};">
-    <div style="font-size:2.2rem; font-weight:800; color:#fff; letter-spacing:0.02em;">✦ Sillage By Bernas</div>
-    <div style="font-size:0.95rem; color:#ccc; margin-top:0.4rem;">Busque por qualquer perfume para ver sua pirâmide olfativa real.</div>
-</div>
-""", unsafe_allow_html=True)
-
-_, col_busca, col_x, _ = st.columns([2, 11, 1, 2])
-with col_busca:
-    texto = st.text_input(
-        "Busca",
-        value=query_confirmada or "",
-        placeholder="Ex: Sauvage, Tobacco Vanille, Malbec...",
-        key="campo_busca",
-        label_visibility="collapsed",
-    )
-with col_x:
-    if query_confirmada:
-        if st.button("✕", key="btn_limpar"):
-            st.session_state["query_confirmada"] = None
-            st.session_state["query_confirmada_id"] = None
-            st.rerun()
-
-
-if query_confirmada and not texto.strip():
-    st.session_state["query_confirmada"] = None
-    st.session_state["query_confirmada_id"] = None
-    st.rerun()
-
-query = None
-
+# ── TELA DO PERFUME ──────────────────────────────────────────────────────────
 if query_confirmada:
-    query = query_confirmada
-elif texto and len(texto.strip()) >= 2:
-    sugestoes = autocomplete_algolia(texto)
-    for s in sugestoes:
-        nome = s.get("naslov", "")
-        marca = s.get("dizajner", "")
-        thumb = s.get("thumbnail", "")
-        cols = st.columns([1, 12])
-        with cols[0]:
-            if thumb:
-                st.image(thumb, width=38)
-        with cols[1]:
-            label = f"{nome}  —  {marca}" if marca else nome
-            if st.button(label, key=f"sug_{s['id']}"):
-                st.session_state["query_confirmada"] = nome
-                st.session_state["query_confirmada_id"] = s.get("id")
-                st.rerun()
+    # Botão voltar
+    if st.button("← Voltar", key="btn_voltar"):
+        st.session_state["query_confirmada"] = None
+        st.session_state["query_confirmada_id"] = None
+        st.rerun()
 
-if query:
     with st.spinner("Buscando dados reais no Fragrantica..."):
         try:
             pid_selecionado = st.session_state.get("query_confirmada_id")
-            dados = buscar_perfume(query, pid=pid_selecionado)
+            dados = buscar_perfume(query_confirmada, pid=pid_selecionado)
 
             img_url = st.session_state.get("perfume_image")
             img_tag = (
@@ -839,3 +795,39 @@ if query:
             st.markdown(card_html, unsafe_allow_html=True)
         except Exception as e:
             st.error(f"Erro ao processar: {e}")
+
+# ── TELA HOME ────────────────────────────────────────────────────────────────
+else:
+    st.markdown("""
+<div style="text-align:center; padding: 7rem 0 2.5rem 0;">
+    <div style="font-size:2.2rem; font-weight:800; color:#fff; letter-spacing:0.02em;">✦ Sillage By Bernas</div>
+    <div style="font-size:0.95rem; color:#ccc; margin-top:0.4rem;">Busque por qualquer perfume para ver sua pirâmide olfativa real.</div>
+</div>
+""", unsafe_allow_html=True)
+
+    _, col_busca, _ = st.columns([2, 12, 2])
+    with col_busca:
+        texto = st.text_input(
+            "Busca",
+            value="",
+            placeholder="Ex: Sauvage, Tobacco Vanille, Malbec...",
+            key="campo_busca",
+            label_visibility="collapsed",
+        )
+
+    if texto and len(texto.strip()) >= 2:
+        sugestoes = autocomplete_algolia(texto)
+        for s in sugestoes:
+            nome = s.get("naslov", "")
+            marca = s.get("dizajner", "")
+            thumb = s.get("thumbnail", "")
+            cols = st.columns([1, 12])
+            with cols[0]:
+                if thumb:
+                    st.image(thumb, width=38)
+            with cols[1]:
+                label = f"{nome}  —  {marca}" if marca else nome
+                if st.button(label, key=f"sug_{s['id']}"):
+                    st.session_state["query_confirmada"] = nome
+                    st.session_state["query_confirmada_id"] = s.get("id")
+                    st.rerun()
