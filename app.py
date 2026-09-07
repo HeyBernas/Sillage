@@ -696,7 +696,7 @@ if query_confirmada:
         st.session_state["query_confirmada_id"] = None
         st.rerun()
 
-    st.markdown('<div style="padding-top: 7rem"></div>', unsafe_allow_html=True)
+    st.markdown('<div style="padding-top: 7.5rem"></div>', unsafe_allow_html=True)
 
     with st.spinner("Buscando dados reais no Fragrantica..."):
         try:
