@@ -586,7 +586,6 @@ IMPORTANTE:
     )
 
     dados = extract_json(response.choices[0].message.content)
-    st.caption(f"DEBUG occasions: {dados.get('occasions', [])}")  # <- aqui
     dados = corrigir_nome(dados, nome)
     marca_scraper = (perfume_oficial or {}).get("brand")
     dados = corrigir_marca_e_nome(dados, marca_scraper)
