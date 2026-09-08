@@ -97,6 +97,7 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 
 
 REGRAS FINAIS:
+- O período do dia ('Uso diurno' ou 'Uso noturno') deve ser SEMPRE o PRIMEIRO item do array occasions. NUNCA omita o período do dia.
 - É ESTRITAMENTE OBRIGATÓRIO que você forneça o melhor período do dia para uso DE CADA UM DOS PERFUMES QUE APARECEREM. Absolutamente TODOS os perfumes precisam ter o período do dia. NÃO IGNORE ESTA REGRA. NUNCA esqueça de fornecer o período do dia para uso para um perfume. TODOS PRECISAM TER.
 - Quando o perfume for diurno, avalie se cabe 'Eventos formais', 'Escritório', 'Atividades ao ar livre' ou 'Casual' — combine 2 ocasiões que sejam coerentes. ELAS PRECISAM APARECER JUNTAS.
 - Quando o perfume for noturno, obrigatóriamente forneça 'Jantares formais' OU 'Eventos sociais' junto de encontros românticos — combine exatamente 2 ocasiões que façam sentido juntas.
