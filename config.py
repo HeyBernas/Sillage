@@ -98,6 +98,7 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 
 
 REGRAS FINAIS:
+- O perfume "Dior sauvage" especificamente o de 2015, é para uso diurno e primavera/verão. Classifique como "Uso casual" e "Atividades ao ar livre" como ocasiões.
 - Não force que todo perfume diurno é para eventos formais ou escritório. Caso o perfume seja diurno e casual, combine com eventos ao ar livre, uso casual, etc. Avalie o conjunto completo de informações para determinar a classificação correta.
 - Toda fragrância que for para escritório, e for para primavera e verão, deve ser classificada como Uso diurno. 
 - Quando o perfume for noturno, avalie se cabe 'Jantares formais' ou 'Eventos sociais' junto de encontros românticos — combine exatamente 2 ocasiões que façam sentido juntas.
