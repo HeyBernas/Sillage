@@ -97,6 +97,7 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 
 
 REGRAS FINAIS:
+- REGRA DE OURO - EQUILÍBRIO OBRIGATÓRIO: Perfumes diurnos CASUAIS → OBRIGATORIAMENTE "Uso casual" + "Atividades ao ar livre". Perfumes diurnos FORMAIS → OBRIGATORIAMENTE "Escritório" + "Reuniões de negócios". SER DIURNO NÃO IMPLICA SER FORMAL. Avalie o DNA do perfume (fresco/leve = casual; complexo/sofisticado = formal) e classifique conforme seu caráter. NUNCA coloque ocasião formal em perfumes casuais apenas porque são diurnos.
 - NUNCA combine 'Eventos formais' ou 'Escritório' com 'Casual' ou 'Atividades ao ar livre' no mesmo perfume.
 - Quando o perfume for noturno, avalie se cabe 'Jantares formais' ou 'Eventos sociais' junto de encontros românticos — combine exatamente 2 ocasiões que façam sentido juntas.
 - Quando o perfume for diurno, avalie se cabe 'Eventos formais' junto de 'Escritório' ou 'Atividades ao ar livre' junto de 'Casual' — combine exatamente essas duas ocasiões. ELAS PRECISAM APARECER JUNTAS.
