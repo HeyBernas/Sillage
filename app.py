@@ -811,7 +811,7 @@ else:
     with col_busca:
         texto = st.text_input(
             "Busca",
-            value="",
+            value=st.session_state.get("ultimo_nome", ""),
             placeholder="Ex: Sauvage, Tobacco Vanille, Malbec...",
             key="campo_busca",
             label_visibility="collapsed",
@@ -832,6 +832,7 @@ else:
                 if st.button(label, key=f"sug_{s['id']}"):
                     st.session_state["query_confirmada"] = nome
                     st.session_state["query_confirmada_id"] = s.get("id")
+                    st.session_state["ultimo_nome"] = nome
                     st.rerun()
         st.markdown('<div style="min-height: 280px"></div>', unsafe_allow_html=True)
     else:
