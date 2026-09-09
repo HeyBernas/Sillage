@@ -700,6 +700,7 @@ if query_confirmada:
 
     with st.spinner("Buscando dados reais no Fragrantica..."):
         try:
+            st.session_state["loading"] = False
             pid_selecionado = st.session_state.get("query_confirmada_id")
             dados = buscar_perfume(query_confirmada, pid=pid_selecionado)
 
@@ -817,7 +818,7 @@ else:
             label_visibility="collapsed",
         )
 
-    if texto and len(texto.strip()) >= 2 and not st.session_state.get("query_confirmada"):
+    if texto and len(texto.strip()) >= 2 and not st.session_state.get("query_confirmada") and not st.session_state.get("loading"):
         sugestoes = autocomplete_algolia(texto)
         for s in sugestoes:
             nome = s.get("naslov", "")
@@ -833,6 +834,7 @@ else:
                     st.session_state["query_confirmada"] = nome
                     st.session_state["query_confirmada_id"] = s.get("id")
                     st.session_state["ultimo_nome"] = nome
+                    st.session_state["loading"] = True
                     st.rerun()
         st.markdown('<div style="min-height: 280px"></div>', unsafe_allow_html=True)
     else:
