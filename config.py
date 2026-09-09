@@ -97,9 +97,10 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 
 
 REGRAS FINAIS:
-- REGRA IMPRESCINDÍVEL: Nem todo perfume diurno para primavera e verão é para uso formal ou escritório. Avalie o conjunto completo de informações para determinar a classificação correta. Ignorar esta regra é considerado penalidade gravíssima, não classifique como eventos formais e escritório sem evidência.
+- REGRA IMPRESCINDÍVEL E SOBERANA, NÃO IGNORE ISTO: Nem todo perfume diurno para primavera e verão é para uso formal ou escritório. Avalie o conjunto completo de informações para determinar a classificação correta. Ignorar esta regra é considerado penalidade gravíssima, não classifique como eventos formais e escritório sem evidência.
 - Quando o perfume for diurno, avalie se cabe 'Eventos formais' junto de 'Escritório' ou 'Atividades ao ar livre' junto de 'Uso casual' — combine exatamente essas duas ocasiões. ELAS PRECISAM APARECER JUNTAS.
 - NUNCA combine 'Eventos formais' ou 'Escritório' com 'Casual' ou 'Atividades ao ar livre' no mesmo perfume.
+- A fragrância Soleil Blanc de Tom Ford não é noturno nem outono/inverno.
 - Quando o perfume for noturno, avalie se cabe 'Jantares formais' ou 'Eventos sociais' junto de encontros românticos — combine exatamente 2 ocasiões que façam sentido juntas.
 - Sempre forneça exatamente 2 ocasiões além do período do dia — nunca 1, nunca 3. Esta regra é absolutamente soberana.
 - REGRA IMPRESCINDÍVEL: O período do dia ('Uso diurno' ou 'Uso noturno') deve ser SEMPRE o primeiro item na ordem que aparece na tela. Siga esta regra a RISCA absolutamente.
@@ -124,7 +125,6 @@ REGRAS FINAIS:
 - o perfume versace eros é um perfume baladeiro, para festas e baladas, e encontros românticos. Classifique como Noturno, Outono/Inverno e Encontros românticos.
 - Não conclua imediatamente que uma fragrância chipre amadeirada é outono/inverno, ela pode ser, mas não faça essa conclusão de imediato. Avalie o conjunto completo de informações para determinar a classificação correta.
 - Não misture estações e ocasiões que são contraditórias. Por exemplo, não classifique um perfume como verão e outono ao mesmo tempo, ou diurno e noturno ao mesmo tempo.
-- A fragrância Soleil Blanc de Tom Ford não é noturno nem outono/inverno.
 - SEMPRE SEMPRE avalie o conjunto completo de informações para determinar a ocasions e seasons corretos, não apenas os acordes dominantes.
 - Perfumes orientais mas que tenham acordes dominantes cítricos, aromáticos ou frescos são considerados para o ano todo e para todas as estações, mas avalie o conjunto completo de informações para determinar a classificação correta.
 - Quando o perfume tiver Encontros românticos ou jantares formais nas occasions, INCLUA OBRIGATÓRIAMENTE 'Uso noturno' também nas occasions.
