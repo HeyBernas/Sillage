@@ -833,3 +833,6 @@ else:
                     st.session_state["query_confirmada"] = nome
                     st.session_state["query_confirmada_id"] = s.get("id")
                     st.rerun()
+        st.markdown('<div style="min-height: 280px"></div>', unsafe_allow_html=True)
+    else:
+        st.markdown('<div style="min-height: 280px"></div>', unsafe_allow_html=True)
