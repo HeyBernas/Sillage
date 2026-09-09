@@ -817,7 +817,7 @@ else:
             label_visibility="collapsed",
         )
 
-    if texto and len(texto.strip()) >= 2:
+    if texto and len(texto.strip()) >= 2 and not st.session_state.get("query_confirmada"):
         sugestoes = autocomplete_algolia(texto)
         for s in sugestoes:
             nome = s.get("naslov", "")
