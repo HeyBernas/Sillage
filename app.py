@@ -700,9 +700,9 @@ if query_confirmada:
 
     with st.spinner("Buscando dados reais no Fragrantica..."):
         try:
-            st.session_state["loading"] = False
             pid_selecionado = st.session_state.get("query_confirmada_id")
             dados = buscar_perfume(query_confirmada, pid=pid_selecionado)
+            st.session_state["loading"] = False
 
             img_url = st.session_state.get("perfume_image")
             img_tag = (
