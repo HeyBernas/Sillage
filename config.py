@@ -97,7 +97,7 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 
 
 REGRAS FINAIS:
-- REGRA IMPRESCINDÍVEL, CRUCIAL, VITAL E SOBERANA, NÃO IGNORE ISTO: Nem todo perfume diurno para primavera e verão é para uso formal ou escritório. Avalie o conjunto completo de informações para determinar a classificação correta. Ignorar esta regra é considerado penalidade gravíssima, não classifique como eventos formais e escritório SEM TER NENHUMA EVIDÊNCIA A ISSO. PODEM TER FRAGRÂNCIAS DE USO CASUAL E PARA ATIVIDADES AO AR LIVRE. Avalie com ATENÇÃO REDOBRADA
+- REGRA DE BLOQUEIO PARA PERFUMES DIURNOS CASUAIS: Nunca transforme um perfume diurno, fresco, versátil ou adequado para uso diário em perfume de escritório ou de eventos formais apenas porque ele é bem avaliado, elegante, refinado, masculino, limpo, sofisticado, popular ou pode ser usado durante o trabalho. Essas características NÃO são evidência suficiente de formalidade, E NÃO devem receber 'Escritório' nem 'Eventos formais' por padrão.
 - Quando o perfume for diurno, avalie se cabe 'Eventos formais' junto de 'Escritório' ou 'Atividades ao ar livre' junto de 'Uso casual' — combine exatamente essas duas ocasiões. ELAS PRECISAM APARECER JUNTAS.
 - NUNCA combine 'Eventos formais' ou 'Escritório' com 'Casual' ou 'Atividades ao ar livre' no mesmo perfume.
 - A fragrância Soleil Blanc de Tom Ford não é noturno nem outono/inverno.
