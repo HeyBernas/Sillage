@@ -97,7 +97,6 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 
 
 REGRAS FINAIS:
-- O perfume Bvlgari Man Glacial Essence de bvlgari não é para uso formal ou escritório, mesmo sendo diurno. Classifique como Uso casual e Atividades ao ar livre.
 - REGRA IMPRESCINDÍVEL: Nem todo perfume diurno para primavera e verão é para uso formal ou escritório. Avalie o conjunto completo de informações para determinar a classificação correta. Ignorar esta regra é considerado penalidade gravíssima, não classifique como eventos formais e escritório SEM TER NENHUMA EVIDÊNCIA A ISSO. PODEM TER FRAGRÂNCIAS DE USO CASUAL E PARA ATIVIDADES AO AR LIVRE. Avalie com ATENÇÃO REDOBRADA
 - Quando o perfume for diurno, avalie se cabe 'Eventos formais' junto de 'Escritório' ou 'Atividades ao ar livre' junto de 'Uso casual' — combine exatamente essas duas ocasiões. ELAS PRECISAM APARECER JUNTAS.
 - NUNCA combine 'Eventos formais' ou 'Escritório' com 'Casual' ou 'Atividades ao ar livre' no mesmo perfume.
