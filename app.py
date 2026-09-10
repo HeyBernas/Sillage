@@ -696,14 +696,12 @@ if query_confirmada:
     if st.button("← Voltar", key="btn_voltar"):
         st.session_state["query_confirmada"] = None
         st.session_state["query_confirmada_id"] = None
-        st.session_state["loading"] = False
         st.rerun()
 
     with st.spinner("Buscando dados reais no Fragrantica..."):
         try:
             pid_selecionado = st.session_state.get("query_confirmada_id")
             dados = buscar_perfume(query_confirmada, pid=pid_selecionado)
-            st.session_state["loading"] = False
 
             img_url = st.session_state.get("perfume_image")
             img_tag = (
@@ -813,13 +811,13 @@ else:
     with col_busca:
         texto = st.text_input(
             "Busca",
-            value=st.session_state.get("ultimo_nome", ""),
+            value="",
             placeholder="Ex: Sauvage, Tobacco Vanille, Malbec...",
             key="campo_busca",
             label_visibility="collapsed",
         )
 
-    if texto and len(texto.strip()) >= 2 and not st.session_state.get("query_confirmada") and not st.session_state.get("loading"):
+    if texto and len(texto.strip()) >= 2 and not st.session_state.get("query_confirmada"):
         sugestoes = autocomplete_algolia(texto)
         for s in sugestoes:
             nome = s.get("naslov", "")
@@ -834,8 +832,6 @@ else:
                 if st.button(label, key=f"sug_{s['id']}"):
                     st.session_state["query_confirmada"] = nome
                     st.session_state["query_confirmada_id"] = s.get("id")
-                    st.session_state["ultimo_nome"] = nome
-                    st.session_state["loading"] = True
                     st.rerun()
         st.markdown('<div style="min-height: 280px"></div>', unsafe_allow_html=True)
     else:
