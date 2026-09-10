@@ -799,7 +799,7 @@ if query_confirmada:
             st.error(f"Erro ao processar: {e}")
 
 # ── TELA HOME ────────────────────────────────────────────────────────────────
-else:
+elif not st.session_state.get("loading"):
     st.markdown("""
 <div style="text-align:center; padding: 7rem 0 2.5rem 0;">
     <div style="font-size:2.2rem; font-weight:800; color:#fff; letter-spacing:0.02em;">✦ Sillage By Bernas</div>
