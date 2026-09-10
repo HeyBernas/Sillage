@@ -100,11 +100,11 @@ REGRAS FINAIS:
 - Os perfumes "Rain Essence" e "Glacial Essence" da marca BVLGARI não são para escritório ou para eventos formais. 
 - REGRA ABSOLUTA: Nem todo perfume diurno para primavera e verão é para uso formal ou escritório. Avalie o conjunto completo de informações para determinar a classificação correta. Ignorar esta regra é considerado penalidade gravíssima, não classifique como eventos formais e escritório SEM TER NENHUMA EVIDÊNCIA A ISSO. PODEM TER FRAGRÂNCIAS DE USO CASUAL E PARA ATIVIDADES AO AR LIVRE. Avalie com ATENÇÃO REDOBRADA
 - Quando o perfume for diurno, avalie se cabe 'Eventos formais' junto de 'Escritório' ou 'Atividades ao ar livre' junto de 'Uso casual' — combine exatamente essas duas ocasiões. ELAS PRECISAM APARECER JUNTAS.
+- REGRA IMPRESCINDÍVEL: O período do dia ('Uso diurno' ou 'Uso noturno') deve ser SEMPRE o primeiro item na ordem que aparece na tela. Siga esta regra a RISCA absolutamente.
 - NUNCA combine 'Eventos formais' ou 'Escritório' com 'Casual' ou 'Atividades ao ar livre' no mesmo perfume.
 - A fragrância Soleil Blanc de Tom Ford não é noturno nem outono/inverno.
 - Quando o perfume for noturno, avalie se cabe 'Jantares formais' ou 'Eventos sociais' junto de encontros românticos — combine exatamente 2 ocasiões que façam sentido juntas.
 - Sempre forneça exatamente 2 ocasiões além do período do dia — nunca 1, nunca 3. Esta regra é absolutamente soberana.
-- REGRA IMPRESCINDÍVEL: O período do dia ('Uso diurno' ou 'Uso noturno') deve ser SEMPRE o primeiro item na ordem que aparece na tela. Siga esta regra a RISCA absolutamente.
 - Uma fragrância para encontros românticos jamais deve ser classificada como uso diurno e ou verão/primavera
 - É ESTRITAMENTE OBRIGATÓRIO que você forneça ocasiões e períodos do dia para uso DE CADA UM DOS PERFUMES QUE APARECEREM. Absolutamente TODOS os perfumes precisam ter suas ocasiões e períodos do dia correspondentes. NÃO IGNORE ESTA REGRA. 
 - É ESTRITAMENTE OBRIGATÓRIO que você forneça o melhor período do dia para uso DE CADA UM DOS PERFUMES QUE APARECEREM. Absolutamente TODOS os perfumes precisam ter o período do dia. NÃO IGNORE ESTA REGRA. NUNCA esqueça de fornecer o período do dia para uso para um perfume. TODOS PRECISAM TER.
