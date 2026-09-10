@@ -694,6 +694,7 @@ if query_confirmada:
     # Espaço invisível equivalente ao hero da home
     st.markdown('<div style="padding-top: 2.7rem; padding-bottom: 2.5rem"></div>', unsafe_allow_html=True)
     if st.button("← Voltar", key="btn_voltar"):
+        st.session_state["ultimo_nome"] = query_confirmada
         st.session_state["query_confirmada"] = None
         st.session_state["query_confirmada_id"] = None
         st.rerun()
@@ -811,7 +812,7 @@ elif not st.session_state.get("loading"):
     with col_busca:
         texto = st.text_input(
             "Busca",
-            value="",
+            value=st.session_state.get("ultimo_nome", ""),
             placeholder="Ex: Sauvage, Tobacco Vanille, Malbec...",
             key="campo_busca",
             label_visibility="collapsed",
