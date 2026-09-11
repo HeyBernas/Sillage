@@ -700,13 +700,14 @@ if query_confirmada:
         st.session_state["query_confirmada_id"] = None
         st.rerun()
 
-    # Caixa invisível abaixo do botão para segurar a altura da página durante o loading
-    st.markdown('<div style="min-height: 400px"></div>', unsafe_allow_html=True)
+    spacer = st.empty()
+    spacer.markdown('<div style="min-height: 400px"></div>', unsafe_allow_html=True)
 
     with st.spinner("Buscando dados reais no Fragrantica..."):
         try:
             pid_selecionado = st.session_state.get("query_confirmada_id")
             dados = buscar_perfume(query_confirmada, pid=pid_selecionado)
+            spacer.empty()
 
             img_url = st.session_state.get("perfume_image")
             img_tag = (
