@@ -87,6 +87,10 @@ header[data-testid="stHeader"] {
     margin: 2px;
     color: #ccc;
 }
+
+[data-testid="stSpinner"] {
+    display: none !important;
+}
 /* Pirâmide de notas */
 .notes-inline {
     margin-top: 0.4rem;
