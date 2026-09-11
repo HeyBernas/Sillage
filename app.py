@@ -175,14 +175,7 @@ div[data-testid="stColumns"]:has(div[data-testid="stTextInput"]) > div[data-test
         font-size: 0.68rem !important;
     }
 }
-/* Tira o spinner do fluxo do layout para não deslocar o conteúdo */
-[data-testid="stSpinner"] {
-    position: fixed !important;
-    top: -9999px !important;
-    left: -9999px !important;
-    visibility: hidden !important;
-    pointer-events: none !important;
-}
+
 </style>
 """,
     unsafe_allow_html=True,
@@ -699,7 +692,7 @@ query_confirmada = st.session_state.get("query_confirmada")
 
 # ── TELA DO PERFUME ──────────────────────────────────────────────────────────
 if query_confirmada:
-    st.markdown('<div style="padding-top: 7rem"></div>', unsafe_allow_html=True)
+    st.markdown('<div style="padding-top: 6.8rem"></div>', unsafe_allow_html=True)
     if st.button("← Voltar", key="btn_voltar"):
         st.session_state["ultimo_nome"] = query_confirmada
         st.session_state["query_confirmada"] = None
