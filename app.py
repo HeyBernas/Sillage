@@ -691,13 +691,17 @@ query_confirmada = st.session_state.get("query_confirmada")
 
 # ── TELA DO PERFUME ──────────────────────────────────────────────────────────
 if query_confirmada:
-    # Espaço invisível equivalente ao hero da home
-    st.markdown('<div style="padding-top: 2.7rem; padding-bottom: 2.5rem"></div>', unsafe_allow_html=True)
+    # Padding fixo no topo — ocupa o mesmo espaço do hero da home para a página não subir
+    st.markdown('<div style="padding-top: 9.5rem"></div>', unsafe_allow_html=True)
+
     if st.button("← Voltar", key="btn_voltar"):
         st.session_state["ultimo_nome"] = query_confirmada
         st.session_state["query_confirmada"] = None
         st.session_state["query_confirmada_id"] = None
         st.rerun()
+
+    # Caixa invisível abaixo do botão para segurar a altura da página durante o loading
+    st.markdown('<div style="min-height: 400px"></div>', unsafe_allow_html=True)
 
     with st.spinner("Buscando dados reais no Fragrantica..."):
         try:
@@ -818,7 +822,7 @@ elif not st.session_state.get("loading"):
             label_visibility="collapsed",
         )
 
-    if texto and len(texto.strip()) >= 2 and not st.session_state.get("query_confirmada"):
+    if texto and len(texto.strip()) >= 2:
         sugestoes = autocomplete_algolia(texto)
         for s in sugestoes:
             nome = s.get("naslov", "")
