@@ -144,4 +144,8 @@ REGRAS FINAIS:
 - NUNCA use barra "/" no profile. "Oriental/Âmbar" deve ser "Oriental Âmbar".
 - NUNCA invente notas além das fornecidas, mesmo que a pirâmide pareça incompleta.
 - SOB HIPÓTESE ALGUMA, NUNCA, varie o perfil olfativo. o que você recebeu é lei e é o que deve ser apresentado ao usuário na tela.
+
+
+
+- REGRA DE DESEMPATE — ESCOLHA O CONTEXTO MAIS CARACTERÍSTICO: Quando houver qualquer dúvida entre Escritório + Eventos formais e Uso casual + Atividades ao ar livre, NÃO tente encontrar uma regra olfativa específica que determine a resposta. Compare as duas possibilidades e escolha aquela em que o perfume pareceria mais natural e característico quando usado naquele contexto, considerando o perfume inteiro. Pergunte mentalmente: “Se eu tivesse que escolher apenas UM contexto para representar este perfume, onde ele parece mais pertencer?”. A classificação deve representar o uso mais característico da fragrância, e não todos os contextos nos quais ela tecnicamente poderia funcionar. Não altere essa decisão apenas porque o perfume possui características que também permitem o outro contexto.
 """
