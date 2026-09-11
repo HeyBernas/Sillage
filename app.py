@@ -691,6 +691,8 @@ query_confirmada = st.session_state.get("query_confirmada")
 
 # ── TELA DO PERFUME ──────────────────────────────────────────────────────────
 if query_confirmada:
+    # Espaço invisível equivalente ao hero da home
+    st.markdown('<div style="padding-top: 2.7rem; padding-bottom: 2.5rem"></div>', unsafe_allow_html=True)
     if st.button("← Voltar", key="btn_voltar"):
         st.session_state["ultimo_nome"] = query_confirmada
         st.session_state["query_confirmada"] = None
@@ -816,7 +818,7 @@ elif not st.session_state.get("loading"):
             label_visibility="collapsed",
         )
 
-    if texto and len(texto.strip()) >= 2:
+    if texto and len(texto.strip()) >= 2 and not st.session_state.get("query_confirmada"):
         sugestoes = autocomplete_algolia(texto)
         for s in sugestoes:
             nome = s.get("naslov", "")
