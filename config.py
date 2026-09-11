@@ -103,6 +103,7 @@ REGRAS FINAIS:
 - REGRA IMPRESCINDÍVEL: O período do dia ('Uso diurno' ou 'Uso noturno') deve ser SEMPRE o primeiro item na ordem que aparece na tela. Siga esta regra a RISCA absolutamente.
 - NUNCA combine 'Eventos formais' ou 'Escritório' com 'Casual' ou 'Atividades ao ar livre' no mesmo perfume.
 - A fragrância Soleil Blanc de Tom Ford não é noturno nem outono/inverno.
+- REGRA DE DESEMPATE — ESCOLHA O CONTEXTO MAIS CARACTERÍSTICO: Quando houver qualquer dúvida entre Escritório + Eventos formais e Uso casual + Atividades ao ar livre, NÃO tente encontrar uma regra olfativa específica que determine a resposta. Compare as duas possibilidades e escolha aquela em que o perfume pareceria mais natural e característico quando usado naquele contexto, considerando o perfume inteiro. Pergunte mentalmente: “Se eu tivesse que escolher apenas UM contexto para representar este perfume, onde ele parece mais pertencer?”. A classificação deve representar o uso mais característico da fragrância, e não todos os contextos nos quais ela tecnicamente poderia funcionar. Não altere essa decisão apenas porque o perfume possui características que também permitem o outro contexto.
 - Quando o perfume for noturno, avalie se cabe 'Jantares formais' ou 'Eventos sociais' junto de encontros românticos — combine exatamente 2 ocasiões que façam sentido juntas.
 - Sempre forneça exatamente 2 ocasiões além do período do dia — nunca 1, nunca 3. Esta regra é absolutamente soberana.
 - Uma fragrância para encontros românticos jamais deve ser classificada como uso diurno e ou verão/primavera
@@ -144,8 +145,4 @@ REGRAS FINAIS:
 - NUNCA use barra "/" no profile. "Oriental/Âmbar" deve ser "Oriental Âmbar".
 - NUNCA invente notas além das fornecidas, mesmo que a pirâmide pareça incompleta.
 - SOB HIPÓTESE ALGUMA, NUNCA, varie o perfil olfativo. o que você recebeu é lei e é o que deve ser apresentado ao usuário na tela.
-
-
-
-- REGRA DE DESEMPATE — ESCOLHA O CONTEXTO MAIS CARACTERÍSTICO: Quando houver qualquer dúvida entre Escritório + Eventos formais e Uso casual + Atividades ao ar livre, NÃO tente encontrar uma regra olfativa específica que determine a resposta. Compare as duas possibilidades e escolha aquela em que o perfume pareceria mais natural e característico quando usado naquele contexto, considerando o perfume inteiro. Pergunte mentalmente: “Se eu tivesse que escolher apenas UM contexto para representar este perfume, onde ele parece mais pertencer?”. A classificação deve representar o uso mais característico da fragrância, e não todos os contextos nos quais ela tecnicamente poderia funcionar. Não altere essa decisão apenas porque o perfume possui características que também permitem o outro contexto.
 """
