@@ -1,6 +1,6 @@
 import json
 import os
-import re
+import re      
 from bs4 import BeautifulSoup
 from PIL import Image
 from groq import Groq
