@@ -87,10 +87,6 @@ header[data-testid="stHeader"] {
     margin: 2px;
     color: #ccc;
 }
-
-[data-testid="stSpinner"] {
-    display: none !important;
-}
 /* Pirâmide de notas */
 .notes-inline {
     margin-top: 0.4rem;
@@ -178,6 +174,14 @@ div[data-testid="stColumns"]:has(div[data-testid="stTextInput"]) > div[data-test
     .occ-tag {
         font-size: 0.68rem !important;
     }
+}
+/* Tira o spinner do fluxo do layout para não deslocar o conteúdo */
+[data-testid="stSpinner"] {
+    position: fixed !important;
+    top: -9999px !important;
+    left: -9999px !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
 }
 </style>
 """,
@@ -695,8 +699,6 @@ query_confirmada = st.session_state.get("query_confirmada")
 
 # ── TELA DO PERFUME ──────────────────────────────────────────────────────────
 if query_confirmada:
-    # Espaço invisível equivalente ao hero da home
-    st.markdown('<div style="padding-top: 2.7rem; padding-bottom: 2.5rem"></div>', unsafe_allow_html=True)
     if st.button("← Voltar", key="btn_voltar"):
         st.session_state["ultimo_nome"] = query_confirmada
         st.session_state["query_confirmada"] = None
@@ -822,7 +824,7 @@ elif not st.session_state.get("loading"):
             label_visibility="collapsed",
         )
 
-    if texto and len(texto.strip()) >= 2 and not st.session_state.get("query_confirmada"):
+    if texto and len(texto.strip()) >= 2:
         sugestoes = autocomplete_algolia(texto)
         for s in sugestoes:
             nome = s.get("naslov", "")
