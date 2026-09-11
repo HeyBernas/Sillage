@@ -691,23 +691,16 @@ query_confirmada = st.session_state.get("query_confirmada")
 
 # ── TELA DO PERFUME ──────────────────────────────────────────────────────────
 if query_confirmada:
-    # Padding fixo no topo — ocupa o mesmo espaço do hero da home para a página não subir
-    st.markdown('<div style="padding-top: 9.5rem"></div>', unsafe_allow_html=True)
-
     if st.button("← Voltar", key="btn_voltar"):
         st.session_state["ultimo_nome"] = query_confirmada
         st.session_state["query_confirmada"] = None
         st.session_state["query_confirmada_id"] = None
         st.rerun()
 
-    spacer = st.empty()
-    spacer.markdown('<div style="min-height: 400px"></div>', unsafe_allow_html=True)
-
     with st.spinner("Buscando dados reais no Fragrantica..."):
         try:
             pid_selecionado = st.session_state.get("query_confirmada_id")
             dados = buscar_perfume(query_confirmada, pid=pid_selecionado)
-            spacer.empty()
 
             img_url = st.session_state.get("perfume_image")
             img_tag = (
