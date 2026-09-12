@@ -146,7 +146,7 @@ div[data-testid="stColumns"]:has(div[data-testid="stTextInput"]) > div[data-test
     background: transparent !important;
 }
 .perfume-padding {
-    padding-top: 1rem;
+    padding-top: 1.7rem;
     padding-bottom: 2.5rem;
 }
 /* ── Responsivo mobile ── */
@@ -155,10 +155,8 @@ div[data-testid="stColumns"]:has(div[data-testid="stTextInput"]) > div[data-test
         padding-top: 0.3rem !important;
         padding-bottom: 0.5rem;
     }
-
-    
     .stMainBlockContainer {
-        padding-top: 0rem !important;
+        padding-top: 0.4rem !important;
         padding-right: 0.5rem !important;
         padding-bottom: 1rem !important;
         padding-left: 0.5rem !important;
@@ -166,12 +164,9 @@ div[data-testid="stColumns"]:has(div[data-testid="stTextInput"]) > div[data-test
     .perfume-card-inner {
         flex-direction: column !important;
         align-items: center !important;
-        margin-top: 0rem !important;
-        padding-bottom: 3rem !important;
-
     }
     .perfume-card-inner img {
-        width: 140px !important;
+        width: 120px !important;
         margin-bottom: 0.8rem !important;
     }
     .notes-inline {
