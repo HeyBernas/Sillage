@@ -158,7 +158,7 @@ div[data-testid="stColumns"]:has(div[data-testid="stTextInput"]) > div[data-test
         align-items: center !important;
     }
     .perfume-card-inner img {
-        width: 100px !important;
+        width: 120px !important;
         margin-bottom: 0.8rem !important;
     }
     .notes-inline {
