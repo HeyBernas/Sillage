@@ -692,7 +692,7 @@ query_confirmada = st.session_state.get("query_confirmada")
 
 # ── TELA DO PERFUME ──────────────────────────────────────────────────────────
 if query_confirmada:
-    st.markdown('<div style="padding-top: clamp(0.5rem, 1.9vw, 6rem)"></div>', unsafe_allow_html=True)
+    st.markdown('<div style="padding-top: clamp(0.3rem, 1.3vw, 6rem)"></div>', unsafe_allow_html=True)
     if st.button("← Voltar", key="btn_voltar"):
         st.session_state["query_confirmada"] = None
         st.session_state["query_confirmada_id"] = None
