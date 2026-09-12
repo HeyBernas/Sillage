@@ -156,7 +156,7 @@ div[data-testid="stColumns"]:has(div[data-testid="stTextInput"]) > div[data-test
         padding-bottom: 0.5rem;
     }
     .stMainBlockContainer {
-        padding-top: 0.4rem !important;
+        padding-top: 0rem !important;
         padding-right: 0.5rem !important;
         padding-bottom: 1rem !important;
         padding-left: 0.5rem !important;
