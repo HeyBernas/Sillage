@@ -146,7 +146,7 @@ div[data-testid="stColumns"]:has(div[data-testid="stTextInput"]) > div[data-test
     background: transparent !important;
 }
 .perfume-padding {
-    padding-top: 2.2rem;
+    padding-top: 2.7rem;
     padding-bottom: 2.5rem;
 }
 /* ── Responsivo mobile ── */
