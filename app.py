@@ -146,7 +146,7 @@ div[data-testid="stColumns"]:has(div[data-testid="stTextInput"]) > div[data-test
     background: transparent !important;
 }
 .perfume-padding {
-    padding-top: 0rem;
+    padding-top: 2.2rem;
     padding-bottom: 2.5rem;
 }
 /* ── Responsivo mobile ── */
@@ -318,7 +318,7 @@ def corrigir_marca_e_nome(dados: dict, marca_scraper: str | None = None) -> dict
 
 def corrigir_nome(dados: dict, nome_busca: str) -> dict:
     nome = dados.get("name", "").strip()
-    lixos = ["for men", "and men", "and women"]
+    lixos = ["for men", "and men", "and women", "pour homme", "pour femme"]
     changed = True
     while changed:
         changed = False
