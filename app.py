@@ -156,6 +156,11 @@ div[data-testid="stColumns"]:has(div[data-testid="stTextInput"]) > div[data-test
     }
 }
 
+    div.stButton > button {
+        transform: translateY(-3rem);
+    }
+}
+
     .stMainBlockContainer {
         padding-top: 0.4rem !important;
         padding-right: 0.5rem !important;
