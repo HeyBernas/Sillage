@@ -152,7 +152,7 @@ div[data-testid="stColumns"]:has(div[data-testid="stTextInput"]) > div[data-test
 /* ── Responsivo mobile ── */
 @media (max-width: 640px) {
     .perfume-card-inner {
-        transform: translateY(1rem);
+        transform: translateY(-5rem);
     }
 }
 
