@@ -152,7 +152,7 @@ div[data-testid="stColumns"]:has(div[data-testid="stTextInput"]) > div[data-test
 /* ── Responsivo mobile ── */
 @media (max-width: 640px) {
     .perfume-padding {
-        padding-top: 0.3rem !important;
+        padding-top: 0rem !important;
         padding-bottom: 0.5rem;
     }
     .stMainBlockContainer {
