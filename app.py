@@ -176,6 +176,9 @@ div[data-testid="stColumns"]:has(div[data-testid="stTextInput"]) > div[data-test
     }
 }
 
+#MainMenu {visibility: hidden !important;}
+footer {visibility: hidden !important;}
+header {visibility: hidden !important;}
 </style>
 """,
     unsafe_allow_html=True,
