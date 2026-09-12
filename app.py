@@ -165,6 +165,8 @@ div[data-testid="stColumns"]:has(div[data-testid="stTextInput"]) > div[data-test
         flex-direction: column !important;
         align-items: center !important;
         margin-top: -1rem !important;
+        padding-bottom: 5rem !important;
+
     }
     .perfume-card-inner img {
         width: 120px !important;
