@@ -169,7 +169,7 @@ div[data-testid="stColumns"]:has(div[data-testid="stTextInput"]) > div[data-test
 
     }
     .perfume-card-inner img {
-        width: 120px !important;
+        width: 140px !important;
         margin-bottom: 0.8rem !important;
     }
     .notes-inline {
