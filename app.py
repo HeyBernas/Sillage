@@ -156,12 +156,6 @@ div[data-testid="stColumns"]:has(div[data-testid="stTextInput"]) > div[data-test
         padding-bottom: 0.5rem;
     }
 
-    {
-    .stButton:first-of-type > button {
-        margin-top: 0.5rem !important;
-    }
-}
-
     
     .stMainBlockContainer {
         padding-top: 0rem !important;
