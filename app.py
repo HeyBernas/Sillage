@@ -168,6 +168,7 @@ div[data-testid="stColumns"]:has(div[data-testid="stTextInput"]) > div[data-test
         align-items: center !important;
         margin-top: 0rem !important;
         padding-bottom: 3rem !important;
+    }
 
     .st-key-btn_voltar button {
         margin-top: 0.5rem !important;
