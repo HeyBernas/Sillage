@@ -182,7 +182,7 @@ div[data-testid="stColumns"]:has(div[data-testid="stTextInput"]) > div[data-test
     }
 
     .st-key-btn_voltar button {
-        margin-top: -1.9rem !important;
+        margin-top: -2rem !important;
         margin-bottom: 0.5rem !important;
         transform: translateY(-1rem);
     }
