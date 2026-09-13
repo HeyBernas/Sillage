@@ -1,6 +1,6 @@
 import json
 import os
-import re
+import re      
 from bs4 import BeautifulSoup
 from PIL import Image
 from groq import Groq
@@ -14,16 +14,6 @@ from config import (
     NOTAS_REAIS_TEMPLATE,
     SYSTEM_PROMPT,
 )
-
-from scraper import (
-    FragranticaScraper,
-    autocomplete_algolia,
-    buscar_perfume_algolia,
-    buscar_perfume_por_id,
-)
-
-
-
 from scraper import (
     FragranticaScraper,
     autocomplete_algolia,
@@ -156,22 +146,15 @@ div[data-testid="stColumns"]:has(div[data-testid="stTextInput"]) > div[data-test
     background: transparent !important;
 }
 .perfume-padding {
-    padding-top: 1rem;
+    padding-top: 1.7rem;
     padding-bottom: 2.5rem;
 }
 /* ── Responsivo mobile ── */
 @media (max-width: 640px) {
     .perfume-padding {
-        padding-top: -1rem !important;
+        padding-top: 0.3rem !important;
         padding-bottom: 0.5rem;
     }
-
-    .st-key-btn_voltar button {
-        margin-top: -2rem !important;
-        margin-bottom: 0.5rem !important;
-        transform: translateY(0rem);
-    }
-
     .stMainBlockContainer {
         padding-top: 0.4rem !important;
         padding-right: 0.5rem !important;
@@ -181,11 +164,9 @@ div[data-testid="stColumns"]:has(div[data-testid="stTextInput"]) > div[data-test
     .perfume-card-inner {
         flex-direction: column !important;
         align-items: center !important;
-        margin-top: -1rem !important;
-
     }
     .perfume-card-inner img {
-        width: 140px !important;
+        width: 120px !important;
         margin-bottom: 0.8rem !important;
     }
     .notes-inline {
