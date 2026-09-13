@@ -144,6 +144,5 @@ REGRAS FINAIS:
 - concentration e brand devem refletir exatamente o que foi fornecido no contexto.
 - NUNCA use barra "/" no profile. "Oriental/Âmbar" deve ser "Oriental Âmbar".
 - NUNCA invente notas além das fornecidas, mesmo que a pirâmide pareça incompleta.
-- SOB HIPÓTESE ALGUMA, NUNCA, varie as ocasiões, o período de uso e as estações do ano. O que você recebeu é lei e é o que deve ser apresentado ao usuário na tela.
 - SOB HIPÓTESE ALGUMA, NUNCA, varie o perfil olfativo. o que você recebeu é lei e é o que deve ser apresentado ao usuário na tela.
 """
