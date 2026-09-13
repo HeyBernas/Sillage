@@ -10,7 +10,9 @@ import streamlit.components.v1 as components
 
 from config import (
     JSON_FORMAT_PROMPT,
-    NOTAS_NAO_ENCONTRADAS,st.markdown("""
+    NOTAS_NAO_ENCONTRADAS,
+
+st.markdown("""
 <style>
 footer {
     visibility: hidden;
