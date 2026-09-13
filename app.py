@@ -15,6 +15,7 @@ from config import (
 footer {
     visibility: hidden;
 }
+
 .viewerBadge_container__1QSob {
     display: none !important;
 }
