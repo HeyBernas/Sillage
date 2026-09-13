@@ -172,6 +172,8 @@ div[data-testid="stColumns"]:has(div[data-testid="stTextInput"]) > div[data-test
         transform: translateY(0rem);
     }
 
+    
+
     .stMainBlockContainer {
         padding-top: 0.4rem !important;
         padding-right: 0.5rem !important;
@@ -181,7 +183,7 @@ div[data-testid="stColumns"]:has(div[data-testid="stTextInput"]) > div[data-test
     .perfume-card-inner {
         flex-direction: column !important;
         align-items: center !important;
-        margin-top: -1rem !important;
+        margin-top: -2.3rem !important;
 
     }
     .perfume-card-inner img {
