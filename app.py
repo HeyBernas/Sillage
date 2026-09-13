@@ -159,16 +159,6 @@ div[data-testid="stColumns"]:has(div[data-testid="stTextInput"]) > div[data-test
     padding-top: 1.3rem;
     padding-bottom: 2.2rem;
 }
-
-
-@media (min-width: 641px) {
-    .perfume-card-area {
-        min-height: calc(100vh - 180px);
-        display: flex;
-        align-items: center;
-    }
-}
-
 /* ── Responsivo mobile ── */
 @media (max-width: 640px) {
     .perfume-padding {
@@ -833,10 +823,7 @@ if query_confirmada:
             )
 
             card_html = card_top + estrelas_html + card_bottom
-            st.markdown(
-    f'<div class="perfume-card-area">{card_html}</div>',
-    unsafe_allow_html=True
-)
+            st.markdown(card_html, unsafe_allow_html=True)
         except Exception as e:
             st.error(f"Erro ao processar: {e}")
 
