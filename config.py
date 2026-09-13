@@ -103,7 +103,7 @@ REGRAS FINAIS:
 - REGRA IMPRESCINDÍVEL: O período do dia ('Uso diurno' ou 'Uso noturno') deve ser SEMPRE o primeiro item na ordem que aparece na tela. Siga esta regra a RISCA absolutamente.
 - NUNCA combine 'Eventos formais' ou 'Escritório' com 'Casual' ou 'Atividades ao ar livre' no mesmo perfume.
 - A fragrância Soleil Blanc de Tom Ford não é noturno nem outono/inverno.
-- Entre Escritório + Eventos formais e Uso casual + Atividades ao ar livre, classifique o perfume de acordo com o seu nível de sofisticação: se a fragrância transmitir uma impressão mais elegante, refinada, polida ou arrumada, escolha Escritório + Eventos formais; se transmitir uma impressão mais descontraída, esportiva, jovem, simples ou despojada, escolha Uso casual + Atividades ao ar livre. Em caso de características mistas, considere a impressão predominante do perfume.
+- Entre Escritório e Eventos formais e Uso casual e Atividades ao ar livre, classifique o perfume de acordo com o seu nível de sofisticação: se a fragrância transmitir uma impressão mais elegante, refinada, polida ou arrumada, escolha Escritório + Eventos formais; se transmitir uma impressão mais descontraída, esportiva, jovem, simples ou despojada, escolha Uso casual + Atividades ao ar livre. Em caso de características mistas, considere a impressão predominante do perfume.
 - Quando o perfume for noturno, avalie se cabe 'Jantares formais' ou 'Eventos sociais' junto de encontros românticos — combine exatamente 2 ocasiões que façam sentido juntas.
 - Sempre forneça exatamente 2 ocasiões além do período do dia — nunca 1, nunca 3. Esta regra é absolutamente soberana.
 - Uma fragrância para encontros românticos jamais deve ser classificada como uso diurno e ou verão/primavera
