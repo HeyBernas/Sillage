@@ -159,13 +159,6 @@ div[data-testid="stColumns"]:has(div[data-testid="stTextInput"]) > div[data-test
     padding-top: 1.3rem;
     padding-bottom: 2.2rem;
 }
-
-@media (min-width: 641px) {
-    .perfume-card-inner {
-        transform: translateY(-50%);
-    }
-}
-
 /* ── Responsivo mobile ── */
 @media (max-width: 640px) {
     .perfume-padding {
