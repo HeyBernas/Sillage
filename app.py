@@ -1,8 +1,25 @@
+import json
+import os
+import re
+from bs4 import BeautifulSoup
+from PIL import Image
+from groq import Groq
+import requests
+import streamlit as st
+import streamlit.components.v1 as components
+
 from config import (
     JSON_FORMAT_PROMPT,
     NOTAS_NAO_ENCONTRADAS,
     NOTAS_REAIS_TEMPLATE,
     SYSTEM_PROMPT,
+)
+
+from scraper import (
+    FragranticaScraper,
+    autocomplete_algolia,
+    buscar_perfume_algolia,
+    buscar_perfume_por_id,
 )
 
 st.markdown("""
