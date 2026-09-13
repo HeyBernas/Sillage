@@ -10,7 +10,17 @@ import streamlit.components.v1 as components
 
 from config import (
     JSON_FORMAT_PROMPT,
-    NOTAS_NAO_ENCONTRADAS,
+    NOTAS_NAO_ENCONTRADAS,st.markdown("""
+<style>
+footer {
+    visibility: hidden;
+}
+.viewerBadge_container__1QSob {
+    display: none !important;
+}
+
+</style>
+""", unsafe_allow_html=True)
     NOTAS_REAIS_TEMPLATE,
     SYSTEM_PROMPT,
 )
