@@ -163,12 +163,12 @@ div[data-testid="stColumns"]:has(div[data-testid="stTextInput"]) > div[data-test
 @media (max-width: 640px) {
     .perfume-padding {
         padding-top: 0rem !important;
-        padding-bottom: 0.5rem;
+        padding-bottom: 0rem !important!;
     }
 
     .st-key-btn_voltar button {
-        margin-top: -2rem !important;
-        margin-bottom: 0.5rem !important;
+        margin-top: 0rem !important;
+        margin-bottom: 0rem !important;
         transform: translateY(0rem);
     }
 
