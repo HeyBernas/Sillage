@@ -98,7 +98,7 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 
 REGRAS FINAIS:
 - Regra: Entre "Escritório" e "Eventos formais" e "Uso casual e Atividades ao ar livre", primeiro escolha um único grupo com base na impressão predominante da fragrância: se for mais elegante, refinada, sofisticada, polida ou profissional → "Escritório" e "Eventos formais"; se for mais descontraída, jovem, esportiva, simples ou despojada → "Uso casual" e "Atividades ao ar livre". Não misture os grupos.
-- Os perfumes "Rain Essence" e "Glacial Essence" da marca BVLGARI não são para escritório ou para eventos formais. 
+- Os perfumes "Rain Essence" e "Glacial Essence" da marca BVLGARI e o perfume "Myslf" de Yves Saint Laurent não são para escritório ou para eventos formais. 
 - REGRA ABSOLUTA: Nem todo perfume diurno para primavera e verão é para uso formal ou escritório. Avalie o conjunto completo de informações para determinar a classificação correta. Ignorar esta regra é considerado penalidade gravíssima, não classifique como eventos formais e escritório SEM TER NENHUMA EVIDÊNCIA A ISSO. PODEM TER FRAGRÂNCIAS DE USO CASUAL E PARA ATIVIDADES AO AR LIVRE. Avalie com ATENÇÃO REDOBRADA
 - Quando o perfume for diurno, avalie se cabe 'Eventos formais' junto de 'Escritório' ou 'Atividades ao ar livre' junto de 'Uso casual' — combine exatamente essas duas ocasiões. ELAS PRECISAM APARECER JUNTAS.
 - REGRA IMPRESCINDÍVEL: O período do dia ('Uso diurno' ou 'Uso noturno') deve ser SEMPRE o primeiro item na ordem que aparece na tela. Siga esta regra a RISCA absolutamente.
