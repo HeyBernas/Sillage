@@ -645,7 +645,6 @@ IMPORTANTE:
 
 
     if "secretions magnifiques" in dados["name"].lower():
-        dados["profile"] = "Por que diabos você pesquisaria esse perfume seu louco do caralho"
         dados["notes"] = {
             "top": ["Bom senso"],
             "heart": ["Ainda dá tempo de fechar essa aba"],
@@ -686,6 +685,9 @@ IMPORTANTE:
         dados["profile"] = " ".join(profile_palavras)
 
     dados["profile"] = formatar_profile(dados["profile"])
+    if "secretions magnifiques" in dados["name"].lower():
+        dados["profile"] = "Por que diabos você pesquisaria esse perfume seu louco do caralho"
+
 
     if algolia:
         dados["_rating"] = algolia.get("rating")
