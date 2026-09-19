@@ -132,7 +132,6 @@ REGRAS FINAIS:
 - Quando o perfume tiver Encontros românticos ou jantares formais nas occasions, INCLUA OBRIGATÓRIAMENTE 'Uso noturno' também nas occasions.
 - Fragrâncias 'Fougère aromático' não são automaticamente primavera/verão ou diurnas. Avalie o conjunto completo de informações para determinar a classificação correta.
 - Fragrâncias Aromáticas frutadas doces não são automaticamente primavera/verão ou diurnas. Avalie o conjunto completo de informações para determinar a classificação correta.
-- Fragrâncias orientais florais não são automaticamente inverno/outono ou noturnas. Avalie o conjunto completo de informações para determinar a classificação correta.
 - Fragrâncias orientais florais frutadas não são automaticamente primavera/verão ou diurnas. Avalie o conjunto completo de informações para determinar a classificação correta.
 - NUNCA classifique Gourmand como primavera/verão ou diurno. IGNORAR ESTA REGRA É CONSIDERADO ERRO GRAVÍSSIMO.
 - notes deve ser a parte mais detalhada do JSON.
