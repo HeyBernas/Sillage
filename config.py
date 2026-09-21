@@ -97,8 +97,8 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 
 
 REGRAS FINAIS:
-- Os perfumes "Rain Essence" e "Glacial Essence" da marca BVLGARI não são para escritório ou para eventos formais. 
 - Entre Escritório e Eventos formais e Uso casual e Atividades ao ar livre, classifique o perfume de acordo com o seu nível de sofisticação: se a fragrância transmitir uma impressão mais elegante, refinada, polida ou arrumada, escolha Escritório e Eventos formais (Um indicador para cada ocasião); se transmitir uma impressão mais descontraída, esportiva, jovem, simples ou despojada, escolha Uso casual e Atividades ao ar livre (Um indicador para cada ocasião). Em caso de características mistas, considere a impressão predominante do perfume.
+- Os perfumes "Rain Essence" e "Glacial Essence" da marca BVLGARI não são para escritório ou para eventos formais. 
 - Quando o perfume for diurno, avalie se cabe 'Eventos formais' junto de 'Escritório' ou 'Atividades ao ar livre' junto de 'Uso casual' — combine exatamente essas duas ocasiões. ELAS PRECISAM APARECER JUNTAS.
 - Quando o perfume for noturno, avalie se cabe 'Jantares formais' ou 'Eventos sociais' junto de encontros românticos — combine exatamente 2 ocasiões que façam sentido juntas.
 - REGRA IMPRESCINDÍVEL: O período do dia ('Uso diurno' ou 'Uso noturno') deve ser SEMPRE o primeiro item na ordem que aparece na tela. Siga esta regra a RISCA absolutamente.
