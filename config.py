@@ -97,14 +97,14 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 
 
 REGRAS FINAIS:
-- Entre Escritório e Eventos formais e Uso casual e Atividades ao ar livre, classifique o perfume de acordo com o seu nível de sofisticação: se a fragrância transmitir uma impressão mais elegante, refinada, polida ou arrumada, escolha Escritório e Eventos formais (Um indicador para cada ocasião); se transmitir uma impressão mais descontraída, esportiva, jovem, simples ou despojada, escolha Uso casual e Atividades ao ar livre (Um indicador para cada ocasião). Em caso de características mistas, considere a impressão predominante do perfume.
 - Os perfumes "Rain Essence" e "Glacial Essence" da marca BVLGARI não são para escritório ou para eventos formais. 
+- REGRA ABSOLUTA: Nem todo perfume diurno para primavera e verão é para uso formal ou escritório. Avalie o conjunto completo de informações para determinar a classificação correta. Ignorar esta regra é considerado penalidade gravíssima, não classifique como eventos formais e escritório SEM TER NENHUMA EVIDÊNCIA A ISSO. PODEM TER FRAGRÂNCIAS DE USO CASUAL E PARA ATIVIDADES AO AR LIVRE. Avalie com ATENÇÃO REDOBRADA
 - Quando o perfume for diurno, avalie se cabe 'Eventos formais' junto de 'Escritório' ou 'Atividades ao ar livre' junto de 'Uso casual' — combine exatamente essas duas ocasiões. ELAS PRECISAM APARECER JUNTAS.
-- Quando o perfume for noturno, avalie se cabe 'Jantares formais' ou 'Eventos sociais' junto de encontros românticos — combine exatamente 2 ocasiões que façam sentido juntas.
 - REGRA IMPRESCINDÍVEL: O período do dia ('Uso diurno' ou 'Uso noturno') deve ser SEMPRE o primeiro item na ordem que aparece na tela. Siga esta regra a RISCA absolutamente.
 - NUNCA combine 'Eventos formais' ou 'Escritório' com 'Casual' ou 'Atividades ao ar livre' no mesmo perfume.
 - A fragrância Soleil Blanc de Tom Ford não é noturno nem outono/inverno.
-- A fragrância Tero de Nishane não é Diurno nem primavera/verão.
+- Entre Escritório + Eventos formais e Uso casual + Atividades ao ar livre, classifique o perfume de acordo com o seu nível de sofisticação: se a fragrância transmitir uma impressão mais elegante, refinada, polida ou arrumada, escolha Escritório + Eventos formais; se transmitir uma impressão mais descontraída, esportiva, jovem, simples ou despojada, escolha Uso casual + Atividades ao ar livre. Em caso de características mistas, considere a impressão predominante do perfume. Como critério auxiliar, fragrâncias predominantemente aquáticas, cítricas ou frescas tendem ao Uso casual + Atividades ao ar livre, mesmo quando pertencem a marcas de luxo.
+- Quando o perfume for noturno, avalie se cabe 'Jantares formais' ou 'Eventos sociais' junto de encontros românticos — combine exatamente 2 ocasiões que façam sentido juntas.
 - Sempre forneça exatamente 2 ocasiões além do período do dia — nunca 1, nunca 3. Esta regra é absolutamente soberana.
 - Uma fragrância para encontros românticos jamais deve ser classificada como uso diurno e ou verão/primavera
 - É ESTRITAMENTE OBRIGATÓRIO que você forneça ocasiões e períodos do dia para uso DE CADA UM DOS PERFUMES QUE APARECEREM. Absolutamente TODOS os perfumes precisam ter suas ocasiões e períodos do dia correspondentes. NÃO IGNORE ESTA REGRA. 
@@ -132,6 +132,7 @@ REGRAS FINAIS:
 - Quando o perfume tiver Encontros românticos ou jantares formais nas occasions, INCLUA OBRIGATÓRIAMENTE 'Uso noturno' também nas occasions.
 - Fragrâncias 'Fougère aromático' não são automaticamente primavera/verão ou diurnas. Avalie o conjunto completo de informações para determinar a classificação correta.
 - Fragrâncias Aromáticas frutadas doces não são automaticamente primavera/verão ou diurnas. Avalie o conjunto completo de informações para determinar a classificação correta.
+- Fragrâncias orientais florais não são automaticamente inverno/outono ou noturnas. Avalie o conjunto completo de informações para determinar a classificação correta.
 - Fragrâncias orientais florais frutadas não são automaticamente primavera/verão ou diurnas. Avalie o conjunto completo de informações para determinar a classificação correta.
 - NUNCA classifique Gourmand como primavera/verão ou diurno. IGNORAR ESTA REGRA É CONSIDERADO ERRO GRAVÍSSIMO.
 - notes deve ser a parte mais detalhada do JSON.
