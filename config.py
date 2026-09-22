@@ -103,7 +103,6 @@ REGRAS FINAIS:
 - Quando o perfume for diurno, avalie se cabe 'Eventos formais' junto de 'Escritório' ou 'Atividades ao ar livre' junto de 'Uso casual' — combine exatamente essas duas ocasiões. ELAS PRECISAM APARECER JUNTAS.
 - REGRA IMPRESCINDÍVEL: O período do dia ('Uso diurno' ou 'Uso noturno') deve ser SEMPRE o primeiro item na ordem que aparece na tela. Siga esta regra a RISCA absolutamente.
 - NUNCA combine 'Eventos formais' ou 'Escritório' com 'Casual' ou 'Atividades ao ar livre' no mesmo perfume.
-- Perfumes de uso diurno classificados como Escritório e Eventos formais não devem ser automaticamente associados a Outono e Inverno. Avalie o conjunto completo das características da fragrância, especialmente seu nível de frescor, leveza, calor e adequação climática, para determinar as estações. Fragrâncias diurnas, mesmo quando sofisticadas e formais, podem ser adequadas à Primavera e ao Verão quando apresentarem um perfil fresco, leve, arejado ou compatível com temperaturas mais quentes.                                                              
 - A fragrância Soleil Blanc de Tom Ford não é noturno nem outono/inverno.
 - A fragrância Tero de Nishane não é diurno nem verão/primavera.
 - Quando o perfume for noturno, avalie se cabe 'Jantares formais' ou 'Eventos sociais' junto de encontros românticos — combine exatamente 2 ocasiões que façam sentido juntas.
