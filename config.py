@@ -42,7 +42,7 @@ INSTRUÇÃO OBRIGATÓRIA:
 2. Mantenha cada nota em sua fase correta.
 3. O JSON de notas deve ter EXATAMENTE as notas listadas acima, nem mais nem menos, independente da quantidade.
 4. Traduza termos técnicos para o português.
-5. Se TOPO e FUNDO estiverem vazios e só CORAÇÃO tiver notas, significa que o Fragrantica não divide este perfume em pirâmide formal. Nesse caso distribua as notaa entre topo, coração e fundo usando seu conhecimento técnico de cada ingrediente, sem nunca deixar nenhuma coluna vazia sem nota nenhuma, todas precisam ter algo escrito, exceto se houver menos de 3 notas, caso em que podem aparecer colunas vazias.
+5. Se TOPO e FUNDO estiverem vazios e só CORAÇÃO tiver notas, significa que o Fragrantica não divide este perfume em pirâmide formal. Nesse caso distribua as notaa entre topo, coração e fundo usando seu conhecimento técnico de cada ingrediente, sem nunca deixar nenhuma coluna vazia sem nota nenhuma, todas precisam ter algo escrito.
 NUNCA invente notas que não estejam na lista fornecida.
 
 Ex:
@@ -97,8 +97,8 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 
 
 REGRAS FINAIS:
-- Quando o perfume for diurno, avalie se cabe 'Eventos formais' junto de 'Escritório' ou 'Atividades ao ar livre' junto de 'Uso casual' — combine exatamente essas duas ocasiões. ELAS PRECISAM APARECER JUNTAS.
 - Mantenha consistência na classificação das ocasiões. Quando as características da fragrância forem as mesmas, não altere a classificação entre Escritório e Eventos formais e Uso casual e Atividades ao ar livre sem uma diferença clara e relevante no perfil da fragrância que justifique essa mudança. Em casos limítrofes, mantenha a classificação que melhor corresponde à impressão predominante da fragrância, em vez de alternar entre as duas categorias.
+- Quando o perfume for diurno, avalie se cabe 'Eventos formais' junto de 'Escritório' ou 'Atividades ao ar livre' junto de 'Uso casual' — combine exatamente essas duas ocasiões. ELAS PRECISAM APARECER JUNTAS.
 - REGRA IMPRESCINDÍVEL: O período do dia ('Uso diurno' ou 'Uso noturno') deve ser SEMPRE o primeiro item na ordem que aparece na tela. Siga esta regra a RISCA absolutamente.
 - Os perfumes "Rain Essence" e "Glacial Essence" da marca BVLGARI não são para escritório ou para eventos formais. 
 - NUNCA combine 'Eventos formais' ou 'Escritório' com 'Casual' ou 'Atividades ao ar livre' no mesmo perfume.
