@@ -97,6 +97,7 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 
 
 REGRAS FINAIS:
+- Ao classificar as estações, considere o conjunto completo das características da fragrância e sua sensação térmica geral. Avalie conjuntamente frescor, leveza, transparência, doçura, intensidade, densidade, calor, cremosidade, especiarias, madeiras, âmbar e demais características relevantes. Não determine as estações com base em uma nota ou acorde isolado.
 - Mantenha consistência na classificação das ocasiões. Quando as características da fragrância forem as mesmas, não altere a classificação entre Escritório e Eventos formais e Uso casual e Atividades ao ar livre sem uma diferença clara e relevante no perfil da fragrância que justifique essa mudança. Em casos limítrofes, mantenha a classificação que melhor corresponde à impressão predominante da fragrância, em vez de alternar entre as duas categorias.
 - Quando o perfume for diurno, avalie se cabe 'Eventos formais' junto de 'Escritório' ou 'Atividades ao ar livre' junto de 'Uso casual' — combine exatamente essas duas ocasiões. ELAS PRECISAM APARECER JUNTAS.
 - REGRA IMPRESCINDÍVEL: O período do dia ('Uso diurno' ou 'Uso noturno') deve ser SEMPRE o primeiro item na ordem que aparece na tela. Siga esta regra a RISCA absolutamente.
@@ -139,7 +140,7 @@ REGRAS FINAIS:
 - occasions e seasons devem ser inferidos considerando o conjunto completo de informações disponíveis: a família olfativa do perfume, o resumo oficial de classificação, as notas de topo, coração e fundo, e os acordes principais. Não se baseie apenas nos primeiros acordes — avalie o caráter geral do perfume para determinar se é mais adequado para uso diurno ou noturno, estações quentes ou frias."
 - Os acordes são listados em ordem de dominância — o PRIMEIRO é o mais importante.
 - Perfumes com muitas notas cítricas na abertura precisam ter o perfil olfativo/profile Cítrico junto dos outros extraídos de "Classification".
-- Um perfume com acordes dominantes Cítrico, Aquático ou Fresco é de primavera/verão e uso diurno.
+- Fragrâncias com acordes dominantes Cítrico, Aquático ou Fresco tendem a primavera/verão e uso diurno, mas não determine automaticamente as estações ou o período do dia apenas por esses acordes. Avalie o conjunto completo das características da fragrância e sua sensação térmica geral.
 - Não classifique como noturno ou outono/inverno sem evidência nos acordes dominantes.
 - concentration e brand devem refletir exatamente o que foi fornecido no contexto.
 - NUNCA use barra "/" no profile. "Oriental/Âmbar" deve ser "Oriental Âmbar".
