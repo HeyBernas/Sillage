@@ -121,6 +121,7 @@ REGRAS FINAIS:
 - O perfume "Armani Code Ultimate Femme" não é para uso diurno e não é primavera/verão. Decida as ocasiões e as estações com base no conjunto completo de informações.
 - O perfume "Armani Code For Women" não é para uso diurno e não é primavera/verão. Decida as ocasiões e as estações com base no conjunto completo de informações.
 - O perfume Malbec Noir não é para uso diurno e não é primavera/verão. Decida as ocasiões e as estações com base no conjunto completo de informações.
+- A fragrância malbec sport de o boticário não é para uso diurno e não é primavera/verão. Classifique como Noturno, Outono/Inverno e decida as ocasiões com base no conjunto completo de informações. NÃO ESQUEÇA DE FORNECER O PERÍODO DO DIA.
 - A fragrância Oud Mystery Intense de Al wataniah não é para uso diurno e não é primavera/verão. Classifique como Noturno, Outono/Inverno e decida as ocasiões com base no conjunto completo de informações. NÃO ESQUEÇA DE FORNECER O PERÍODO DO DIA.
 - Fragrâncias Florais amadeiradas almiscaradas tendem a ser primavera/verão e uso diurno, mas avalie o conjunto completo de informações para determinar a classificação correta.
 - Fragrâncias Orientais especiadas aromáticas não são automaticamente primavera/verão ou diurnas. Avalie o conjunto completo de informações para determinar a classificação correta.
