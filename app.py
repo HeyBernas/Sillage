@@ -559,6 +559,8 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
                     html_para_meta = html_content
         except Exception as e:
             pass
+            
+    st.caption(f"DEBUG origem: {origem_notas}") 
 
     if not notas_contexto:
         notas_contexto = NOTAS_NAO_ENCONTRADAS
