@@ -560,8 +560,6 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
         except Exception as e:
             pass
             
-    st.caption(f"DEBUG: scraper principal pegou notas = {bool(perfume_oficial and perfume_oficial.get('notes') and any(perfume_oficial['notes'].values()))}") 
-
     if not notas_contexto:
         notas_contexto = NOTAS_NAO_ENCONTRADAS
 
