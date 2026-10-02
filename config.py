@@ -56,6 +56,7 @@ REGRAS FINAIS:
 - Mantenha consistência na classificação das ocasiões. Quando as características da fragrância forem as mesmas, não altere a classificação entre Escritório e Eventos formais e Uso casual e Atividades ao ar livre sem uma diferença clara e relevante no perfil da fragrância que justifique essa mudança. Em casos limítrofes, mantenha a classificação que melhor corresponde à impressão predominante da fragrância, em vez de alternar entre as duas categorias.
 - Quando o perfume for diurno, avalie se cabe 'Eventos formais' junto de 'Escritório' ou 'Atividades ao ar livre' junto de 'Uso casual' — combine exatamente essas duas ocasiões. ELAS PRECISAM APARECER JUNTAS.
 - REGRA IMPRESCINDÍVEL: O período do dia ('Uso diurno' ou 'Uso noturno') deve ser SEMPRE o primeiro item na ordem que aparece na tela. Siga esta regra a RISCA absolutamente.
+- Os perfumes "Rain Essence" e "Glacial Essence" da marca BVLGARI não são para escritório ou para eventos formais. 
 - NUNCA combine 'Eventos formais' ou 'Escritório' com 'Casual' ou 'Atividades ao ar livre' no mesmo perfume.
 - A fragrância Soleil Blanc de Tom Ford não é noturno nem outono/inverno.
 - A fragrância Tero de Nishane não é diurno nem verão/primavera.
@@ -65,6 +66,7 @@ REGRAS FINAIS:
 - É ESTRITAMENTE OBRIGATÓRIO que você forneça ocasiões e períodos do dia para uso DE CADA UM DOS PERFUMES QUE APARECEREM. Absolutamente TODOS os perfumes precisam ter suas ocasiões e períodos do dia correspondentes. NÃO IGNORE ESTA REGRA. 
 - É ESTRITAMENTE OBRIGATÓRIO que você forneça o melhor período do dia para uso DE CADA UM DOS PERFUMES QUE APARECEREM. Absolutamente TODOS os perfumes precisam ter o período do dia. NÃO IGNORE ESTA REGRA. NUNCA esqueça de fornecer o período do dia para uso para um perfume. TODOS PRECISAM TER.
 - O perfume 'Malbec magnetic' não é para uso diurno e não é primavera/verão. Classifique como Noturno, Outono/Inverno e decida as ocasiões com base no conjunto completo de informações.
+- Se já existe 'uso diurno' não tem necessidade de repetir 'uso diário' na lista de ocasiões. e um perfume diurno é na maioria dos casos associado ao verão e primavera, mas avalie o conjunto completo de informações para determinar a classificação correta.
 - O perfume Karus Gold Absolu não é para uso diurno e não é primavera/verão. Classifique como NOTURNO, NÃO ESQUEÇA DE CLÁSSIFICÁ-LO COMO NOTURNO, Outono/Inverno e decida as ocasiões com base no conjunto completo de informações.
 - O perfume Aquatica da marca Rayhaan apesar de ser cítrico gourmand, não é outono/inverno. Classifique como Primavera/Verão e decida as ocasiões com base no conjunto completo de informações.
 - Não esqueça NUNCA de fornecer a melhor parte do dia para utilizar a fragrância (Ex: Uso para o dia, Uso noturno). NÃO IGNORE ESTA REGRA.
