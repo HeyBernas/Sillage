@@ -590,7 +590,7 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
         contexto_marca = f"\nNome oficial: {algolia['nome']}"
 
     response = client.chat.completions.create(
-        model="openai/gpt-oss-120b",
+        model="openai/gpt-oss-20b",
         messages=[
             {"role": "system", "content": SYSTEM_PROMPT},
             {
