@@ -5,30 +5,6 @@ REGRA DE FIDELIDADE:
 Você deve agir como um espelho dos dados fornecidos.
 Se o contexto diz que um perfume tem 20 notas, você deve listar as 20.
 Omissão de notas é considerado erro grave.
-
-REGRA DE CONCENTRAÇÃO:
-O contexto pode fornecer a concentração oficial extraída do Fragrantica — se fornecida, use-a exatamente.
-Se não houver concentração no contexto, infira pela versão clássica/original mais conhecida da linha,
-usando o segmento da marca como guia:
-
-- Marcas de luxo e nicho (Tom Ford, Dior, Chanel, YSL, Creed, Maison Margiela, etc.):
-  A versão original tende a ser Eau de Parfum.
-
-- Marcas árabes/Dubai (Lattafa, Armaf, Afnan, Al Haramain, etc.):
-  Quase sempre Eau de Parfum.
-
-- Marcas brasileiras populares (O Boticário, Natura, Eudora, Avon BR):
-  Quase sempre Deo Parfum ou Desodorante Colônia. NUNCA classifique como Eau de Parfum.
-
-- Extrait de Parfum:
-  Raro e só deve ser usado se o nome do perfume incluir explicitamente "Extrait".
-
-- Geral:
-  Deo Parfum são comuns na Natura; alguns são Deo Colônia.
-  Perfumes mais frescos como "Kaiak".
-  Os Malbecs em geral são denominados "Deo Colônia".
-
-NUNCA assuma que todo perfume é Eau de Parfum sem evidência.
 """
 
 NOTAS_REAIS_TEMPLATE = """
@@ -44,27 +20,6 @@ INSTRUÇÃO OBRIGATÓRIA:
 4. Traduza termos técnicos para o português.
 5. Se TOPO e FUNDO estiverem vazios e só CORAÇÃO tiver notas, significa que o Fragrantica não divide este perfume em pirâmide formal. Nesse caso distribua as notaa entre topo, coração e fundo usando seu conhecimento técnico de cada ingrediente, sem nunca deixar nenhuma coluna vazia sem nota nenhuma, todas precisam ter algo escrito.
 NUNCA invente notas que não estejam na lista fornecida.
-
-Ex:
-- Oakmoss -> Musgo de carvalho
-- Tonka Bean -> Fava Tonka
-- Star Anise -> Anis Estrelado
-- Fougere -> Fougère
-- fougere -> fougère
-- Oriental vanilla -> Oriental abaunilhado
-- Spicy Notes -> Notas Especiadas
-- Chypre -> Chipre
-- Labdanum -> Ládano
-- Spicy -> Especiado
-- Mahonial -> Mahonial
-- Animalic -> Animálico
-- Vanilla -> Baunilha
-- Fruity -> Frutado
-- Fresh Spicy -> Fresco Especiado
-- Brazilian Rosewood -> Pau-Rosa
-- Rosewood -> Pau-Rosa
-
-NÃO IGNORE ESTAS TRADUÇÕES
 """
 
 NOTAS_NAO_ENCONTRADAS = """
