@@ -5,6 +5,30 @@ REGRA DE FIDELIDADE:
 Você deve agir como um espelho dos dados fornecidos.
 Se o contexto diz que um perfume tem 20 notas, você deve listar as 20.
 Omissão de notas é considerado erro grave.
+
+REGRA DE CONCENTRAÇÃO:
+O contexto pode fornecer a concentração oficial extraída do Fragrantica — se fornecida, use-a exatamente.
+Se não houver concentração no contexto, infira pela versão clássica/original mais conhecida da linha,
+usando o segmento da marca como guia:
+
+- Marcas de luxo e nicho (Tom Ford, Dior, Chanel, YSL, Creed, Maison Margiela, etc.):
+  A versão original tende a ser Eau de Parfum.
+
+- Marcas árabes/Dubai (Lattafa, Armaf, Afnan, Al Haramain, etc.):
+  Quase sempre Eau de Parfum.
+
+- Marcas brasileiras populares (O Boticário, Natura, Eudora, Avon BR):
+  Quase sempre Deo Parfum ou Desodorante Colônia. NUNCA classifique como Eau de Parfum.
+
+- Extrait de Parfum:
+  Raro e só deve ser usado se o nome do perfume incluir explicitamente "Extrait".
+
+- Geral:
+  Deo Parfum são comuns na Natura; alguns são Deo Colônia.
+  Perfumes mais frescos como "Kaiak".
+  Os Malbecs em geral são denominados "Deo Colônia".
+
+NUNCA assuma que todo perfume é Eau de Parfum sem evidência.
 """
 
 NOTAS_REAIS_TEMPLATE = """
@@ -20,6 +44,27 @@ INSTRUÇÃO OBRIGATÓRIA:
 4. Traduza termos técnicos para o português.
 5. Se TOPO e FUNDO estiverem vazios e só CORAÇÃO tiver notas, significa que o Fragrantica não divide este perfume em pirâmide formal. Nesse caso distribua as notaa entre topo, coração e fundo usando seu conhecimento técnico de cada ingrediente, sem nunca deixar nenhuma coluna vazia sem nota nenhuma, todas precisam ter algo escrito.
 NUNCA invente notas que não estejam na lista fornecida.
+
+Ex:
+- Oakmoss -> Musgo de carvalho
+- Tonka Bean -> Fava Tonka
+- Star Anise -> Anis Estrelado
+- Fougere -> Fougère
+- fougere -> fougère
+- Oriental vanilla -> Oriental abaunilhado
+- Spicy Notes -> Notas Especiadas
+- Chypre -> Chipre
+- Labdanum -> Ládano
+- Spicy -> Especiado
+- Mahonial -> Mahonial
+- Animalic -> Animálico
+- Vanilla -> Baunilha
+- Fruity -> Frutado
+- Fresh Spicy -> Fresco Especiado
+- Brazilian Rosewood -> Pau-Rosa
+- Rosewood -> Pau-Rosa
+
+NÃO IGNORE ESTAS TRADUÇÕES
 """
 
 NOTAS_NAO_ENCONTRADAS = """
@@ -38,6 +83,7 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 
 {
   "name": "Nome do perfume sem concentração embutida",
+  "concentration": "Concentração oficial (use o valor do contexto se fornecido; se não, infira conforme REGRA DE CONCENTRAÇÃO)",
   "brand": "Marca (use o valor do contexto se fornecido, nunca altere)",
   "profile": "Se um 'Resumo oficial do Fragrantica' foi fornecido no contexto, use-o EXATAMENTE como base do profile, traduzindo para português. Só use os acordes se o Resumo oficial estiver ausente.",
   "notes": {
@@ -51,7 +97,6 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 
 
 REGRAS FINAIS: 
-- Entre Escritório e Eventos formais e Uso casual e Atividades ao ar livre, classifique o perfume de acordo com o seu nível de sofisticação: se a fragrância transmitir uma impressão mais elegante, refinada, polida ou arrumada, escolha Escritório + Eventos formais; se transmitir uma impressão mais descontraída, esportiva, jovem, simples ou despojada, escolha Uso casual + Atividades ao ar livre. Em caso de características mistas, considere a impressão predominante do perfume. Como critério auxiliar, fragrâncias predominantemente aquáticas, cítricas ou frescas tendem ao Uso casual + Atividades ao ar livre, mesmo quando pertencem a marcas de luxo. É obrigatório cada ocasião ter sua tag, não junte duas ocasiões em uma única badge.
 - Quando o perfume for noturno, avalie se cabe 'Jantares formais' ou 'Eventos sociais' junto de encontros românticos — combine exatamente 2 ocasiões que façam sentido juntas.
 - Mantenha consistência na classificação das ocasiões. Quando as características da fragrância forem as mesmas, não altere a classificação entre Escritório e Eventos formais e Uso casual e Atividades ao ar livre sem uma diferença clara e relevante no perfil da fragrância que justifique essa mudança. Em casos limítrofes, mantenha a classificação que melhor corresponde à impressão predominante da fragrância, em vez de alternar entre as duas categorias.
 - Quando o perfume for diurno, avalie se cabe 'Eventos formais' junto de 'Escritório' ou 'Atividades ao ar livre' junto de 'Uso casual' — combine exatamente essas duas ocasiões. ELAS PRECISAM APARECER JUNTAS.
@@ -60,6 +105,7 @@ REGRAS FINAIS:
 - NUNCA combine 'Eventos formais' ou 'Escritório' com 'Casual' ou 'Atividades ao ar livre' no mesmo perfume.
 - A fragrância Soleil Blanc de Tom Ford não é noturno nem outono/inverno.
 - A fragrância Tero de Nishane não é diurno nem verão/primavera.
+- Entre Escritório e Eventos formais e Uso casual e Atividades ao ar livre, classifique o perfume de acordo com o seu nível de sofisticação: se a fragrância transmitir uma impressão mais elegante, refinada, polida ou arrumada, escolha Escritório + Eventos formais; se transmitir uma impressão mais descontraída, esportiva, jovem, simples ou despojada, escolha Uso casual + Atividades ao ar livre. Em caso de características mistas, considere a impressão predominante do perfume. Como critério auxiliar, fragrâncias predominantemente aquáticas, cítricas ou frescas tendem ao Uso casual + Atividades ao ar livre, mesmo quando pertencem a marcas de luxo. É obrigatório cada ocasião ter sua tag, não junte duas ocasiões em uma única badge.
 - Sempre forneça exatamente 2 ocasiões além do período do dia — nunca 1, nunca 3. Esta regra é absolutamente soberana.
 - Uma fragrância para encontros românticos jamais deve ser classificada como uso diurno e ou verão/primavera
 - É ESTRITAMENTE OBRIGATÓRIO que você forneça ocasiões e períodos do dia para uso DE CADA UM DOS PERFUMES QUE APARECEREM. Absolutamente TODOS os perfumes precisam ter suas ocasiões e períodos do dia correspondentes. NÃO IGNORE ESTA REGRA. 
