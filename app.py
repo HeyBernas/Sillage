@@ -5,7 +5,6 @@ from bs4 import BeautifulSoup
 from PIL import Image
 from groq import Groq
 import requests
-import time
 import streamlit as st
 import streamlit.components.v1 as components
 
@@ -325,8 +324,7 @@ def extrair_metadados_do_html(html: str) -> dict:
 def corrigir_marca_e_nome(dados: dict, marca_scraper: str | None = None) -> dict:
     if marca_scraper:
         dados["brand"] = marca_scraper
-        st.caption(f"⏱️ TOTAL: {time.perf_counter() - t_total_inicio:.3f}s")
-    return dados
+        return dados
     nome_lower = dados.get("name", "").lower()
     for kw in ["essencial", "kaiak", "homen", "luna", "ília", "humor", "biografia", "ekos"]:
         if kw in nome_lower:
@@ -491,7 +489,6 @@ def garantir_aquatico_por_acordes(profile: str, accords: list) -> str:
 
 
 def buscar_perfume(nome: str, pid: str | None = None) -> dict:
-    t_total_inicio = time.perf_counter()
     cache_key = f"{nome.strip().lower()}::{pid or ''}"
     if cache_key in st.session_state.get("cache_perfumes", {}):
         cached = st.session_state["cache_perfumes"][cache_key]
@@ -504,18 +501,12 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
     )
     scraper = FragranticaScraper()
 
-    t_algolia_inicio = time.perf_counter()
-
     if pid:
         algolia = buscar_perfume_por_id(pid)
         if not algolia:
             algolia = buscar_perfume_algolia(nome)
     else:
         algolia = buscar_perfume_algolia(nome)
-
-    t_algolia_fim = time.perf_counter()
-    st.caption(f"⏱️ ALGOLIA: {t_algolia_fim - t_algolia_inicio:.3f}s")
-
     frag_url = algolia["url"] if algolia else None
     image_url = algolia["thumbnail"] if algolia else None
 
@@ -523,14 +514,8 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
     html_content = None
     og_desc_text = ""
 
-    t_fragrantica_inicio = time.perf_counter()
-
     if frag_url:
         perfume_oficial = scraper.get_perfume_data(frag_url)
-
-    t_fragrantica_fim = time.perf_counter()
-    st.caption(f"⏱️ FRAGRANTICA: {t_fragrantica_fim - t_fragrantica_inicio:.3f}s")
-
     st.session_state["perfume_image"] = image_url
 
     html_para_meta = html_content
@@ -604,8 +589,6 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
     if not contexto_marca and algolia and algolia.get("nome"):
         contexto_marca = f"\nNome oficial: {algolia['nome']}"
 
-    t_groq_inicio = time.perf_counter()
-
     response = client.chat.completions.create(
         model="openai/gpt-oss-120b",
         messages=[
@@ -631,9 +614,6 @@ IMPORTANTE:
         ],
         temperature=0,
     )
-
-    t_groq_fim = time.perf_counter()
-    st.caption(f"⏱️ GROQ: {t_groq_fim - t_groq_inicio:.3f}s")
 
     dados = extract_json(response.choices[0].message.content)
     dados = corrigir_nome(dados, nome)
