@@ -19,7 +19,7 @@ INSTRUÇÃO OBRIGATÓRIA:
 3. O JSON de notas deve ter EXATAMENTE as notas listadas acima, nem mais nem menos, independente da quantidade.
 4. Traduza termos técnicos para o português.
 5. Se TOPO e FUNDO estiverem vazios e só CORAÇÃO tiver notas, significa que o Fragrantica não divide este perfume em pirâmide formal. Nesse caso distribua as notas entre topo, coração e fundo usando seu conhecimento técnico de cada ingrediente, sem nunca deixar nenhuma coluna vazia, todas precisam ter algo escrito.
-NUNCA invente notas que não estejam na lista fornecida.
+NUNCA invente notas que não estejam na lista fornecida. Se houver 3 notas, use uma em cada coluna. se houver 2 notas, repita uma pra preencher a coluna que ficará vazia.
 """
 
 NOTAS_NAO_ENCONTRADAS = """
