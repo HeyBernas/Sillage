@@ -37,8 +37,7 @@ JSON_FORMAT_PROMPT = """
 Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 
 {
-  "name": "Nome do perfume sem concentração embutida",
-  "concentration": "Concentração oficial (use o valor do contexto se fornecido; se não, infira conforme REGRA DE CONCENTRAÇÃO)",
+  "name": "Nome do perfume",
   "brand": "Marca (use o valor do contexto se fornecido, nunca altere)",
   "profile": "Se um 'Resumo oficial do Fragrantica' foi fornecido no contexto, use-o EXATAMENTE como base do profile, traduzindo para português. Só use os acordes se o Resumo oficial estiver ausente.",
   "notes": {
