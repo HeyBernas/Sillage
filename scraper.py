@@ -29,7 +29,7 @@ USER_AGENTS = [
 ALGOLIA_URL = "https://fgvi612dfz-dsn.algolia.net/1/indexes/*/queries"
 ALGOLIA_PARAMS = {
     "x-algolia-agent": "Algolia for JavaScript (4.26.0); Browser (lite); autocomplete-core (1.17.4); autocomplete-js (1.17.4)",
-    "x-algolia-api-key": "Yjk5MmIzOThiYTE5NDM0MmRlZWFkZTYyMjczY2U4NWIyZTUwMmMzMDI1N2I0MzU0ODE1YThmNzYxZTVlNTBhN3ZhbGlkVW50aWw9MTc5MTg2Mzk4MA==",
+    "x-algolia-api-key": "MTgzYjZhMmE5MTZhMmRkZTRhMWQ5OGFlNzkwMDY1ZGJlNjViODkwMmQ2Nzc4ZjU0ZDIwZTMzOTI0ZmU0MDE5YXZhbGlkVW50aWw9MTc5MzMzMzAxNA==",
     "x-algolia-application-id": "FGVI612DFZ",
 }
 
