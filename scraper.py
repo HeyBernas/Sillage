@@ -279,7 +279,7 @@ class FragranticaScraper:
     def get_perfume_data(self, url: str) -> dict | None:
         try:
             self.headers["User-Agent"] = random.choice(USER_AGENTS)
-            time.sleep(random.uniform(0.5, 1.0))
+            time.sleep(random.uniform(0.5, 0.9))
             response = requests.get(url, headers=self.headers, timeout=15)
             if response.status_code != 200:
                 return None
