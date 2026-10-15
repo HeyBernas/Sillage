@@ -31,7 +31,7 @@ USER_AGENTS = [
 ALGOLIA_URL = "https://fgvi612dfz-dsn.algolia.net/1/indexes/*/queries"
 ALGOLIA_PARAMS = {
     "x-algolia-agent": "Algolia for JavaScript (4.26.0); Browser (lite); autocomplete-core (1.17.4); autocomplete-js (1.17.4)",
-    "x-algolia-api-key": "MTgzYjZhMmE5MTZhMmRkZTRhMWQ5OGFlNzkwMDY1ZGJlNjViODkwMmQ2Nzc4ZjU0ZDIwZTMzOTI0ZmU0MDE5YXZhbGlkVW50aWw9MTc5MzMzMzAxNA==",
+    "x-algolia-api-key": st.secrets["ALGOLIA_API_KEY"],
     "x-algolia-application-id": "FGVI612DFZ",
 }
 
