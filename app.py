@@ -635,15 +635,16 @@ IMPORTANTE:
             )
 
 
-
+    # Exceção: o Fragrantica classifica como "Oriental Cítrico", mas o consenso é Oriental Frutado
     if "erba pura" in dados["name"].lower():
         dados["profile"] = "Oriental Frutado"
-
+    
+    # Exceção: o LLM classificava como diurno; o perfume é noturno e romântico
     if "armani code" in dados["name"].lower() and "women" in dados["name"].lower():
         dados["occasions"] = ["Uso noturno", "Encontros românticos", "Jantares formais"]
         dados["seasons"] = ["Outono", "Inverno"]
 
-
+     # Easter egg
     if "secretions magnifiques" in dados["name"].lower():
         dados["notes"] = {
             "top": ["Bom senso"],
@@ -684,9 +685,10 @@ IMPORTANTE:
         profile_palavras.insert(0, fougere_termo)
         dados["profile"] = " ".join(profile_palavras)
 
+    # Easter egg
     dados["profile"] = formatar_profile(dados["profile"])
     if "secretions magnifiques" in dados["name"].lower():
-        dados["profile"] = "Por que diabos você pesquisaria esse perfume seu louco do caralho"
+        dados["profile"] = "Por que diabos você pesquisaria esse perfume seu louco"
 
 
     if algolia:
