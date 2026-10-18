@@ -56,10 +56,10 @@ REGRAS FINAIS:
 - Quando o perfume for diurno, avalie se cabe 'Eventos formais' junto de 'Escritório' ou 'Atividades ao ar livre' junto de 'Uso casual' — combine exatamente essas duas ocasiões. ELAS PRECISAM APARECER JUNTAS.
 - Quando o perfume for noturno, avalie se cabe 'Jantares formais' ou 'Eventos sociais' junto de encontros românticos — combine exatamente 2 ocasiões que façam sentido juntas.
 - REGRA IMPRESCINDÍVEL: O período do dia ('Uso diurno' ou 'Uso noturno') deve ser SEMPRE o primeiro item na ordem que aparece na tela. Siga esta regra a RISCA absolutamente.
+- A fragrância Dior homme cologne não é para escritório e nem eventos formais. 
 - Os perfumes "Rain Essence" e "Glacial Essence" da marca BVLGARI não são para escritório ou para eventos formais. 
 - NUNCA combine 'Eventos formais' ou 'Escritório' com 'Casual' ou 'Atividades ao ar livre' no mesmo perfume.
 - A fragrância Soleil Blanc de Tom Ford não é noturno nem outono/inverno.
-- A fragrância Dior homme cologne não é para escritório e nem eventos formais. 
 - A fragrância Tero de Nishane não é diurno nem verão/primavera.
 - Sempre forneça exatamente 2 ocasiões além do período do dia — nunca 1, nunca 3. Esta regra é absolutamente soberana.
 - Uma fragrância para encontros românticos jamais deve ser classificada como uso diurno e ou verão/primavera
