@@ -159,29 +159,32 @@ div[data-testid="stColumns"]:has(div[data-testid="stTextInput"]) > div[data-test
     padding-top: 1.7rem;
     padding-bottom: 1.5rem;
 }
-/* ── Sugestões Algolia + Voltar: hover só clareia, sem transparência ── */
-div[class*="st-key-sug_"] button:hover,
-.st-key-btn_voltar button:hover,
-div[class*="st-key-sug_"] button:focus,
-.st-key-btn_voltar button:focus,
-div[class*="st-key-sug_"] button:focus:not(:active),
-.st-key-btn_voltar button:focus:not(:active),
-div[class*="st-key-sug_"] button:active,
-.st-key-btn_voltar button:active {
+/* ── Sugestões Algolia + Voltar: hover clareia; ao clicar (focus/active) volta ao normal ── */
+div[class*="st-key-sug_"] button:hover:not(:focus):not(:active),
+.st-key-btn_voltar button:hover:not(:focus):not(:active) {
     opacity: 1 !important;
     background: #3b3e52 !important;
     border-color: transparent !important;
     color: inherit !important;
     box-shadow: none !important;
 }
-div[class*="st-key-sug_"] button:hover p,
-.st-key-btn_voltar button:hover p,
-div[class*="st-key-sug_"] button:focus p,
-.st-key-btn_voltar button:focus p,
-div[class*="st-key-sug_"] button:active p,
-.st-key-btn_voltar button:active p {
+div[class*="st-key-sug_"] button:focus,
+div[class*="st-key-sug_"] button:focus:hover,
+div[class*="st-key-sug_"] button:active,
+div[class*="st-key-sug_"] button:active:hover,
+.st-key-btn_voltar button:focus,
+.st-key-btn_voltar button:focus:hover,
+.st-key-btn_voltar button:active,
+.st-key-btn_voltar button:active:hover {
     opacity: 1 !important;
+    border-color: rgba(250, 250, 250, 0.2) !important;
     color: inherit !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+div[class*="st-key-sug_"] button p,
+.st-key-btn_voltar button p {
+    opacity: 1 !important;
 }
 /* ── Responsivo mobile ── */
 @media (max-width: 640px) {
