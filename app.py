@@ -159,11 +159,15 @@ div[data-testid="stColumns"]:has(div[data-testid="stTextInput"]) > div[data-test
     padding-top: 1.7rem;
     padding-bottom: 1.5rem;
 }
-/* ── Sugestões Algolia: hover só clareia, sem transparência ── */
+/* ── Sugestões Algolia + Voltar: hover só clareia, sem transparência ── */
 div[class*="st-key-sug_"] button:hover,
+.st-key-btn_voltar button:hover,
 div[class*="st-key-sug_"] button:focus,
+.st-key-btn_voltar button:focus,
 div[class*="st-key-sug_"] button:focus:not(:active),
-div[class*="st-key-sug_"] button:active {
+.st-key-btn_voltar button:focus:not(:active),
+div[class*="st-key-sug_"] button:active,
+.st-key-btn_voltar button:active {
     opacity: 1 !important;
     background: #3b3e52 !important;
     border-color: transparent !important;
@@ -171,8 +175,11 @@ div[class*="st-key-sug_"] button:active {
     box-shadow: none !important;
 }
 div[class*="st-key-sug_"] button:hover p,
+.st-key-btn_voltar button:hover p,
 div[class*="st-key-sug_"] button:focus p,
-div[class*="st-key-sug_"] button:active p {
+.st-key-btn_voltar button:focus p,
+div[class*="st-key-sug_"] button:active p,
+.st-key-btn_voltar button:active p {
     opacity: 1 !important;
     color: inherit !important;
 }
