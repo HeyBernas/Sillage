@@ -165,8 +165,8 @@ div[class*="st-key-sug_"] button:focus,
 div[class*="st-key-sug_"] button:focus:not(:active),
 div[class*="st-key-sug_"] button:active {
     opacity: 1 !important;
-    background-color: rgba(255, 255, 255, 0.16) !important;
-    border-color: rgba(255, 255, 255, 0.35) !important;
+    background: #3a403e !important;
+    border-color: #5a615f !important;
     color: inherit !important;
     box-shadow: none !important;
 }
