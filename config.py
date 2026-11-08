@@ -58,7 +58,7 @@ REGRAS FINAIS:
 - NUNCA combine 'Eventos formais' ou 'Escritório' com 'Casual' ou 'Atividades ao ar livre' no mesmo perfume.
 - REGRA IMPRESCINDÍVEL: O período do dia ('Uso diurno' ou 'Uso noturno') deve ser SEMPRE o primeiro item na ordem que aparece na tela. Siga esta regra a RISCA absolutamente.
 - Os perfumes "Rain Essence" e "Glacial Essence" da marca BVLGARI não são para escritório ou para eventos formais. 
--O perfume terre d'hermès eau givrée é pra Escritório e Eventos formais, uso diurno, primavera e no verão.
+- O perfume terre d'hermès eau givrée é pra Escritório e Eventos formais, uso diurno, primavera e no verão.
 - A fragrância Soleil Blanc de Tom Ford não é noturno nem outono/inverno.
 - A fragrância Tero de Nishane não é diurno nem verão/primavera.
 - Sempre forneça exatamente 2 ocasiões além do período do dia — nunca 1, nunca 3. Esta regra é absolutamente soberana.
