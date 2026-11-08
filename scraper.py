@@ -199,7 +199,7 @@ def _hit_to_dict(hit: dict) -> dict:
     rating_rounded = hit.get("rating_rounded")
     num_reviews    = hit.get("num_reviews") or {}
     godina         = hit.get("godina")
-    GENERO_MAP     = {"male": "Masculino", "female": "Feminino", "unisex": "Unissex"}
+    GENERO_MAP     = {"male": "Masculino", "female": "Feminino", "unisex": "Compartilhável"}
     spol           = GENERO_MAP.get(str(hit.get("spol", "")).lower(), "")
     return {
         "id": pid, "slug": slug, "thumbnail": image_url, "nome": titulo,
