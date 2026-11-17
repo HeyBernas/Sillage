@@ -2,7 +2,7 @@ name: Keep Streamlit apps awake
 
 on:
   schedule:
-    - cron: '0 */4 * * *'   # a cada 4 horas
+    - cron: '0 */8 * * *'   # a cada 8 horas
   workflow_dispatch:         # permite rodar manualmente na aba Actions
 
 jobs:
