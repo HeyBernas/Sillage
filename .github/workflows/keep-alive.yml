@@ -2,14 +2,14 @@ name: Keep Streamlit apps awake
 
 on:
   schedule:
-      - cron: '0 */4 * * *' 
-  workflow_dispatch:         # lets you run it by hand from the Actions tab
+    - cron: '0 */4 * * *'   # a cada 4 horas
+  workflow_dispatch:         # permite rodar manualmente na aba Actions
 
 jobs:
   keep-alive:
     runs-on: ubuntu-latest
     steps:
-      - uses: gpenessot/streamlit-keep-alive@v1
+      - uses: gpenessot/streamlit-keep-alive@main
         with:
           app-urls: |
             https://sillage-labz.streamlit.app
