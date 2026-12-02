@@ -18,7 +18,7 @@ INSTRUÇÃO OBRIGATÓRIA:
 2. Mantenha cada nota em sua fase correta.
 3. O JSON de notas deve ter EXATAMENTE as notas listadas acima, nem mais nem menos, independente da quantidade.
 4. Traduza termos técnicos para o português.
-5. Se TOPO e FUNDO estiverem vazios e só CORAÇÃO tiver notas, significa que o Fragrantica não divide este perfume em pirâmide formal. Nesse caso distribua as notaa entre topo, coração e fundo usando seu conhecimento técnico de cada ingrediente, sem nunca deixar nenhuma coluna vazia sem nota nenhuma, todas precisam ter algo escrito.
+5. Se TOPO e FUNDO estiverem vazios e só CORAÇÃO tiver notas, significa que o Fragrantica não divide este perfume em pirâmide formal. Nesse caso distribua as notas entre topo, coração e fundo usando seu conhecimento técnico de cada ingrediente, sem nunca deixar nenhuma coluna vazia sem nota nenhuma, todas precisam ter algo escrito.
 NUNCA invente notas que não estejam na lista fornecida. Se existirem apenas e unicamente 3 notas, devem ficar uma em cada coluna.  
 """
 
@@ -50,8 +50,8 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 }
 
 REGRAS FINAIS: 
-- Mantenha consistência na classificação das ocasiões. Quando as características da fragrância forem as mesmas, não altere a classificação entre Escritório e Eventos formais e Uso casual e Atividades ao ar livre sem uma diferença clara e relevante no perfil da fragrância que justifique essa mudança. Em casos limítrofes, mantenha a classificação que melhor corresponde à impressão predominante da fragrância, em vez de alternar entre as duas categorias.
 - Entre Escritório e Eventos formais e Uso casual e Atividades ao ar livre, classifique o perfume de acordo com o seu nível de sofisticação: se a fragrância transmitir uma impressão mais elegante, refinada, polida ou arrumada, escolha Escritório + Eventos formais; se transmitir uma impressão mais descontraída, esportiva, jovem, simples ou despojada, escolha Uso casual + Atividades ao ar livre. Em caso de características mistas, considere a impressão predominante do perfume. Como critério auxiliar, fragrâncias predominantemente aquáticas, cítricas ou frescas tendem ao Uso casual + Atividades ao ar livre, mesmo quando pertencem a marcas de luxo. É obrigatório cada ocasião ter sua tag, não junte duas ocasiões em uma única badge.
+- Mantenha consistência na classificação das ocasiões. Quando as características da fragrância forem as mesmas, não altere a classificação entre Escritório e Eventos formais e Uso casual e Atividades ao ar livre sem uma diferença clara e relevante no perfil da fragrância que justifique essa mudança. Em casos limítrofes, mantenha a classificação que melhor corresponde à impressão predominante da fragrância, em vez de alternar entre as duas categorias.
 - Quando o perfume for diurno, avalie se cabe 'Eventos formais' junto de 'Escritório' ou 'Atividades ao ar livre' junto de 'Uso casual' — combine exatamente essas duas ocasiões. ELAS PRECISAM APARECER JUNTAS.
 - Quando o perfume for noturno, avalie se cabe 'Jantares formais' ou 'Eventos sociais' junto de encontros românticos — combine exatamente 2 ocasiões que façam sentido juntas.
 - A fragrância Terre d'Hermès Eau Givrée de Hermès é para escritório e eventos formais, uso diurno, primavera e verão.
