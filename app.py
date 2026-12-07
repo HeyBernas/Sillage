@@ -62,6 +62,8 @@ st.markdown(
 .stApp [data-baseweb="select"] {
     font-family: 'Lato', sans-serif !important;
 }
+/* Escala geral do texto: aumente/diminua este % pra ajustar tudo de uma vez */
+html { font-size: 108% !important; }
 
 /* Background */
 [data-testid="stAppViewContainer"] {
@@ -95,7 +97,7 @@ header[data-testid="stHeader"] {
     border-radius: 12px;
     padding: 12px;
 }
-.perfume-name  { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.1rem; line-height: 1.2; }
+.perfume-name  { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.1rem; line-height: 1.2; }
 .perfume-brand { color: #c9c5bd; font-size: 0.95rem; font-weight: 400; margin-bottom: 0.35rem; }
 .profile-badge {
     display: inline-block;
@@ -888,8 +890,10 @@ if query_confirmada:
 elif not st.session_state.get("loading"):
     st.markdown("""
 <div style="text-align:center; padding: 7rem 0 2.5rem 0;">
-    <div style="font-family:'Playfair Display', serif; font-size:2.2rem; font-weight:500; color:#fff; letter-spacing:0.02em;">✦ Sillage By Bernas</div>
-    <div style="font-size:1.08rem; font-weight:300; color:#f2eee6; margin-top:0.4rem; line-height:1.35; text-shadow: 0 1px 3px rgba(0,0,0,0.98), 0 0 10px rgba(0,0,0,0.88), 0 0 20px rgba(0,0,0,0.55);"> “Perfume não ocupa apenas o ar. Ele cria distância, aproxima memórias e permanece quando a presença já se foi.”</div>
+<div style="padding: 1.6rem 1rem; background: radial-gradient(ellipse at center, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.35) 45%, rgba(0,0,0,0) 75%);">
+    <div style="font-family:'Playfair Display', serif; font-size:2.5rem; font-weight:600; color:#fff; letter-spacing:0.02em; text-shadow: 0 1px 3px rgba(0,0,0,0.95), 0 0 14px rgba(0,0,0,0.75);">✦ Sillage By Bernas</div>
+    <div style="font-size:1.2rem; font-weight:400; color:#f7f3ec; margin-top:0.5rem; line-height:1.4; text-shadow: 0 1px 3px rgba(0,0,0,0.98), 0 0 10px rgba(0,0,0,0.9), 0 0 22px rgba(0,0,0,0.65);"> “Perfume não ocupa apenas o ar. Ele cria distância, aproxima memórias e permanece quando a presença já se foi.”</div>
+</div>
 </div>
 """, unsafe_allow_html=True)
 
