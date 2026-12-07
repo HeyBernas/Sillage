@@ -104,7 +104,7 @@ header[data-testid="stHeader"] {
     color: #c8d8ff;
     border-radius: 20px;
     padding: 1px 10px;
-    font-size: 0.75rem;
+    font-size: 0.85rem;
     margin-bottom: 0.4rem;
 }
 /* Tags ocasião/estação */
