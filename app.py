@@ -187,6 +187,22 @@ div[class*="st-key-sug_"] button p,
 }
 /* ── Responsivo mobile ── */
 @media (max-width: 640px) {
+    /* Ajuste exclusivo do fundo no mobile */
+    [data-testid="stAppViewContainer"] {
+        background-repeat: no-repeat !important;
+        background-position: center calc(50% + 40px) !important;
+    }
+
+    [data-testid="stAppViewContainer"]::before {
+        background: linear-gradient(
+            to bottom,
+            #030303 0px,
+            rgba(3, 3, 3, 0.96) 55px,
+            rgba(3, 3, 3, 0.72) 115px,
+            rgba(0, 0, 0, 0.15) 260px
+        ) !important;
+    }
+
     .perfume-padding {
         padding-top: 0rem !important;
         padding-bottom: 0rem !important;
