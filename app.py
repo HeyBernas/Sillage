@@ -92,7 +92,7 @@ header[data-testid="stHeader"] {
     padding: 12px;
 }
 .perfume-name  { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.1rem; line-height: 1.2; }
-.perfume-brand { color: #a6a6a6; font-size: 0.82rem; font-weight: 500; margin-bottom: 0.35rem; }
+.perfume-brand { color: #c9c5bd; font-size: 0.82rem; font-weight: 500; margin-bottom: 0.35rem; }
 .profile-badge {
     display: inline-block;
     background: #1a3a8f;
