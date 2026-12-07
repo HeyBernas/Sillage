@@ -35,23 +35,23 @@ st.markdown(
 st.markdown(
     """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600;6..96,700&family=Montserrat:wght@400;500;600;700;800&display=swap');
 
-/* Tipografia — Manrope para interface, Cormorant Garamond para títulos */
+/* Tipografia — Montserrat para interface, Bodoni Moda para títulos */
 .stApp,
 .stApp button,
 .stApp input,
 .stApp textarea,
 .stApp [data-testid="stMarkdownContainer"],
 .stApp [data-testid="stCaptionContainer"] {
-    font-family: 'Manrope', sans-serif !important;
+    font-family: 'Montserrat', sans-serif !important;
 }
 
 .stApp h1,
 .stApp h2,
 .stApp h3,
 .stApp .perfume-name {
-    font-family: 'Cormorant Garamond', serif !important;
+    font-family: 'Bodoni Moda', serif !important;
 }
 
 /* Background */
