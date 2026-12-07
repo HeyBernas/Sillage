@@ -101,7 +101,7 @@ header[data-testid="stHeader"] {
 .profile-badge {
     display: inline-block;
     background: #1a3a8f;
-    color: #fafafa;
+    color: #fafafa !important;
     border-radius: 20px;
     padding: 1px 10px;
     font-size: 0.75rem;
