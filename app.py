@@ -49,8 +49,8 @@ st.markdown(
 st.markdown(
     """
 <style>
-/* Tipografia: Cormorant Garamond, mantendo a escala visual original. */
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
+/* Tipografia: Playfair Display (título) + Lato (texto). */
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;500;600&display=swap');
 .stApp,
 .stApp button,
 .stApp input,
@@ -60,8 +60,7 @@ st.markdown(
 .stApp [data-testid="stCaptionContainer"],
 .stApp [data-testid="stMetricValue"],
 .stApp [data-baseweb="select"] {
-    font-family: 'Cormorant Garamond', serif !important;
-    font-size-adjust: 0.46;
+    font-family: 'Lato', sans-serif !important;
 }
 
 /* Background */
@@ -97,7 +96,7 @@ header[data-testid="stHeader"] {
     padding: 12px;
 }
 .perfume-name  { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.1rem; line-height: 1.2; }
-.perfume-brand { color: #c9c5bd; font-size: 0.95rem; font-weight: 500; margin-bottom: 0.35rem; }
+.perfume-brand { color: #c9c5bd; font-size: 0.95rem; font-weight: 400; margin-bottom: 0.35rem; }
 .profile-badge {
     display: inline-block;
     background: #1a3a8f;
@@ -135,7 +134,7 @@ header[data-testid="stHeader"] {
 .notes-inline-item {
     font-size: 0.76rem;
     color: #f0ede5;
-    font-weight: 500;
+    font-weight: 400;
     line-height: 1.3;
 }
 /* Notas sem divisão (perfumes com poucas notas catalogadas) */
@@ -889,8 +888,8 @@ if query_confirmada:
 elif not st.session_state.get("loading"):
     st.markdown("""
 <div style="text-align:center; padding: 7rem 0 2.5rem 0;">
-    <div style="font-size:2.2rem; font-weight:800; color:#fff; letter-spacing:0.02em;">✦ Sillage By Bernas</div>
-    <div style="font-size:1.08rem; font-weight:600; color:#f2eee6; margin-top:0.4rem; line-height:1.35; text-shadow: 0 1px 3px rgba(0,0,0,0.98), 0 0 10px rgba(0,0,0,0.88), 0 0 20px rgba(0,0,0,0.55);"> “Perfume não ocupa apenas o ar. Ele cria distância, aproxima memórias e permanece quando a presença já se foi.”</div>
+    <div style="font-family:'Playfair Display', serif; font-size:2.2rem; font-weight:500; color:#fff; letter-spacing:0.02em;">✦ Sillage By Bernas</div>
+    <div style="font-size:1.08rem; font-weight:300; color:#f2eee6; margin-top:0.4rem; line-height:1.35; text-shadow: 0 1px 3px rgba(0,0,0,0.98), 0 0 10px rgba(0,0,0,0.88), 0 0 20px rgba(0,0,0,0.55);"> “Perfume não ocupa apenas o ar. Ele cria distância, aproxima memórias e permanece quando a presença já se foi.”</div>
 </div>
 """, unsafe_allow_html=True)
 
