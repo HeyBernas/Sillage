@@ -108,7 +108,7 @@ header[data-testid="stHeader"] {
     background: #111118;
     border-radius: 20px;
     padding: 2px 9px;
-    font-size: 0.72rem;
+    font-size: 0.82rem;
     margin: 2px;
     color: #ccc;
 }
