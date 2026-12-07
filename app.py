@@ -46,6 +46,8 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
+st.markdown(
+    """
 <style>
 /* Tipografia: Cormorant Garamond, mantendo a escala visual original. */
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
@@ -78,7 +80,7 @@ header[data-testid="stHeader"] {
     content: "";
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.25);
+    background: rgba(0, 0, 0, 0.15);
     z-index: 0;
 }
 [data-testid="stAppViewBlockContainer"],
@@ -123,7 +125,7 @@ header[data-testid="stHeader"] {
     gap: 8px;
 }
 .notes-inline-title {
-    font-size: 0.60rem;
+    font-size: 0.70rem;
     color: #f0ede5;
     text-transform: uppercase;
     letter-spacing: 0.08em;
@@ -887,8 +889,8 @@ if query_confirmada:
 elif not st.session_state.get("loading"):
     st.markdown("""
 <div style="text-align:center; padding: 7rem 0 2.5rem 0;">
-    <div style="font-size:2.2rem; font-weight:800; color:#fff; letter-spacing:0.02em;">🌟 Sillage By Bernas</div>
-    <div style="font-size:1.08rem; font-weight:600; color:#f2eee6; margin-top:0.4rem; line-height:1.35; text-shadow: 0 1px 3px rgba(0,0,0,0.98), 0 0 10px rgba(0,0,0,0.88), 0 0 20px rgba(0,0,0,0.55);"> “Perfume não ocupa apenas o ar. Ele cria distância, aproxima memórias e permanece quando a presença já se foi.”</div>
+    <div style="font-size:2.2rem; font-weight:800; color:#fff; letter-spacing:0.02em;">✦ Sillage By Bernas</div>
+    <div style="font-size:1.08rem; font-weight:600; color:#f2eee6; margin-top:0.4rem; line-height:1.35; text-shadow: 0 1px 3px rgba(0,0,0,0.98), 0 0 10px rgba(0,0,0,0.88), 0 0 20px rgba(0,0,0,0.55);"> “Perfume não ocupa apenas o ar. Ele cria distância, aproxima memórias e permanece quando a presença já se foi.”.</div>
 </div>
 """, unsafe_allow_html=True)
 
