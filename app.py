@@ -49,8 +49,8 @@ st.markdown(
 st.markdown(
     """
 <style>
-/* Tipografia: Playfair Display (título) + Lato (texto). */
-@import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;500;600&display=swap');
+/* Tipografia: Playfair Display (título, nome, marca, Topo/Coração/Fundo) + Cormorant Garamond (notas) + Lato (resto). */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
 .stApp,
 .stApp button,
 .stApp input,
@@ -62,8 +62,6 @@ st.markdown(
 .stApp [data-baseweb="select"] {
     font-family: 'Lato', sans-serif !important;
 }
-/* Escala geral do texto: aumente/diminua este % pra ajustar tudo de uma vez */
-html { font-size: 108% !important; }
 
 /* Background */
 [data-testid="stAppViewContainer"] {
@@ -97,8 +95,8 @@ header[data-testid="stHeader"] {
     border-radius: 12px;
     padding: 12px;
 }
-.perfume-name  { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.1rem; line-height: 1.2; }
-.perfume-brand { color: #c9c5bd; font-size: 0.95rem; font-weight: 400; margin-bottom: 0.35rem; }
+.perfume-name  { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 600; margin-bottom: 0.1rem; line-height: 1.2; }
+.perfume-brand { font-family: 'Playfair Display', serif; color: #c9c5bd; font-size: 0.95rem; font-weight: 400; margin-bottom: 0.35rem; }
 .profile-badge {
     display: inline-block;
     background: #1a3a8f;
@@ -126,17 +124,20 @@ header[data-testid="stHeader"] {
     gap: 8px;
 }
 .notes-inline-title {
+    font-family: 'Playfair Display', serif;
     font-size: 0.64rem;
     color: #f0ede5;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     margin-bottom: 2px;
-    font-weight: 700;
+    font-weight: 600;
 }
 .notes-inline-item {
+    font-family: 'Cormorant Garamond', serif;
+    font-size-adjust: 0.46;
     font-size: 0.76rem;
     color: #f0ede5;
-    font-weight: 400;
+    font-weight: 600;
     line-height: 1.3;
 }
 /* Notas sem divisão (perfumes com poucas notas catalogadas) */
@@ -891,8 +892,8 @@ elif not st.session_state.get("loading"):
     st.markdown("""
 <div style="text-align:center; padding: 7rem 0 2.5rem 0;">
 <div style="padding: 1.6rem 1rem; background: radial-gradient(ellipse at center, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.35) 45%, rgba(0,0,0,0) 75%);">
-    <div style="font-family:'Playfair Display', serif; font-size:2.5rem; font-weight:600; color:#fff; letter-spacing:0.02em; text-shadow: 0 1px 3px rgba(0,0,0,0.95), 0 0 14px rgba(0,0,0,0.75);">✦ Sillage By Bernas</div>
-    <div style="font-size:1.2rem; font-weight:400; color:#f7f3ec; margin-top:0.5rem; line-height:1.4; text-shadow: 0 1px 3px rgba(0,0,0,0.98), 0 0 10px rgba(0,0,0,0.9), 0 0 22px rgba(0,0,0,0.65);"> “Perfume não ocupa apenas o ar. Ele cria distância, aproxima memórias e permanece quando a presença já se foi.”</div>
+    <div style="font-family:'Playfair Display', serif; font-size:2.2rem; font-weight:500; color:#fff; letter-spacing:0.02em; text-shadow: 0 1px 3px rgba(0,0,0,0.95), 0 0 14px rgba(0,0,0,0.75);">✦ Sillage By Bernas</div>
+    <div style="font-family:'Playfair Display', serif; font-style:italic; font-size:1.08rem; font-weight:400; color:#f2eee6; margin-top:0.4rem; line-height:1.35; text-shadow: 0 1px 3px rgba(0,0,0,0.98), 0 0 10px rgba(0,0,0,0.9), 0 0 22px rgba(0,0,0,0.65);"> “Perfume não ocupa apenas o ar. Ele cria distância, aproxima memórias e permanece quando a presença já se foi.”</div>
 </div>
 </div>
 """, unsafe_allow_html=True)
