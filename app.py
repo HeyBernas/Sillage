@@ -38,10 +38,14 @@ st.set_page_config(
 )
 
 st.markdown(
-    "<script>document.title = 'Sillage By Bernas'</script>",
+    """
+    <script>
+        document.title = 'Sillage By Bernas';
+        document.documentElement.lang = 'pt-BR';
+    </script>
+    """,
     unsafe_allow_html=True,
 )
-st.markdown(
     """
 <style>
 /* Tipografia: Cormorant Garamond, mantendo a escala visual original. */
