@@ -252,7 +252,7 @@ div[class*="st-key-sug_"] button p,
         font-size: 1.1rem !important;
     }
     .notes-inline-item {
-        font-size: 0.64rem !important;
+        font-size: 0.78rem !important;
     }
     .occ-tag {
         font-size: 0.68rem !important;
