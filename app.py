@@ -120,7 +120,7 @@ header[data-testid="stHeader"] {
     gap: 8px;
 }
 .notes-inline-title {
-    font-size: 0.70rem;
+    font-size: 0.60rem;
     color: #f0ede5;
     text-transform: uppercase;
     letter-spacing: 0.08em;
