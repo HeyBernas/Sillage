@@ -92,7 +92,7 @@ header[data-testid="stHeader"] {
     padding: 12px;
 }
 .perfume-name  { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.1rem; line-height: 1.2; }
-.perfume-brand { color: #bbb; font-size: 0.82rem; margin-bottom: 0.35rem; }
+.perfume-brand { color: #a6a6a6; font-size: 0.82rem; font-weight: 500; margin-bottom: 0.35rem; }
 .profile-badge {
     display: inline-block;
     background: #1a3a8f;
@@ -120,16 +120,17 @@ header[data-testid="stHeader"] {
     gap: 8px;
 }
 .notes-inline-title {
-    font-size: 0.65rem;
-    color: #bbb;
+    font-size: 0.70rem;
+    color: #f0ede5;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     margin-bottom: 2px;
     font-weight: 700;
 }
 .notes-inline-item {
-    font-size: 0.72rem;
-    color: #bbb;
+    font-size: 0.76rem;
+    color: #f0ede5;
+    font-weight: 500;
     line-height: 1.3;
 }
 /* Notas sem divisão (perfumes com poucas notas catalogadas) */
@@ -884,7 +885,7 @@ elif not st.session_state.get("loading"):
     st.markdown("""
 <div style="text-align:center; padding: 7rem 0 2.5rem 0;">
     <div style="font-size:2.2rem; font-weight:800; color:#fff; letter-spacing:0.02em;">✦ Sillage By Bernas</div>
-    <div style="font-size:0.95rem; color:#ccc; margin-top:0.4rem;">Busque por qualquer perfume para ver sua pirâmide olfativa real.</div>
+    <div style="font-size:1.08rem; font-weight:600; color:#e8e5de; margin-top:0.4rem;">Busque por qualquer perfume para ver sua pirâmide olfativa real.</div>
 </div>
 """, unsafe_allow_html=True)
 
