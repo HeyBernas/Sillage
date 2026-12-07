@@ -885,7 +885,7 @@ elif not st.session_state.get("loading"):
     st.markdown("""
 <div style="text-align:center; padding: 7rem 0 2.5rem 0;">
     <div style="font-size:2.2rem; font-weight:800; color:#fff; letter-spacing:0.02em;">✦ Sillage By Bernas</div>
-    <div style="font-size:1.08rem; font-weight:600; color:#e8e5de; margin-top:0.4rem;">Busque por qualquer perfume para ver sua pirâmide olfativa real.</div>
+    <div style="font-size:1.08rem; font-weight:600; color:#e8e5de; margin-top:0.4rem;"> “Perfume não ocupa apenas o ar. Ele cria distância, aproxima memórias e permanece quando a presença já se foi.”.</div>
 </div>
 """, unsafe_allow_html=True)
 
