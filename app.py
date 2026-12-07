@@ -203,6 +203,12 @@ div[class*="st-key-sug_"] button p,
 }
 /* ── Responsivo mobile ── */
 @media (max-width: 640px) {
+    /* Centraliza o enquadramento do wallpaper no celular */
+    [data-testid="stAppViewContainer"] {
+        background-position: 43% center !important;
+        background-attachment: scroll !important;
+        background-repeat: no-repeat !important;
+    }
     .perfume-padding {
         padding-top: 0rem !important;
         padding-bottom: 0rem !important;
