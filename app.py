@@ -101,10 +101,10 @@ header[data-testid="stHeader"] {
 .profile-badge {
     display: inline-block;
     background: #1a3a8f;
-    color: #d9e4ff
+    color: #cbd7f7;
     border-radius: 20px;
     padding: 1px 10px;
-    font-size: 0.79rem;
+    font-size: 0.75rem;
     margin-bottom: 0.4rem;
 }
 /* Tags ocasião/estação */
