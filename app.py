@@ -901,33 +901,34 @@ elif not st.session_state.get("loading"):
 </div>
 """, unsafe_allow_html=True)
 
+    st.markdown(
+        """
+        <div style="
+            text-align: center;
+            color: #f2eee8;
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            line-height: 1.45;
+            margin: 0.2rem 0 0.8rem 0;
+            padding: 0 0.25rem;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+        ">
+            Pesquise um perfume pelo nome e explore sua composição olfativa.
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
     _, col_busca, _ = st.columns([2, 12, 2])
     with col_busca:
         texto = st.text_input(
             "Busca",
             value=st.session_state.get("ultimo_nome", ""),
-            placeholder= "Ex:Dior Sauvage, Tobacco Vanille, Malbec...",
+            placeholder="Ex.: Dior Sauvage, Tobacco Vanille, Malbec...",
             key="campo_busca",
             label_visibility="collapsed",
             autocomplete="off",
-        )
-        st.markdown(
-            """
-            <div style="
-                text-align: center;
-                color: #f2eee8;
-                font-family: 'Source Sans 3', sans-serif;
-                font-size: 1rem;
-                font-weight: 600;
-                line-height: 1.45;
-                text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
-                margin-top: 0.55rem;
-                padding: 0 0.25rem;
-            ">
-                Explore a pirâmide olfativa, descubra as notas e conheça cada fragrância.
-            </div>
-            """,
-            unsafe_allow_html=True,
         )
 
     if texto and len(texto.strip()) >= 2:
