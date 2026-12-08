@@ -49,8 +49,7 @@ st.markdown(
 st.markdown(
     """
 <style>
-/* Tipografia: Playfair Display (título, nome, marca, Topo/Coração/Fundo) + Cormorant Garamond (notas) + Lato (resto). */
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Source+Sans+3:wght@400&display=swap');
 .stApp,
 .stApp button,
 .stApp input,
@@ -108,6 +107,7 @@ header[data-testid="stHeader"] {
 }
 /* Tags ocasião/estação */
 .occ-tag {
+    font-family: 'Source Sans 3', sans-serif;
     display: inline-block;
     background: #111118;
     border-radius: 20px;
