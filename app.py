@@ -237,7 +237,7 @@ div[class*="st-key-sug_"] button p,
     }
     /* Tela inicial no celular: título e busca começam mais pra cima (mude o 3rem pra ajustar) */
     .home-hero {
-        padding-top: 1.5rem !important;
+        padding-top: 1rem !important;
     }
     .perfume-card-inner {
         flex-direction: column !important;
