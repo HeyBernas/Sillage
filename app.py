@@ -903,6 +903,24 @@ elif not st.session_state.get("loading"):
 
     _, col_busca, _ = st.columns([2, 12, 2])
     with col_busca:
+        st.markdown(
+            """
+            <div style="
+                font-size: 0.98rem;
+                font-weight: 500;
+                color: #f2eee6;
+                text-align: center;
+                line-height: 1.35;
+                text-shadow: 0 1px 4px rgba(0,0,0,0.95), 0 0 10px rgba(0,0,0,0.8);
+                margin: 0 0 -0.75rem 0;
+                padding: 0;
+            ">
+                Explore a pirâmide olfativa, descubra as notas e conheça cada fragrância.
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
         texto = st.text_input(
             "Busca",
             value=st.session_state.get("ultimo_nome", ""),
@@ -910,21 +928,6 @@ elif not st.session_state.get("loading"):
             key="campo_busca",
             label_visibility="collapsed",
             autocomplete="off",
-        )
-
-        st.markdown(
-            """
-            <div style="
-                font-size: 0.78rem;
-                font-weight: 400;
-                color: #a6a6a6;
-                text-align: center;
-                margin-top: 0.45rem;
-            ">
-                Explore a pirâmide olfativa, descubra as notas e conheça cada fragrância.
-            </div>
-            """,
-            unsafe_allow_html=True,
         )
 
     if texto and len(texto.strip()) >= 2:
