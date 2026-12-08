@@ -903,31 +903,10 @@ elif not st.session_state.get("loading"):
 
     _, col_busca, _ = st.columns([2, 12, 2])
     with col_busca:
-        st.markdown(
-            """
-<div style="
-    display: table;
-    font-size: 0.98rem;
-    font-weight: 500;
-    color: #f2eee6;
-    text-align: center;
-    line-height: 1.35;
-    text-shadow: 0 1px 3px #000, 0 2px 8px #000;
-    background: rgba(0, 0, 0, 0.55);
-    padding: 4px 14px;
-    border-radius: 5px;
-    margin: -0.9rem auto -0.75rem auto;
-">
-    Explore a pirâmide olfativa, descubra as notas e conheça cada fragrância.
-</div>
-            """,
-            unsafe_allow_html=True,
-        )
-
         texto = st.text_input(
             "Busca",
             value=st.session_state.get("ultimo_nome", ""),
-            placeholder="Pesquise qualquer perfume..",
+            placeholder="Pesquise qualquer perfume. Ex:Dior Sauvage, Tobacco Vanille, Malbec...",
             key="campo_busca",
             label_visibility="collapsed",
             autocomplete="off",
