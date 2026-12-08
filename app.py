@@ -912,7 +912,7 @@ elif not st.session_state.get("loading"):
             line-height: 1.45;
             margin: 0.2rem 0 0.8rem 0;
             padding: 0 0.25rem;
-            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 1.05);
         ">
             Pesquise um perfume pelo nome e explore sua composição olfativa.
         </div>
