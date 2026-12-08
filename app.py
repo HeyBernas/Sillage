@@ -912,6 +912,21 @@ elif not st.session_state.get("loading"):
             autocomplete="off",
         )
 
+        st.markdown(
+            """
+            <div style="
+                font-size: 0.78rem;
+                font-weight: 400;
+                color: #a6a6a6;
+                text-align: center;
+                margin-top: 0.45rem;
+            ">
+                Explore a pirâmide olfativa, descubra as notas e conheça cada fragrância.
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
     if texto and len(texto.strip()) >= 2:
         sugestoes = autocomplete_algolia(texto)
         for s in sugestoes:
