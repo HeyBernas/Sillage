@@ -911,6 +911,23 @@ elif not st.session_state.get("loading"):
             label_visibility="collapsed",
             autocomplete="off",
         )
+        st.markdown(
+            """
+            <div style="
+                text-align: center;
+                color: #d0cbc2;
+                font-family: 'Source Sans 3', sans-serif;
+                font-size: 1rem;
+                font-weight: 500;
+                line-height: 1.45;
+                margin-top: 0.55rem;
+                padding: 0 0.25rem;
+            ">
+                Explore a pirâmide olfativa, descubra as notas e conheça cada fragrância.
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
     if texto and len(texto.strip()) >= 2:
         sugestoes = autocomplete_algolia(texto)
