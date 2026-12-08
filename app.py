@@ -134,9 +134,10 @@ header[data-testid="stHeader"] {
 .notes-inline-item {
     font-size: 0.76rem;
     color: #f0ede5;
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1.3;
     font-family: 'Source Serif 3', serif;
+    
 }
 /* Notas sem divisão (perfumes com poucas notas catalogadas) */
 .notes-single { margin-top: 0.4rem; }
