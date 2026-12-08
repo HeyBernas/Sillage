@@ -907,6 +907,7 @@ elif not st.session_state.get("loading"):
             placeholder="Dior Sauvage, Tobacco Vanille, Malbec...",
             key="campo_busca",
             label_visibility="collapsed",
+            autocomplete="off",
         )
 
     if texto and len(texto.strip()) >= 2:
