@@ -912,7 +912,7 @@ elif not st.session_state.get("loading"):
                 text-align: center;
                 line-height: 1.35;
                 text-shadow: 0 1px 4px rgba(0,0,0,0.95), 0 0 10px rgba(0,0,0,0.8);
-                margin: 0 0 -0.75rem 0;
+                margin: -0.5rem 0 -0.75rem 0;
                 padding: 0;
             ">
                 Explore a pirâmide olfativa, descubra as notas e conheça cada fragrância.
@@ -924,7 +924,7 @@ elif not st.session_state.get("loading"):
         texto = st.text_input(
             "Busca",
             value=st.session_state.get("ultimo_nome", ""),
-            placeholder="Pesquise qualquer perfume. Ex:Dior Sauvage, Tobacco Vanille, Malbec...",
+            placeholder="Pesquise qualquer perfume..",
             key="campo_busca",
             label_visibility="collapsed",
             autocomplete="off",
