@@ -95,7 +95,7 @@ header[data-testid="stHeader"] {
     border-radius: 12px;
     padding: 12px;
 }
-.perfume-name  { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.1rem; line-height: 1.2; }
+.perfume-name  { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 600; margin-bottom: 0.1rem; line-height: 1.2; }
 .perfume-brand { color: #c9c5bd; font-size: 0.95rem; font-weight: 500; margin-bottom: 0.35rem; }
 .profile-badge {
     display: inline-block;
