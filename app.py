@@ -905,18 +905,21 @@ elif not st.session_state.get("loading"):
     with col_busca:
         st.markdown(
             """
-            <div style="
-                font-size: 0.98rem;
-                font-weight: 500;
-                color: #f2eee6;
-                text-align: center;
-                line-height: 1.35;
-                text-shadow: 0 1px 4px rgba(0,0,0,0.1), 0 0 10px rgba(0,0,0,0.1);
-                margin: -0.9rem 0 -0.75rem 0;
-                padding: 0;
-            ">
-                Explore a pirâmide olfativa, descubra as notas e conheça cada fragrância.
-            </div>
+<div style="
+    display: table;
+    font-size: 0.98rem;
+    font-weight: 500;
+    color: #f2eee6;
+    text-align: center;
+    line-height: 1.35;
+    text-shadow: 0 1px 3px #000, 0 2px 8px #000;
+    background: rgba(0, 0, 0, 0.55);
+    padding: 4px 14px;
+    border-radius: 5px;
+    margin: -0.9rem auto -0.75rem auto;
+">
+    Explore a pirâmide olfativa, descubra as notas e conheça cada fragrância.
+</div>
             """,
             unsafe_allow_html=True,
         )
