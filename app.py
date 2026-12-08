@@ -96,7 +96,7 @@ header[data-testid="stHeader"] {
     padding: 12px;
 }
 .perfume-name  { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 600; margin-bottom: 0.1rem; line-height: 1.2; }
-.perfume-brand { font-family: 'Lora', serif; color: #c9c5bd; font-size: 0.95rem; font-weight: 530; margin-bottom: 0.35rem; }
+.perfume-brand { font-family: 'Lora', serif; color: #c9c5bd; font-size: 0.95rem; font-weight: 500; margin-bottom: 0.35rem; }
 .profile-badge {
     display: inline-block;
     background: #1a3a8f;
