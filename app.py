@@ -904,7 +904,7 @@ elif not st.session_state.get("loading"):
         texto = st.text_input(
             "Busca",
             value=st.session_state.get("ultimo_nome", ""),
-            placeholder="Ex: Sauvage, Tobacco Vanille, Malbec...",
+            placeholder="Dior Sauvage, Tobacco Vanille, Malbec...",
             key="campo_busca",
             label_visibility="collapsed",
         )
