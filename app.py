@@ -49,7 +49,7 @@ st.markdown(
 st.markdown(
     """
 <style>
-/* Tipografia: Source Sans 3 em todo o app; Playfair Display só no título e na frase de abertura. */
+/* Tipografia: Source Sans 3 em todo o app; Playfair Display no título, na frase de abertura, no nome da fragrância e no nome da marca */
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,700&family=Source+Sans+3:wght@300;400;500;600;700;800&display=swap');
 .stApp,
 .stApp button,
