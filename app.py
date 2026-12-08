@@ -50,7 +50,7 @@ st.markdown(
     """
 <style>
 /* Tipografia: Source Sans 3 em todo o app; Playfair Display no título, na frase de abertura, no nome da fragrância e no nome da marca */
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,700&family=Source+Sans+3:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,700&family=Source+Sans+3:wght@300;400;500;600;700;800&display=swap');
 .stApp,
 .stApp button,
 .stApp input,
@@ -96,7 +96,7 @@ header[data-testid="stHeader"] {
     padding: 12px;
 }
 .perfume-name  { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 600; margin-bottom: 0.1rem; line-height: 1.2; }
-.perfume-brand { font-family: 'Playfair Display', serif; color: #c9c5bd; font-size: 0.95rem; font-weight: 530; margin-bottom: 0.35rem; }
+.perfume-brand { font-family: 'Lora', serif; color: #c9c5bd; font-size: 0.95rem; font-weight: 530; margin-bottom: 0.35rem; }
 .profile-badge {
     display: inline-block;
     background: #1a3a8f;
