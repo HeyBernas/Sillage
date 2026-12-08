@@ -907,12 +907,12 @@ elif not st.session_state.get("loading"):
             text-align: center;
             color: #f2eee8;
             font-family: 'Source Sans 3', sans-serif;
-            font-size: 0.95rem;
+            font-size: 1rem;
             font-weight: 600;
             line-height: 1.45;
             margin: 0.2rem 0 0.8rem 0;
             padding: 0 0.25rem;
-            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
         ">
             Pesquise um perfume pelo nome e explore sua composição olfativa.
         </div>
