@@ -911,8 +911,8 @@ elif not st.session_state.get("loading"):
                 color: #f2eee6;
                 text-align: center;
                 line-height: 1.35;
-                text-shadow: 0 1px 4px rgba(0,0,0,0.95), 0 0 10px rgba(0,0,0,0.8);
-                margin: -0.5rem 0 -0.75rem 0;
+                text-shadow: 0 1px 4px rgba(0,0,0,0.1), 0 0 10px rgba(0,0,0,0.1);
+                margin: -0.9rem 0 -0.75rem 0;
                 padding: 0;
             ">
                 Explore a pirâmide olfativa, descubra as notas e conheça cada fragrância.
