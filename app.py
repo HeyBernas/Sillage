@@ -50,7 +50,7 @@ st.markdown(
     """
 <style>
 /* Tipografia: Source Sans 3 em todo o app; Playfair Display no título, na frase de abertura, no nome da fragrância e no nome da marca */
-@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,700&family=Source+Sans+3:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,700&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500&family=Source+Serif+3:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap');
 .stApp,
 .stApp button,
 .stApp input,
@@ -136,6 +136,7 @@ header[data-testid="stHeader"] {
     color: #f0ede5;
     font-weight: 500;
     line-height: 1.3;
+    font-family: 'Source Serif 3', serif;
     font-style: italic;
 }
 /* Notas sem divisão (perfumes com poucas notas catalogadas) */
