@@ -915,11 +915,12 @@ elif not st.session_state.get("loading"):
             """
             <div style="
                 text-align: center;
-                color: #d0cbc2;
+                color: #f2eee8;
                 font-family: 'Source Sans 3', sans-serif;
                 font-size: 1rem;
-                font-weight: 500;
+                font-weight: 600;
                 line-height: 1.45;
+                text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
                 margin-top: 0.55rem;
                 padding: 0 0.25rem;
             ">
