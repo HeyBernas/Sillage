@@ -130,7 +130,7 @@ header[data-testid="stHeader"] {
 .notes-inline-item {
     font-family: 'Source Serif 4', serif;
     font-size: 0.79rem;
-    color: #d6d3cc;
+    color: #b0aea9;
     font-weight: 540;
     line-height: 1.3;
 }
