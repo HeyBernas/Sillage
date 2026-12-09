@@ -113,12 +113,12 @@ header[data-testid="stHeader"] {
 }
 .notes-inline-title {
     font-family: 'Source 4', serif;
-    font-size: 0.64rem;
+    font-size: 0.71rem;
     color: #d6d3cc;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     margin-bottom: 2px;
-    font-weight: 600;
+    font-weight: 610;
 }
 .notes-inline-item {
     font-family: 'Sora', sans-serif;
