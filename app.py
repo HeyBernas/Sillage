@@ -916,7 +916,7 @@ elif not st.session_state.get("loading"):
         _, col_frase, _ = st.columns([2, 12, 2])
         with col_frase:
             st.markdown("""
-<div style="text-align:center; padding: 0.8rem 0 0 0;">
+<div style="text-align:center; padding: 0.3rem 0 0 0;">
     <div style="font-family:'Playfair Display', serif; font-style:normal; font-size:0.95rem; font-weight:550; color:#d6d3cc; line-height:1.4;">“Perfume não ocupa apenas o ar. Ele cria distância, aproxima memórias e permanece quando a presença já se foi.”</div>
 </div>
 """, unsafe_allow_html=True)
