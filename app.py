@@ -917,7 +917,7 @@ elif not st.session_state.get("loading"):
         with col_frase:
             st.markdown("""
 <div style="text-align:center; padding: 0.5rem 0 0 0;">
-    <div style="font-family:'Playfair Display', serif; font-style:italic; font-size:0.95rem; font-weight:560; color:#FFFFFF; line-height:1.4; text-shadow: 0 1px 3px rgba(0,0,0,0.9), 0 0 10px rgba(0,0,0,0.8), 0 0 22px rgba(0,0,0,0.65);">“Perfume não ocupa apenas o ar. Ele cria distância, aproxima memórias e permanece quando a presença já se foi.”</div>
+    <div style="font-family:'Playfair Display', serif; font-style:italic; font-size:0.95rem; font-weight:560; color:#e6e2da; line-height:1.4; text-shadow: 0 1px 3px rgba(0,0,0,0.9), 0 0 10px rgba(0,0,0,0.8), 0 0 22px rgba(0,0,0,0.65);">“Perfume não ocupa apenas o ar. Ele cria distância, aproxima memórias e permanece quando a presença já se foi.”</div>
 </div>
 """, unsafe_allow_html=True)
         st.markdown('<div style="min-height: 280px"></div>', unsafe_allow_html=True)
