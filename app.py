@@ -119,12 +119,13 @@ header[data-testid="stHeader"] {
     gap: 8px;
 }
 .notes-inline-title {
+    font-family: 'Source Serif 4', serif;
     font-size: 0.64rem;
-    color: #bbb;
+    color: #d6d3cc;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     margin-bottom: 2px;
-    font-weight: 700;
+    font-weight: 600;
 }
 .notes-inline-item {
     font-family: 'Source Serif 4', serif;
