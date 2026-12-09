@@ -121,7 +121,7 @@ header[data-testid="stHeader"] {
     font-weight: 610;
 }
 .notes-inline-item {
-    font-family: 'Sora', sans-serif;
+    font-family: 'Lora', 'serif;
     font-size: 0.79rem;
     color: #b0aea9;
     font-weight: 540;
