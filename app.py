@@ -91,7 +91,7 @@ header[data-testid="stHeader"] {
     color: #d1deff;
     border-radius: 20px;
     padding: 1px 10px;
-    font-size: 0.80rem;
+    font-size: 0.75rem;
     font-weight: 500;
     font-family: 'Lora', serif; font-style: italic;
     margin-bottom: 0.4rem;
@@ -105,6 +105,7 @@ header[data-testid="stHeader"] {
     font-size: 0.74rem;
     margin: 2px;
     color: #ccc;
+    font-family: 'Lora', serif; 
 }
 /* Pirâmide de notas */
 .notes-inline {
