@@ -107,11 +107,11 @@ header[data-testid="stHeader"] {
     display: inline-block;
     background: #111118;
     border-radius: 20px;
-    padding: 2px 9px;
+    padding: 2px 9px
     font-size: 0.74rem;
     margin: 2px;
     color: #ccc;
-    font-family: 'Playfair display', serif; 
+    font-family: 'Lora', serif; 
 }
 /* Pirâmide de notas */
 .notes-inline {
