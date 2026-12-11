@@ -88,11 +88,11 @@ header[data-testid="stHeader"] {
 .profile-badge {
     display: inline-block;
     background: #1a3a8f;
-    color: #c8d8ff;
+    color: #d1deff;
     border-radius: 20px;
     padding: 1px 10px;
     font-size: 0.80rem;
-    font-weight: 400;
+    font-weight: 500;
     font-family: 'Lora', serif; font-style: italic;
     margin-bottom: 0.4rem;
 }
