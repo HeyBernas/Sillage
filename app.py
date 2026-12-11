@@ -115,7 +115,7 @@ header[data-testid="stHeader"] {
     gap: 8px;
 }
 .notes-inline-title {
-    font-family: 'Source 4', serif;
+    font-family: 'Source serif 4';
     font-size: 0.71rem;
     color: #d6d3cc;
     text-transform: uppercase;
