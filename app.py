@@ -92,7 +92,8 @@ header[data-testid="stHeader"] {
     border-radius: 20px;
     padding: 1px 10px;
     font-size: 0.80rem;
-    font-family: 'Lora', serif;
+    font-weight: 400;
+    font-family: 'Lora', serif; font-style: italic;
     margin-bottom: 0.4rem;
 }
 /* Tags ocasião/estação */
