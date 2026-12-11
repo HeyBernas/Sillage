@@ -185,7 +185,6 @@ div[class*="st-key-sug_"] button:hover:not(:focus):not(:active),
     background: #3b3e52 !important;
     border-color: transparent !important;
     color: inherit !important;
-    font-family: 'Lora', serif !important;
     box-shadow: none !important;
 }
 div[class*="st-key-sug_"] button:focus,
