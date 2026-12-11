@@ -89,6 +89,7 @@ header[data-testid="stHeader"] {
     display: inline-block;
     background: #1a3a8f;
     color: #c8d8ff;
+    font-family: 'Lora', serif; color: #bbb; font-size: 1rem; font-style: italic; font-weight: 500; margin-bottom: 0.35rem; }
     border-radius: 20px;
     padding: 1px 10px;
     font-size: 0.80rem;
