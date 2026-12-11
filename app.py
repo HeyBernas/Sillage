@@ -36,7 +36,7 @@ st.markdown(
     """
 <style>
 /* Tipografia: Source Sans 3 (base), Playfair Display (título e nome da fragrância), Lora (marca) e Source Serif 4 (notas) */
-@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,700&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500&family=Sora:wght@300..700&family=Source+Serif+4:ital,wght@0,400..700;1,400..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,700&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500&family=Source+Serif+4:ital,wght@0,400..700;1,400..700&display=swap');
 .stApp,
 .stApp button,
 .stApp input,
