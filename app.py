@@ -100,7 +100,6 @@ header[data-testid="stHeader"] {
     font-family: 'Playfair Display', serif;
     font-size: 0.78rem;
     color: #F2F0EF;
-    font-weight: 520;
     margin: 4px 0 2px;
 }
 /* Tags ocasião/estação */
@@ -110,6 +109,7 @@ header[data-testid="stHeader"] {
     border-radius: 20px;
     padding: 2px 9px;
     font-size: 0.74rem;
+    font-weight: 500;
     margin: 2px;
     color: #ccc;
     font-family: 'Playfair Display', serif;
