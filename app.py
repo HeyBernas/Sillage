@@ -111,7 +111,7 @@ header[data-testid="stHeader"] {
     font-size: 0.74rem;
     margin: 2px;
     color: #ccc;
-    font-family: 'Lora', serif; 
+    font-family: 'Playfair Display', serif;
 }
 /* Pirâmide de notas */
 .notes-inline {
