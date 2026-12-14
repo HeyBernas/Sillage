@@ -186,6 +186,7 @@ div[class*="st-key-sug_"] button:hover:not(:focus):not(:active),
     opacity: 1 !important;
     background: #3b3e52 !important;
     border-color: transparent !important;
+    font-family: 'Lora', serif
     color: inherit !important;
     box-shadow: none !important;
 }
