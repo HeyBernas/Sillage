@@ -6,7 +6,7 @@ Busque um perfume e veja a pirâmide olfativa real, a família olfativa e as oca
 
 Projeto pessoal e educacional, feito por prazer. Sem vínculo com o Fragrantica, com a Groq ou com qualquer marca de perfume citada.
 
-O que ele faz
+O que ele faz:
 Você digita o nome de um perfume e recebe sugestões enquanto digita.
 O app busca a página do perfume no Fragrantica e extrai as notas (topo, coração e fundo), os acordes e a classificação oficial.
 Esses dados reais vão para um LLM, que devolve a família olfativa, as ocasiões e as estações.
