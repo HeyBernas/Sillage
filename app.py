@@ -112,6 +112,8 @@ header[data-testid="stHeader"] {
     font-weight: 500;
     margin: 2px;
     color: #ccc;
+    font-family: 'Lora', serif;
+    font-style: oblique
 
 }
 /* Pirâmide de notas */
