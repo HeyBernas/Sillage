@@ -113,7 +113,7 @@ header[data-testid="stHeader"] {
     margin: 2px;
     color: #ccc;
     font-family: 'Lora', serif;
-    font-style: italic
+    font-style: bold
 }
 /* Pirâmide de notas */
 .notes-inline {
