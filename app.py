@@ -93,7 +93,7 @@ header[data-testid="stHeader"] {
     padding: 1px 10px;
     font-size: 0.77rem;
     font-weight: 500;
-    font-family: 'Lora', serif; font-style: italic;
+    font-family: 'Lora', serif;
     margin-bottom: 0.4rem;
 }
 .perfume-meta {
