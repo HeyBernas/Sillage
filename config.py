@@ -5,6 +5,7 @@ REGRA DE FIDELIDADE:
 Você deve agir como um espelho dos dados fornecidos.
 Se o contexto diz que um perfume tem 20 notas, você deve listar as 20.
 Omissão de notas é considerado erro grave.
+Variação de inferência de ocasião, estação do ano e período do dia é considerado erro grave.
 """
 
 NOTAS_REAIS_TEMPLATE = """
