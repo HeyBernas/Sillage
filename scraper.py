@@ -29,11 +29,53 @@ USER_AGENTS = [
 ]
 
 ALGOLIA_URL = "https://fgvi612dfz-dsn.algolia.net/1/indexes/*/queries"
-ALGOLIA_PARAMS = {
-    "x-algolia-agent": "Algolia for JavaScript (4.26.0); Browser (lite); autocomplete-core (1.17.4); autocomplete-js (1.17.4)",
-    "x-algolia-api-key": st.secrets["ALGOLIA_API_KEY"],
-    "x-algolia-application-id": "FGVI612DFZ",
-}
+ALGOLIA_AGENT = "Algolia for JavaScript (4.26.0); Browser (lite); autocomplete-core (1.17.4); autocomplete-js (1.17.4)"
+ALGOLIA_APP_ID = "FGVI612DFZ"
+
+# O Fragrantica gera uma chave de busca nova a cada visita (validade de ~20 dias) e a
+# embute no HTML da página: `let toAbby = "..."; let validUntil = 1799964434;`.
+# Buscamos essa chave no site e guardamos por 6h. Se falhar, usa ALGOLIA_API_KEY dos secrets.
+_CHAVE_ALGOLIA_RE = re.compile(r'let\s+toAbby\s*=\s*"([^"]+)"')
+_VALIDADE_ALGOLIA_RE = re.compile(r"let\s+validUntil\s*=\s*(\d+)")
+_MARGEM_VALIDADE_SEG = 6 * 3600   # só aceita chave que ainda vale por mais de 6h
+_PAUSA_APOS_FALHA_SEG = 10 * 60   # depois de uma falha, não insiste no site por 10 min
+_busca_chave_pausada_ate = 0.0
+
+
+@st.cache_data(ttl=6 * 3600, show_spinner=False)
+def _buscar_chave_algolia_no_site() -> str:
+    # Se levantar exceção, o st.cache_data NÃO guarda o resultado (falhas não ficam em cache).
+    resp = requests.get(FRAGRANTICA_DOMAIN + "/", headers=HEADERS_FRAG, timeout=10)
+    resp.raise_for_status()
+    achou_chave = _CHAVE_ALGOLIA_RE.search(resp.text)
+    if not achou_chave:
+        raise ValueError("chave não encontrada no HTML")
+    achou_validade = _VALIDADE_ALGOLIA_RE.search(resp.text)
+    if achou_validade and int(achou_validade.group(1)) < time.time() + _MARGEM_VALIDADE_SEG:
+        raise ValueError("a chave encontrada já venceu ou está pra vencer")
+    return achou_chave.group(1)
+
+
+def _chave_algolia() -> str:
+    global _busca_chave_pausada_ate
+    if time.time() >= _busca_chave_pausada_ate:
+        try:
+            return _buscar_chave_algolia_no_site()
+        except Exception as e:
+            _busca_chave_pausada_ate = time.time() + _PAUSA_APOS_FALHA_SEG
+            print(f"[algolia] não consegui pegar a chave no site ({e}); usando a dos secrets")
+    try:
+        return st.secrets.get("ALGOLIA_API_KEY", "")
+    except Exception:
+        return ""
+
+
+def _algolia_params() -> dict:
+    return {
+        "x-algolia-agent": ALGOLIA_AGENT,
+        "x-algolia-api-key": _chave_algolia(),
+        "x-algolia-application-id": ALGOLIA_APP_ID,
+    }
 
 FRAGRANTICA_DOMAIN = "https://www.fragrantica.com.br"
 
@@ -117,7 +159,7 @@ def autocomplete_algolia(query: str) -> list[dict]:
         ]
     }
     try:
-        resp = requests.post(ALGOLIA_URL, params=ALGOLIA_PARAMS, json=payload, headers=ALGOLIA_HEADERS, timeout=5)
+        resp = requests.post(ALGOLIA_URL, params=_algolia_params(), json=payload, headers=ALGOLIA_HEADERS, timeout=5)
         resp.raise_for_status()
         resultados = resp.json()["results"]
         vistos = set()
@@ -178,7 +220,7 @@ def buscar_perfume_por_id(pid: str) -> dict | None:
         }]
     }
     try:
-        resp = requests.post(ALGOLIA_URL, params=ALGOLIA_PARAMS, json=payload, headers=ALGOLIA_HEADERS, timeout=8)
+        resp = requests.post(ALGOLIA_URL, params=_algolia_params(), json=payload, headers=ALGOLIA_HEADERS, timeout=8)
         resp.raise_for_status()
         hits = resp.json()["results"][0]["hits"]
         if not hits:
@@ -227,7 +269,7 @@ def buscar_perfume_algolia(nome: str) -> dict | None:
         ]
     }
     try:
-        resp = requests.post(ALGOLIA_URL, params=ALGOLIA_PARAMS, json=payload, headers=ALGOLIA_HEADERS, timeout=8)
+        resp = requests.post(ALGOLIA_URL, params=_algolia_params(), json=payload, headers=ALGOLIA_HEADERS, timeout=8)
         resp.raise_for_status()
         resultados = resp.json()["results"]
         vistos = set()
