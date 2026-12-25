@@ -1,5 +1,6 @@
 import random
 import time
+from datetime import datetime, timezone
 import requests
 from bs4 import BeautifulSoup
 import re
@@ -53,6 +54,12 @@ def _buscar_chave_algolia_no_site() -> str:
     achou_validade = _VALIDADE_ALGOLIA_RE.search(resp.text)
     if achou_validade and int(achou_validade.group(1)) < time.time() + _MARGEM_VALIDADE_SEG:
         raise ValueError("a chave encontrada já venceu ou está pra vencer")
+    validade = (
+        datetime.fromtimestamp(int(achou_validade.group(1)), timezone.utc).strftime("%d/%m/%Y")
+        if achou_validade else "?"
+    )
+    # Só roda quando o cache está vazio (no máximo ~4x por dia): confirma nos logs que a busca funcionou.
+    print(f"[algolia] chave nova obtida do site (validade até {validade})")
     return achou_chave.group(1)
 
 
