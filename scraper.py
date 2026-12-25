@@ -59,7 +59,7 @@ def _buscar_chave_algolia_no_site() -> str:
         if achou_validade else "?"
     )
     # Só roda quando o cache está vazio (no máximo ~4x por dia): confirma nos logs que a busca funcionou.
-    print(f"[algolia] chave nova obtida do site (validade até {validade})")
+    print(f"[algolia] chave nova obtida do site (validade até {validade})", flush=True)
     return achou_chave.group(1)
 
 
@@ -70,7 +70,7 @@ def _chave_algolia() -> str:
             return _buscar_chave_algolia_no_site()
         except Exception as e:
             _busca_chave_pausada_ate = time.time() + _PAUSA_APOS_FALHA_SEG
-            print(f"[algolia] não consegui pegar a chave no site ({e}); usando a dos secrets")
+            print(f"[algolia] não consegui pegar a chave no site ({e}); usando a dos secrets", flush=True)
     try:
         return st.secrets.get("ALGOLIA_API_KEY", "")
     except Exception:
