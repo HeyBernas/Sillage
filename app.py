@@ -608,7 +608,7 @@ IMPORTANTE:
         ]
 
     response = client.chat.completions.create(
-        model="openai/gpt-oss-120b", messages=mensagens, temperature=0, seed=42
+        model="openai/gpt-oss-120b", messages=mensagens, temperature=0
     )
     dados = extract_json(response.choices[0].message.content)
     dados = corrigir_nome(dados, nome)
