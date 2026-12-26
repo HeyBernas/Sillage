@@ -24,7 +24,7 @@ Algolia (autocomplete) → página do Fragrantica (BeautifulSoup)
 | Arquivo | Responsabilidade |
 |---|---|
 | `app.py` | Interface, montagem do perfil olfativo e pós-processamento do resultado |
-| `scraper.py` | Busca/autocomplete e extração dos dados do Fragrantica |
+| `scraper.py` | Busca/autocomplete, obtenção automática da chave de busca do Algolia e extração dos dados do Fragrantica |
 | `config.py` | Prompts enviados ao LLM |
 
 ## Decisões de projeto
@@ -46,7 +46,7 @@ Interface em duas telas. A busca e o card do perfume são telas separadas.
 - Ocasião e estação são inferência, não verdade. O mesmo perfume pode vir um pouco diferente entre duas consultas, por conta de variações inerentes ao modelo. Perfumes ambíguos dividem opiniões até entre pessoas.
 -  Linhas com muitos flankers parecidos, como a Armani Code, são difíceis de separar pelo nome.
 - Depende da estrutura do Fragrantica. Se o site mudar o HTML ou bloquear requisições, a extração das notas falha.
-- O tempo da busca depende do Fragrantica e do LLM que responder.
+- O tempo da busca depende do Fragrantica e do LLM.
 - O plano gratuito do Groq tem limite de uso, e a busca falha se ele estiver indisponível.
 - Perfumes com muitas notas geram um card mais alto.
 
