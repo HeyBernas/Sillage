@@ -539,30 +539,32 @@ def garantir_aquatico_por_acordes(profile: str, accords: list) -> str:
 
 
 def chamar_llm(client, mensagens: list) -> str:
-    """Tenta o Gemini primeiro; se falhar ou bater no limite, usa o Groq."""
+    """Usa o Groq; se falhar ou bater no limite, usa o Gemini."""
     inicio = time.time()
     try:
+        # sem novas tentativas: no limite, passa direto para o Gemini
+        response = client.with_options(max_retries=0, timeout=30).chat.completions.create(
+            model="openai/gpt-oss-120b", messages=mensagens, temperature=0
+        )
+        texto = response.choices[0].message.content
+        extract_json(texto)  # resposta sem JSON válido também vai para o Gemini
+        print(f"Respondido pelo Groq em {time.time() - inicio:.1f}s", flush=True)
+        return texto
+    except Exception as erro_groq:
         chave = st.secrets.get("GEMINI_API_KEY") or os.environ.get("GEMINI_API_KEY")
-        if chave:
-            r = requests.post(
-                "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
-                headers={"Authorization": f"Bearer {chave}"},
-                json={"model": "gemini-3.5-flash-lite", "messages": mensagens, "temperature": 0},
-                timeout=12,
-            )
-            r.raise_for_status()
-            texto = r.json()["choices"][0]["message"]["content"]
-            extract_json(texto)  # resposta sem JSON válido também cai no Groq
-            print(f"Respondido pelo Gemini em {time.time() - inicio:.1f}s", flush=True)
-            return texto
-    except Exception as e:
-        print(f"Gemini falhou, usando Groq: {type(e).__name__}: {e} (após {time.time() - inicio:.1f}s)", flush=True)
+        if not chave:
+            raise
+        print(f"Groq falhou, usando Gemini: {type(erro_groq).__name__}: {erro_groq}", flush=True)
 
-    response = client.chat.completions.create(
-        model="openai/gpt-oss-120b", messages=mensagens, temperature=0
+    r = requests.post(
+        "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        headers={"Authorization": f"Bearer {chave}"},
+        json={"model": "gemini-3.5-flash-lite", "messages": mensagens, "temperature": 0},
+        timeout=30,
     )
-    print(f"Respondido pelo Groq (total {time.time() - inicio:.1f}s)", flush=True)
-    return response.choices[0].message.content
+    r.raise_for_status()
+    print(f"Respondido pelo Gemini (total {time.time() - inicio:.1f}s)", flush=True)
+    return r.json()["choices"][0]["message"]["content"]
 
 
 def buscar_perfume(nome: str, pid: str | None = None) -> dict:
