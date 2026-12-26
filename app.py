@@ -538,23 +538,40 @@ def garantir_aquatico_por_acordes(profile: str, accords: list) -> str:
     return " ".join(termos)
 
 
+@st.cache_resource
+def pausa_groq() -> dict:
+    """Compartilhado entre todos os usuários: até quando não chamar o Groq."""
+    return {"ate": 0.0}
+
+
 def chamar_llm(client, mensagens: list) -> str:
     """Usa o Groq; se falhar ou bater no limite, usa o Gemini."""
     inicio = time.time()
-    try:
-        # sem novas tentativas: no limite, passa direto para o Gemini
-        response = client.with_options(max_retries=0, timeout=30).chat.completions.create(
-            model="openai/gpt-oss-120b", messages=mensagens, temperature=0
-        )
-        texto = response.choices[0].message.content
-        extract_json(texto)  # resposta sem JSON válido também vai para o Gemini
-        print(f"Respondido pelo Groq em {time.time() - inicio:.1f}s", flush=True)
-        return texto
-    except Exception as erro_groq:
-        chave = st.secrets.get("GEMINI_API_KEY") or os.environ.get("GEMINI_API_KEY")
-        if not chave:
-            raise
-        print(f"Groq falhou, usando Gemini: {type(erro_groq).__name__}: {erro_groq}", flush=True)
+    chave = st.secrets.get("GEMINI_API_KEY") or os.environ.get("GEMINI_API_KEY")
+    pausa = pausa_groq()
+
+    # sem chave do Gemini não há reserva, então tenta o Groq mesmo em pausa
+    if not chave or inicio >= pausa["ate"]:
+        try:
+            # sem novas tentativas: no limite, passa direto para o Gemini
+            response = client.with_options(max_retries=0, timeout=30).chat.completions.create(
+                model="openai/gpt-oss-120b", messages=mensagens, temperature=0
+            )
+            texto = response.choices[0].message.content
+            extract_json(texto)  # resposta sem JSON válido também vai para o Gemini
+            print(f"Respondido pelo Groq em {time.time() - inicio:.1f}s", flush=True)
+            return texto
+        except Exception as erro_groq:
+            if getattr(erro_groq, "status_code", None) == 429:
+                try:
+                    espera = float(erro_groq.response.headers["retry-after"])
+                except Exception:
+                    espera = 60.0
+                pausa["ate"] = time.time() + espera
+                print(f"Groq em pausa por {espera:.0f}s", flush=True)
+            if not chave:
+                raise
+            print(f"Groq falhou, usando Gemini: {type(erro_groq).__name__}: {erro_groq}", flush=True)
 
     r = requests.post(
         "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
