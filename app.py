@@ -114,6 +114,7 @@ header[data-testid="stHeader"] {
     margin: 2px;
     color: #ccc;
     font-family: 'Lora', serif;
+    font-style: italic
 }
 /* Pirâmide de notas */
 .notes-inline {
@@ -344,48 +345,6 @@ def extrair_notas_do_html(html: str) -> dict | None:
     return None
 
 
-def extrair_metadados_do_html(html: str) -> dict:
-    try:
-        soup = BeautifulSoup(html, "html.parser")
-        resultado = {
-            "name": None, "brand": None, "year": None, "perfumer": None,
-            "concentration": None, "gender": None, "accords": [],
-            "occasions": [], "seasons": [],
-        }
-        title_tag = soup.find("title")
-        if title_tag:
-            title_text = title_tag.get_text()
-            for conc in ["Eau de Parfum", "Eau de Toilette", "Eau de Cologne",
-                         "Parfum", "Extrait de Parfum", "Eau Fraîche"]:
-                if conc.lower() in title_text.lower():
-                    resultado["concentration"] = conc
-                    break
-        accord_divs = soup.find_all("div", class_=re.compile(r"accord-box|main-accord|accord-bar", re.I))
-        for div in accord_divs:
-            name = div.get_text().strip()
-            if name and len(name) < 40 and name not in resultado["accords"]:
-                resultado["accords"].append(name)
-        return resultado
-    except Exception as e:
-        return {}
-
-
-def corrigir_marca_e_nome(dados: dict, marca_scraper: str | None = None) -> dict:
-    if marca_scraper:
-        dados["brand"] = marca_scraper
-        return dados
-    nome_lower = dados.get("name", "").lower()
-    for kw in ["essencial", "kaiak", "homen", "luna", "ília", "humor", "biografia", "ekos"]:
-        if kw in nome_lower:
-            dados["brand"] = "Natura"
-            return dados
-    for kw in ["malbec", "lily", "egeo", "quasar", "floratta", "coffee", "insensatez", "arbo"]:
-        if kw in nome_lower:
-            dados["brand"] = "O Boticário"
-            return dados
-    return dados
-
-
 def corrigir_nome(dados: dict, nome_busca: str) -> dict:
     nome = dados.get("name", "").strip()
     lixos = ["for men", "and men", "and women", "pour femme"]
@@ -499,19 +458,12 @@ def formatar_profile(profile: str) -> str:
 def profile_aquatico_do_classification(classification_raw: str | None, accords: list) -> str | None:
     if not classification_raw or ("aquat" not in classification_raw.lower() and "marinh" not in classification_raw.lower()):
         return None
-    trad_simples = {
-        "woody": "Amadeirado", "oriental": "Oriental", "floral": "Floral",
-        "fresh": "Fresco", "spicy": "Especiado", "citrus": "Cítrico",
-        "aromatic": "Aromático", "green": "Verde", "fruity": "Frutado",
-        "gourmand": "Gourmand", "chypre": "Chipre", "leather": "Couro",
-        "aquatic": "Aquático", "amber": "Âmbar", "warm": "Quente", "soft": "Suave",
-    }
     palavras = classification_raw.lower().split()
     resto = []
     for p in palavras:
         if "aquat" in p or "marinh" in p:
             continue
-        traduzido = trad_simples.get(p, p.capitalize())
+        traduzido = p.capitalize()
         if traduzido not in resto:
             resto.append(traduzido)
     resultado = ["Aquático"] + resto[:1]
@@ -576,7 +528,7 @@ def chamar_llm(client, mensagens: list) -> str:
         f"https://api.cloudflare.com/client/v4/accounts/{conta}/ai/v1/chat/completions",
         headers={"Authorization": f"Bearer {token}"},
         # sem max_tokens a Cloudflare corta a resposta em 256 tokens
-        json={"model": "@cf/openai/gpt-oss-20b", "messages": mensagens,
+        json={"model": "@cf/openai/gpt-oss-120b", "messages": mensagens,
               "temperature": 0, "max_tokens": 4096, "reasoning_effort": "low"},
         timeout=60,
     )
@@ -616,8 +568,6 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
         perfume_oficial = scraper.get_perfume_data(frag_url)
     st.session_state["perfume_image"] = image_url
 
-    html_para_meta = html_content
-    metadados_html = extrair_metadados_do_html(html_para_meta) if html_para_meta else {}
 
     origem_notas = "IA (Conhecimento Prévio)"
     notas_contexto = ""
@@ -654,7 +604,6 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
                         heart=", ".join(notas_reais["heart"]) if notas_reais["heart"] else "não encontrado",
                         base=", ".join(notas_reais["base"]) if notas_reais["base"] else "não encontrado",
                     )
-                    html_para_meta = html_content
         except Exception as e:
             pass
             
@@ -711,8 +660,8 @@ IMPORTANTE:
 
     dados = extract_json(chamar_llm(client, mensagens))
     dados = corrigir_nome(dados, nome)
-    marca_scraper = (perfume_oficial or {}).get("brand")
-    dados = corrigir_marca_e_nome(dados, marca_scraper)
+    if marca:  # scraper ou Algolia: vale mais que a marca dita pelo modelo
+        dados["brand"] = marca
 
     dados["profile"] = garantir_gourmand_do_classification(
         dados["profile"], fonte.get("classification")
