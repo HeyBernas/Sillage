@@ -537,6 +537,32 @@ def garantir_aquatico_por_acordes(profile: str, accords: list) -> str:
     return " ".join(termos)
 
 
+def chamar_llm(client, mensagens: list) -> str:
+    """Tenta o Gemini primeiro; se falhar ou bater no limite, usa o Groq."""
+    try:
+        chave = st.secrets.get("GEMINI_API_KEY") or os.environ.get("GEMINI_API_KEY")
+        if chave:
+            r = requests.post(
+                "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+                headers={"Authorization": f"Bearer {chave}"},
+                json={"model": "gemini-3.8-flash", "messages": mensagens, "temperature": 0},
+                timeout=30,
+            )
+            r.raise_for_status()
+            texto = r.json()["choices"][0]["message"]["content"]
+            extract_json(texto)  # resposta sem JSON válido também cai no Groq
+            print("Respondido pelo Gemini", flush=True)
+            return texto
+    except Exception as e:
+        print(f"Gemini falhou, usando Groq: {type(e).__name__}: {e}", flush=True)
+
+    response = client.chat.completions.create(
+        model="openai/gpt-oss-120b", messages=mensagens, temperature=0
+    )
+    print("Respondido pelo Groq", flush=True)
+    return response.choices[0].message.content
+
+
 def buscar_perfume(nome: str, pid: str | None = None) -> dict:
     cache_key = f"{nome.strip().lower()}::{pid or ''}"
     if cache_key in st.session_state.get("cache_perfumes", {}):
@@ -638,9 +664,7 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
     if not contexto_marca and algolia and algolia.get("nome"):
         contexto_marca = f"\nNome oficial: {algolia['nome']}"
 
-    response = client.chat.completions.create(
-        model="openai/gpt-oss-120b",
-        messages=[
+    mensagens = [
             {"role": "system", "content": SYSTEM_PROMPT},
             {
                 "role": "user",
@@ -660,11 +684,9 @@ IMPORTANTE:
 {JSON_FORMAT_PROMPT}
 """,
             },
-        ],
-        temperature=0,
-    )
+        ]
 
-    dados = extract_json(response.choices[0].message.content)
+    dados = extract_json(chamar_llm(client, mensagens))
     dados = corrigir_nome(dados, nome)
     marca_scraper = (perfume_oficial or {}).get("brand")
     dados = corrigir_marca_e_nome(dados, marca_scraper)
