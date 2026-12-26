@@ -687,6 +687,7 @@ IMPORTANTE:
         ]
 
     dados = extract_json(chamar_llm(client, mensagens))
+    print(f"Ocasiões do modelo para {nome}: {dados.get('occasions')}", flush=True)
     dados["occasions"] = ajustar_ocasioes(dados.get("occasions"))
     dados = corrigir_nome(dados, nome)
     if marca:  # scraper ou Algolia: vale mais que a marca dita pelo modelo
