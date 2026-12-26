@@ -499,6 +499,14 @@ def chamar_llm(client, mensagens: list) -> str:
     return response.choices[0].message.content
 
 
+@st.cache_data(ttl=12 * 3600, max_entries=500, show_spinner=False)
+def chamar_llm_com_cache(_client, mensagens: list) -> str:
+    """Mesmo prompt em até 12h reaproveita a resposta e não gasta tokens da Groq."""
+    texto = chamar_llm(_client, mensagens)
+    extract_json(texto)  # resposta inválida levanta erro e não entra no cache
+    return texto
+
+
 # ── Ocasiões e estações ──────────────────────────────────────────────────────
 # O modelo devolve notas de 0 a 10 e o código decide as badges. Os limiares
 # ficam aqui pra ajustar sem mexer no prompt (empate vai pro lado diurno/casual).
@@ -535,7 +543,9 @@ def montar_ocasioes_e_estacoes(dados: dict) -> dict:
 
     if noturnidade is None or formalidade is None or None in quatro:
         if dados.get("occasions") and dados.get("seasons"):
-            return dados  # o modelo respondeu no formato antigo
+            # o modelo respondeu no formato antigo (config.py desatualizado?)
+            print(f"[notas] ATENÇÃO: {dados.get('name')} veio no formato antigo, sem notas", flush=True)
+            return dados
         raise ValueError("Resposta sem as notas de ocasião e estação")
 
     primavera, verao, outono, inverno = quatro
@@ -685,7 +695,7 @@ IMPORTANTE:
             },
         ]
 
-    dados = extract_json(chamar_llm(client, mensagens))
+    dados = extract_json(chamar_llm_com_cache(client, mensagens))
     dados = montar_ocasioes_e_estacoes(dados)
     dados = corrigir_nome(dados, nome)
     if marca:  # scraper ou Algolia: vale mais que a marca dita pelo modelo
