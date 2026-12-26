@@ -577,7 +577,7 @@ def chamar_llm(client, mensagens: list) -> str:
         headers={"Authorization": f"Bearer {token}"},
         # sem max_tokens a Cloudflare corta a resposta em 256 tokens
         json={"model": "@cf/openai/gpt-oss-120b", "messages": mensagens,
-              "temperature": 0, "max_tokens": 4096},
+              "temperature": 0, "max_tokens": 4096, "reasoning_effort": "low"},
         timeout=60,
     )
     r.raise_for_status()
