@@ -10,6 +10,8 @@ import requests
 import streamlit as st
 import streamlit.components.v1 as components
 
+from overrides import aplicar_overrides
+
 from config import (
     JSON_FORMAT_PROMPT,
     NOTAS_NAO_ENCONTRADAS,
@@ -489,19 +491,60 @@ def garantir_aquatico_por_acordes(profile: str, accords: list) -> str:
     return " ".join(termos)
 
 
+MODELOS_GROQ = (
+    "openai/gpt-oss-120b",
+    "qwen/qwen3.8-27b",
+    "openai/gpt-oss-20b",
+)
+VERSAO_CACHE_LLM = "fallback-json-v2"
+
+
+def _erro_recuperavel_groq(erro: Exception) -> bool:
+    """Só troca de modelo em limite, instabilidade ou falha de conexão."""
+    status = getattr(erro, "status_code", None)
+    if status == 429 or (isinstance(status, int) and 500 <= status <= 599):
+        return True
+    nome_erro = type(erro).__name__.lower()
+    return "connection" in nome_erro or "timeout" in nome_erro
+
+
 def chamar_llm(client, mensagens: list) -> str:
-    """Chama o Groq."""
-    inicio = time.time()
-    response = client.chat.completions.create(
-        model="openai/gpt-oss-120b", messages=mensagens, temperature=0
-    )
-    print(f"Respondido pelo Groq em {time.time() - inicio:.1f}s", flush=True)
-    return response.choices[0].message.content
+    """Tenta modelos Groq em cascata quando há erro recuperável."""
+    ultimo_erro = None
+
+    for modelo in MODELOS_GROQ:
+        inicio = time.time()
+        try:
+            response = client.chat.completions.create(
+                model=modelo,
+                messages=mensagens,
+                temperature=0,
+                response_format={"type": "json_object"},
+            )
+            texto = response.choices[0].message.content
+            if not texto:
+                raise ValueError(f"O modelo {modelo} retornou conteúdo vazio.")
+            print(
+                f"Respondido por {modelo} em {time.time() - inicio:.1f}s",
+                flush=True,
+            )
+            return texto
+        except Exception as erro:
+            ultimo_erro = erro
+            if not _erro_recuperavel_groq(erro):
+                raise
+            print(
+                f"[fallback] {modelo} falhou de forma recuperável ({erro}); "
+                "tentando o próximo modelo...",
+                flush=True,
+            )
+
+    raise ultimo_erro
 
 
 @st.cache_data(ttl=12 * 3600, max_entries=500, show_spinner=False)
-def chamar_llm_com_cache(_client, mensagens: list) -> str:
-    """Mesmo prompt em até 12h reaproveita a resposta e não gasta tokens da Groq."""
+def chamar_llm_com_cache(_client, mensagens: list, versao_cache: str) -> str:
+    """Reaproveita a resposta do mesmo prompt por 12h; versão invalida cache antigo."""
     texto = chamar_llm(_client, mensagens)
     extract_json(texto)  # resposta inválida levanta erro e não entra no cache
     return texto
@@ -563,6 +606,9 @@ def montar_ocasioes_e_estacoes(dados: dict) -> dict:
             estacoes_final = ["Primavera", "Verão"]
         else:
             estacoes_final = ["Outono", "Inverno"]
+
+    ocasioes = dados.pop("_occasions_override", ocasioes)
+    estacoes_final = dados.pop("_seasons_override", estacoes_final)
 
     print(
         f"[notas] {dados.get('name')}: noturnidade={noturnidade:g} formalidade={formalidade:g} "
@@ -695,8 +741,9 @@ IMPORTANTE:
             },
         ]
 
-    dados = extract_json(chamar_llm_com_cache(client, mensagens))
-    dados = montar_ocasioes_e_estacoes(dados)
+    dados = extract_json(
+        chamar_llm_com_cache(client, mensagens, VERSAO_CACHE_LLM)
+    )
     dados = corrigir_nome(dados, nome)
     if marca:  # scraper ou Algolia: vale mais que a marca dita pelo modelo
         dados["brand"] = marca
@@ -715,24 +762,6 @@ IMPORTANTE:
                 dados["profile"], fonte.get("accords", [])
             )
 
-
-    # Exceção: o Fragrantica classifica como "Oriental Cítrico", mas o consenso é Oriental Frutado
-    if "erba pura" in dados["name"].lower():
-        dados["profile"] = "Oriental Frutado"
-    
-    # Exceção: o LLM classificava como diurno; o perfume é noturno e romântico
-    if "armani code" in dados["name"].lower() and "women" in dados["name"].lower():
-        dados["occasions"] = ["Uso noturno", "Encontros românticos", "Jantares formais"]
-        dados["seasons"] = ["Outono", "Inverno"]
-
-     # Easter egg
-    if "secretions magnifiques" in dados["name"].lower():
-        dados["notes"] = {
-            "top": ["Bom senso"],
-            "heart": ["Ainda dá tempo de fechar essa aba"],
-            "base": ["Arrependimento eterno"],
-            "unified": [],
-        }
 
     dados["profile"] = (
         dados["profile"]
@@ -768,9 +797,10 @@ IMPORTANTE:
 
     # Easter egg
     dados["profile"] = formatar_profile(dados["profile"])
-    if "secretions magnifiques" in dados["name"].lower():
-        dados["profile"] = "Por que diabos você pesquisaria esse perfume seu louco"
-
+    # Exceções específicas ficam isoladas em overrides.py.
+    # Aplicar depois dos ajustes de perfil evita que a limpeza sobrescreva easter eggs.
+    dados = aplicar_overrides(dados, marca=marca)
+    dados = montar_ocasioes_e_estacoes(dados)
 
     if algolia:
         dados["_rating"] = algolia.get("rating")
