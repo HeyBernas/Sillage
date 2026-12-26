@@ -1,5 +1,4 @@
 import json
-import time
 import os
 import re
 from bs4 import BeautifulSoup
@@ -89,12 +88,12 @@ header[data-testid="stHeader"] {
 .profile-badge {
     display: inline-block;
     background: #1a3a8f;
-    color: #e8effc;
+    color: #d9e4fc;
     border-radius: 20px;
     padding: 1px 10px;
     font-size: 0.77rem;
     font-weight: 500;
-    font-family: 'Lora', serif;
+    font-family: 'Lora', serif; font-style: italic;
     margin-bottom: 0.4rem;
 }
 .perfume-meta {
@@ -114,7 +113,7 @@ header[data-testid="stHeader"] {
     margin: 2px;
     color: #ccc;
     font-family: 'Lora', serif;
-
+    font-style: italic
 }
 /* Pirâmide de notas */
 .notes-inline {
@@ -345,6 +344,48 @@ def extrair_notas_do_html(html: str) -> dict | None:
     return None
 
 
+def extrair_metadados_do_html(html: str) -> dict:
+    try:
+        soup = BeautifulSoup(html, "html.parser")
+        resultado = {
+            "name": None, "brand": None, "year": None, "perfumer": None,
+            "concentration": None, "gender": None, "accords": [],
+            "occasions": [], "seasons": [],
+        }
+        title_tag = soup.find("title")
+        if title_tag:
+            title_text = title_tag.get_text()
+            for conc in ["Eau de Parfum", "Eau de Toilette", "Eau de Cologne",
+                         "Parfum", "Extrait de Parfum", "Eau Fraîche"]:
+                if conc.lower() in title_text.lower():
+                    resultado["concentration"] = conc
+                    break
+        accord_divs = soup.find_all("div", class_=re.compile(r"accord-box|main-accord|accord-bar", re.I))
+        for div in accord_divs:
+            name = div.get_text().strip()
+            if name and len(name) < 40 and name not in resultado["accords"]:
+                resultado["accords"].append(name)
+        return resultado
+    except Exception as e:
+        return {}
+
+
+def corrigir_marca_e_nome(dados: dict, marca_scraper: str | None = None) -> dict:
+    if marca_scraper:
+        dados["brand"] = marca_scraper
+        return dados
+    nome_lower = dados.get("name", "").lower()
+    for kw in ["essencial", "kaiak", "homen", "luna", "ília", "humor", "biografia", "ekos"]:
+        if kw in nome_lower:
+            dados["brand"] = "Natura"
+            return dados
+    for kw in ["malbec", "lily", "egeo", "quasar", "floratta", "coffee", "insensatez", "arbo"]:
+        if kw in nome_lower:
+            dados["brand"] = "O Boticário"
+            return dados
+    return dados
+
+
 def corrigir_nome(dados: dict, nome_busca: str) -> dict:
     nome = dados.get("name", "").strip()
     lixos = ["for men", "and men", "and women", "pour femme"]
@@ -496,60 +537,6 @@ def garantir_aquatico_por_acordes(profile: str, accords: list) -> str:
     return " ".join(termos)
 
 
-MODELOS_GROQ = ["openai/gpt-oss-20b", "openai/gpt-oss-120b"]  # em ordem de preferência
-
-
-@st.cache_resource
-def pausa_groq() -> dict:
-    """Compartilhado entre os usuários: até quando não chamar cada modelo do Groq."""
-    return {}
-
-
-def chamar_llm(client, mensagens: list) -> str:
-    """Tenta os modelos do Groq em ordem; se nenhum responder, usa o Gemini."""
-    inicio = time.time()
-    chave = st.secrets.get("GEMINI_API_KEY") or os.environ.get("GEMINI_API_KEY")
-    pausa = pausa_groq()
-    ultimo_erro = None
-
-    for modelo in MODELOS_GROQ:
-        # sem chave do Gemini não há reserva final, então tenta mesmo em pausa
-        if chave and time.time() < pausa.get(modelo, 0.0):
-            continue
-        try:
-            # sem novas tentativas: no limite, passa direto para o próximo
-            response = client.with_options(max_retries=0, timeout=30).chat.completions.create(
-                model=modelo, messages=mensagens, temperature=0
-            )
-            texto = response.choices[0].message.content
-            extract_json(texto)  # resposta sem JSON válido também vai para o próximo
-            print(f"Respondido pelo {modelo} em {time.time() - inicio:.1f}s", flush=True)
-            return texto
-        except Exception as erro:
-            ultimo_erro = erro
-            if getattr(erro, "status_code", None) == 429:
-                try:
-                    espera = float(erro.response.headers["retry-after"])
-                except Exception:
-                    espera = 60.0
-                pausa[modelo] = time.time() + espera
-                print(f"{modelo} em pausa por {espera:.0f}s", flush=True)
-            print(f"{modelo} falhou: {type(erro).__name__}: {erro}", flush=True)
-
-    if not chave:
-        raise ultimo_erro
-
-    r = requests.post(
-        "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
-        headers={"Authorization": f"Bearer {chave}"},
-        json={"model": "gemini-3.5-flash-lite", "messages": mensagens, "temperature": 0},
-        timeout=30,
-    )
-    r.raise_for_status()
-    print(f"Respondido pelo Gemini (total {time.time() - inicio:.1f}s)", flush=True)
-    return r.json()["choices"][0]["message"]["content"]
-
-
 def buscar_perfume(nome: str, pid: str | None = None) -> dict:
     cache_key = f"{nome.strip().lower()}::{pid or ''}"
     if cache_key in st.session_state.get("cache_perfumes", {}):
@@ -580,6 +567,8 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
         perfume_oficial = scraper.get_perfume_data(frag_url)
     st.session_state["perfume_image"] = image_url
 
+    html_para_meta = html_content
+    metadados_html = extrair_metadados_do_html(html_para_meta) if html_para_meta else {}
 
     origem_notas = "IA (Conhecimento Prévio)"
     notas_contexto = ""
@@ -616,6 +605,7 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
                         heart=", ".join(notas_reais["heart"]) if notas_reais["heart"] else "não encontrado",
                         base=", ".join(notas_reais["base"]) if notas_reais["base"] else "não encontrado",
                     )
+                    html_para_meta = html_content
         except Exception as e:
             pass
             
@@ -648,7 +638,9 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
     if not contexto_marca and algolia and algolia.get("nome"):
         contexto_marca = f"\nNome oficial: {algolia['nome']}"
 
-    mensagens = [
+    response = client.chat.completions.create(
+        model="openai/gpt-oss-120b",
+        messages=[
             {"role": "system", "content": SYSTEM_PROMPT},
             {
                 "role": "user",
@@ -668,12 +660,14 @@ IMPORTANTE:
 {JSON_FORMAT_PROMPT}
 """,
             },
-        ]
+        ],
+        temperature=0,
+    )
 
-    dados = extract_json(chamar_llm(client, mensagens))
+    dados = extract_json(response.choices[0].message.content)
     dados = corrigir_nome(dados, nome)
-    if marca:  # scraper ou Algolia: vale mais que a marca dita pelo modelo
-        dados["brand"] = marca
+    marca_scraper = (perfume_oficial or {}).get("brand")
+    dados = corrigir_marca_e_nome(dados, marca_scraper)
 
     dados["profile"] = garantir_gourmand_do_classification(
         dados["profile"], fonte.get("classification")
