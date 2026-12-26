@@ -576,7 +576,7 @@ def chamar_llm(client, mensagens: list) -> str:
     r = requests.post(
         "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
         headers={"Authorization": f"Bearer {chave}"},
-        json={"model": "gemini-3.5-flash-lite", "messages": mensagens, "temperature": 0},
+        json={"model": "gemini-3.5-flash-lite", "messages": mensagens, "temperature": 0, "reasoning_effort": "medium"},
         timeout=30,
     )
     r.raise_for_status()
