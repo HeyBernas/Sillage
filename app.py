@@ -488,53 +488,14 @@ def garantir_aquatico_por_acordes(profile: str, accords: list) -> str:
     return " ".join(termos)
 
 
-@st.cache_resource
-def pausa_groq() -> dict:
-    """Compartilhado entre os usuários: até quando não chamar o Groq."""
-    return {"ate": 0.0}
-
-
 def chamar_llm(client, mensagens: list) -> str:
-    """Usa o Groq; se falhar ou bater no limite, usa o mesmo modelo na Cloudflare."""
+    """Chama o Groq."""
     inicio = time.time()
-    conta = st.secrets.get("CLOUDFLARE_ACCOUNT_ID") or os.environ.get("CLOUDFLARE_ACCOUNT_ID")
-    token = st.secrets.get("CLOUDFLARE_API_TOKEN") or os.environ.get("CLOUDFLARE_API_TOKEN")
-    reserva = bool(conta and token)
-    pausa = pausa_groq()
-
-    if not reserva or inicio >= pausa["ate"]:
-        try:
-            response = client.with_options(max_retries=0, timeout=30).chat.completions.create(
-                model="openai/gpt-oss-120b", messages=mensagens, temperature=0
-            )
-            texto = response.choices[0].message.content
-            extract_json(texto)  # resposta sem JSON válido também vai para a reserva
-            print(f"Respondido pelo Groq em {time.time() - inicio:.1f}s", flush=True)
-            return texto
-        except Exception as erro:
-            if getattr(erro, "status_code", None) == 429:
-                try:
-                    espera = float(erro.response.headers["retry-after"])
-                except Exception:
-                    espera = 60.0
-                pausa["ate"] = time.time() + espera
-                print(f"Groq em pausa por {espera:.0f}s", flush=True)
-            if not reserva:
-                raise
-            print(f"Groq falhou, usando Cloudflare: {type(erro).__name__}: {erro}", flush=True)
-
-    r = requests.post(
-        f"https://api.cloudflare.com/client/v4/accounts/{conta}/ai/v1/chat/completions",
-        headers={"Authorization": f"Bearer {token}"},
-        # sem max_tokens a Cloudflare corta a resposta em 256 tokens
-        json={"model": "@cf/openai/gpt-oss-20b", "messages": mensagens,
-              "temperature": 0, "max_tokens": 4096, "reasoning_effort": "low"},
-        timeout=60,
+    response = client.chat.completions.create(
+        model="openai/gpt-oss-120b", messages=mensagens, temperature=0
     )
-    r.raise_for_status()
-    texto = r.json()["choices"][0]["message"]["content"]
-    print(f"Respondido pela Cloudflare (total {time.time() - inicio:.1f}s)", flush=True)
-    return texto
+    print(f"Respondido pelo Groq em {time.time() - inicio:.1f}s", flush=True)
+    return response.choices[0].message.content
 
 
 def buscar_perfume(nome: str, pid: str | None = None) -> dict:
