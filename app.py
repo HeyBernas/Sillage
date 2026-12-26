@@ -549,22 +549,6 @@ def chamar_llm(client, mensagens: list) -> str:
     print(f"Respondido pelo Gemini (total {time.time() - inicio:.1f}s)", flush=True)
     return r.json()["choices"][0]["message"]["content"]
 
-def ajustar_ocasioes(ocasioes: list) -> list:
-    """Força o resultado a ser um dos três conjuntos, já com a badge de período."""
-    recebidas = [str(o).strip().lower() for o in ocasioes or []]
-
-    def pontos(conjunto):
-        badge, *nomes = [c.lower() for c in conjunto]
-        achadas = [i for i, o in enumerate(recebidas) if o in nomes]
-        # mais ocasiões em comum vence; depois a badge; depois o que veio primeiro
-        return (len(achadas), badge in recebidas, -achadas[0] if achadas else 0)
-
-    melhor = max(CONJUNTOS_OCASIOES, key=pontos)
-    if pontos(melhor)[:2] == (0, False):
-        print(f"Ocasiões fora da lista: {ocasioes}", flush=True)
-        return ocasioes
-    return list(melhor)
-
 
 def buscar_perfume(nome: str, pid: str | None = None) -> dict:
     cache_key = f"{nome.strip().lower()}::{pid or ''}"
@@ -687,8 +671,6 @@ IMPORTANTE:
         ]
 
     dados = extract_json(chamar_llm(client, mensagens))
-    print(f"Ocasiões do modelo para {nome}: {dados.get('occasions')}", flush=True)
-    dados["occasions"] = ajustar_ocasioes(dados.get("occasions"))
     dados = corrigir_nome(dados, nome)
     if marca:  # scraper ou Algolia: vale mais que a marca dita pelo modelo
         dados["brand"] = marca
