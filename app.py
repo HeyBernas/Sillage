@@ -345,22 +345,6 @@ def extrair_notas_do_html(html: str) -> dict | None:
     return None
 
 
-def corrigir_marca_e_nome(dados: dict, marca_scraper: str | None = None) -> dict:
-    if marca_scraper:
-        dados["brand"] = marca_scraper
-        return dados
-    nome_lower = dados.get("name", "").lower()
-    for kw in ["essencial", "kaiak", "homen", "luna", "ília", "humor", "biografia", "ekos"]:
-        if kw in nome_lower:
-            dados["brand"] = "Natura"
-            return dados
-    for kw in ["malbec", "lily", "egeo", "quasar", "floratta", "coffee", "insensatez", "arbo"]:
-        if kw in nome_lower:
-            dados["brand"] = "O Boticário"
-            return dados
-    return dados
-
-
 def corrigir_nome(dados: dict, nome_busca: str) -> dict:
     nome = dados.get("name", "").strip()
     lixos = ["for men", "and men", "and women", "pour femme"]
@@ -705,8 +689,8 @@ IMPORTANTE:
     dados = extract_json(chamar_llm(client, mensagens))
     dados["occasions"] = ajustar_ocasioes(dados.get("occasions"))
     dados = corrigir_nome(dados, nome)
-    marca_scraper = (perfume_oficial or {}).get("brand")
-    dados = corrigir_marca_e_nome(dados, marca_scraper)
+    if marca:  # scraper ou Algolia: vale mais que a marca dita pelo modelo
+        dados["brand"] = marca
 
     dados["profile"] = garantir_gourmand_do_classification(
         dados["profile"], fonte.get("classification")
