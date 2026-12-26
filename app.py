@@ -345,32 +345,6 @@ def extrair_notas_do_html(html: str) -> dict | None:
     return None
 
 
-def extrair_metadados_do_html(html: str) -> dict:
-    try:
-        soup = BeautifulSoup(html, "html.parser")
-        resultado = {
-            "name": None, "brand": None, "year": None, "perfumer": None,
-            "concentration": None, "gender": None, "accords": [],
-            "occasions": [], "seasons": [],
-        }
-        title_tag = soup.find("title")
-        if title_tag:
-            title_text = title_tag.get_text()
-            for conc in ["Eau de Parfum", "Eau de Toilette", "Eau de Cologne",
-                         "Parfum", "Extrait de Parfum", "Eau Fraîche"]:
-                if conc.lower() in title_text.lower():
-                    resultado["concentration"] = conc
-                    break
-        accord_divs = soup.find_all("div", class_=re.compile(r"accord-box|main-accord|accord-bar", re.I))
-        for div in accord_divs:
-            name = div.get_text().strip()
-            if name and len(name) < 40 and name not in resultado["accords"]:
-                resultado["accords"].append(name)
-        return resultado
-    except Exception as e:
-        return {}
-
-
 def corrigir_marca_e_nome(dados: dict, marca_scraper: str | None = None) -> dict:
     if marca_scraper:
         dados["brand"] = marca_scraper
@@ -638,8 +612,6 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
         perfume_oficial = scraper.get_perfume_data(frag_url)
     st.session_state["perfume_image"] = image_url
 
-    html_para_meta = html_content
-    metadados_html = extrair_metadados_do_html(html_para_meta) if html_para_meta else {}
 
     origem_notas = "IA (Conhecimento Prévio)"
     notas_contexto = ""
@@ -676,7 +648,6 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
                         heart=", ".join(notas_reais["heart"]) if notas_reais["heart"] else "não encontrado",
                         base=", ".join(notas_reais["base"]) if notas_reais["base"] else "não encontrado",
                     )
-                    html_para_meta = html_content
         except Exception as e:
             pass
             
