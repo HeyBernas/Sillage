@@ -114,6 +114,7 @@ header[data-testid="stHeader"] {
     margin: 2px;
     color: #ccc;
     font-family: 'Lora', serif;
+    font-style: italic
 }
 /* Pirâmide de notas */
 .notes-inline {
@@ -505,11 +506,11 @@ def chamar_llm(client, mensagens: list) -> str:
     if not reserva or inicio >= pausa["ate"]:
         try:
             response = client.with_options(max_retries=0, timeout=30).chat.completions.create(
-                model="openai/gpt-oss-120b", messages=mensagens, temperature=0
+                model="qwen/qwen3.8-27b", messages=mensagens, temperature=0
             )
             texto = response.choices[0].message.content
             extract_json(texto)  # resposta sem JSON válido também vai para a reserva
-            print(f"Respondido pelo Groq em {time.time() - inicio:.1f}s", flush=True)
+            print(f"Respondido pelo Qwen (Groq) em {time.time() - inicio:.1f}s", flush=True)
             return texto
         except Exception as erro:
             if getattr(erro, "status_code", None) == 429:
@@ -527,7 +528,7 @@ def chamar_llm(client, mensagens: list) -> str:
         f"https://api.cloudflare.com/client/v4/accounts/{conta}/ai/v1/chat/completions",
         headers={"Authorization": f"Bearer {token}"},
         # sem max_tokens a Cloudflare corta a resposta em 256 tokens
-        json={"model": "@cf/openai/gpt-oss-20b", "messages": mensagens,
+        json={"model": "@cf/openai/gpt-oss-120b", "messages": mensagens,
               "temperature": 0, "max_tokens": 4096, "reasoning_effort": "low"},
         timeout=60,
     )
