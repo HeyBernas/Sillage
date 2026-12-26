@@ -576,12 +576,36 @@ def chamar_llm(client, mensagens: list) -> str:
     r = requests.post(
         "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
         headers={"Authorization": f"Bearer {chave}"},
-        json={"model": "gemini-3.5-flash-lite", "messages": mensagens, "temperature": 0, "reasoning_effort": "medium"},
+        json={"model": "gemini-3.5-flash-lite", "messages": mensagens, "temperature": 0},
         timeout=30,
     )
     r.raise_for_status()
     print(f"Respondido pelo Gemini (total {time.time() - inicio:.1f}s)", flush=True)
     return r.json()["choices"][0]["message"]["content"]
+
+
+CONJUNTOS_OCASIOES = [
+    ["Uso diurno", "Uso casual", "Atividades ao ar livre"],
+    ["Uso diurno", "Escritório", "Eventos formais"],
+    ["Uso noturno", "Encontros românticos", "Jantares formais"],
+]
+
+
+def ajustar_ocasioes(ocasioes: list) -> list:
+    """Força o resultado a ser um dos três conjuntos, já com a badge de período."""
+    recebidas = [str(o).strip().lower() for o in ocasioes or []]
+
+    def pontos(conjunto):
+        badge, *nomes = [c.lower() for c in conjunto]
+        achadas = [i for i, o in enumerate(recebidas) if o in nomes]
+        # mais ocasiões em comum vence; depois a badge; depois o que veio primeiro
+        return (len(achadas), badge in recebidas, -achadas[0] if achadas else 0)
+
+    melhor = max(CONJUNTOS_OCASIOES, key=pontos)
+    if pontos(melhor)[:2] == (0, False):
+        print(f"Ocasiões fora da lista: {ocasioes}", flush=True)
+        return ocasioes
+    return list(melhor)
 
 
 def buscar_perfume(nome: str, pid: str | None = None) -> dict:
@@ -708,6 +732,7 @@ IMPORTANTE:
         ]
 
     dados = extract_json(chamar_llm(client, mensagens))
+    dados["occasions"] = ajustar_ocasioes(dados.get("occasions"))
     dados = corrigir_nome(dados, nome)
     marca_scraper = (perfume_oficial or {}).get("brand")
     dados = corrigir_marca_e_nome(dados, marca_scraper)
