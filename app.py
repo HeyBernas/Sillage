@@ -1,8 +1,6 @@
 import json
-import time
 import os
 import re
-import unicodedata
 from bs4 import BeautifulSoup
 from PIL import Image
 from groq import Groq
@@ -489,92 +487,6 @@ def garantir_aquatico_por_acordes(profile: str, accords: list) -> str:
     return " ".join(termos)
 
 
-def chamar_llm(client, mensagens: list) -> str:
-    """Chama o Groq."""
-    inicio = time.time()
-    response = client.chat.completions.create(
-        model="openai/gpt-oss-120b", messages=mensagens, temperature=0
-    )
-    print(f"Respondido pelo Groq em {time.time() - inicio:.1f}s", flush=True)
-    return response.choices[0].message.content
-
-
-@st.cache_data(ttl=12 * 3600, max_entries=500, show_spinner=False)
-def chamar_llm_com_cache(_client, mensagens: list) -> str:
-    """Mesmo prompt em até 12h reaproveita a resposta e não gasta tokens da Groq."""
-    texto = chamar_llm(_client, mensagens)
-    extract_json(texto)  # resposta inválida levanta erro e não entra no cache
-    return texto
-
-
-# ── Ocasiões e estações ──────────────────────────────────────────────────────
-# O modelo devolve notas de 0 a 10 e o código decide as badges. Os limiares
-# ficam aqui pra ajustar sem mexer no prompt (empate vai pro lado diurno/casual).
-LIMIAR_NOTURNO = 6    # noturnidade >= 6  -> "Uso noturno"
-LIMIAR_FORMAL = 6     # formalidade >= 6  -> Escritório + Eventos formais
-LIMIAR_ANO_TODO = 6   # média quente e média fria >= 6 -> as quatro estações
-
-OCASIOES_NOTURNO = ["Uso noturno", "Jantares formais", "Encontros românticos"]
-OCASIOES_DIURNO_FORMAL = ["Uso diurno", "Escritório", "Eventos formais"]
-OCASIOES_DIURNO_CASUAL = ["Uso diurno", "Uso casual", "Atividades ao ar livre"]
-
-
-def _nota(valor):
-    try:
-        return max(0.0, min(10.0, float(valor)))
-    except (TypeError, ValueError):
-        return None
-
-
-def _sem_acento(texto: str) -> str:
-    return "".join(
-        c for c in unicodedata.normalize("NFD", str(texto).lower())
-        if unicodedata.category(c) != "Mn"
-    )
-
-
-def montar_ocasioes_e_estacoes(dados: dict) -> dict:
-    """Converte noturnidade, formalidade e estacoes em dados['occasions'] e dados['seasons']."""
-    bruto = dados.get("estacoes") if isinstance(dados.get("estacoes"), dict) else {}
-    estacoes = {_sem_acento(k): _nota(v) for k, v in bruto.items()}
-    noturnidade = _nota(dados.get("noturnidade"))
-    formalidade = _nota(dados.get("formalidade"))
-    quatro = [estacoes.get(k) for k in ("primavera", "verao", "outono", "inverno")]
-
-    if noturnidade is None or formalidade is None or None in quatro:
-        if dados.get("occasions") and dados.get("seasons"):
-            # o modelo respondeu no formato antigo (config.py desatualizado?)
-            print(f"[notas] ATENÇÃO: {dados.get('name')} veio no formato antigo, sem notas", flush=True)
-            return dados
-        raise ValueError("Resposta sem as notas de ocasião e estação")
-
-    primavera, verao, outono, inverno = quatro
-    quente = (primavera + verao) / 2
-    frio = (outono + inverno) / 2
-
-    if noturnidade >= LIMIAR_NOTURNO:
-        ocasioes = OCASIOES_NOTURNO
-        estacoes_final = ["Outono", "Inverno"]  # encontro romântico nunca é primavera/verão
-    else:
-        ocasioes = OCASIOES_DIURNO_FORMAL if formalidade >= LIMIAR_FORMAL else OCASIOES_DIURNO_CASUAL
-        if quente >= LIMIAR_ANO_TODO and frio >= LIMIAR_ANO_TODO:
-            estacoes_final = ["Primavera", "Verão", "Outono", "Inverno"]
-        elif quente >= frio:
-            estacoes_final = ["Primavera", "Verão"]
-        else:
-            estacoes_final = ["Outono", "Inverno"]
-
-    print(
-        f"[notas] {dados.get('name')}: noturnidade={noturnidade:g} formalidade={formalidade:g} "
-        f"primavera={primavera:g} verao={verao:g} outono={outono:g} inverno={inverno:g} "
-        f"-> {ocasioes[0]}, {ocasioes[1]}, {estacoes_final[0]}..{estacoes_final[-1]}",
-        flush=True,
-    )
-    dados["occasions"] = list(ocasioes)
-    dados["seasons"] = estacoes_final
-    return dados
-
-
 def buscar_perfume(nome: str, pid: str | None = None) -> dict:
     cache_key = f"{nome.strip().lower()}::{pid or ''}"
     if cache_key in st.session_state.get("cache_perfumes", {}):
@@ -695,8 +607,10 @@ IMPORTANTE:
             },
         ]
 
-    dados = extract_json(chamar_llm_com_cache(client, mensagens))
-    dados = montar_ocasioes_e_estacoes(dados)
+    response = client.chat.completions.create(
+        model="openai/gpt-oss-120b", messages=mensagens, temperature=0, seed=42
+    )
+    dados = extract_json(response.choices[0].message.content)
     dados = corrigir_nome(dados, nome)
     if marca:  # scraper ou Algolia: vale mais que a marca dita pelo modelo
         dados["brand"] = marca
