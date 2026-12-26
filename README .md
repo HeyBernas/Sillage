@@ -50,32 +50,6 @@ Interface em duas telas. A busca e o card do perfume são telas separadas.
 - O plano gratuito dos modelos tem limite de uso. O reserva cobre o limite do Groq, mas a busca falha se os dois estiverem indisponíveis.
 - Perfumes com muitas notas geram um card mais alto.
 
-## Como rodar localmente
-
-```bash
-git clone https://github.com/HeyBernas/Sillage.git
-cd Sillage
-pip install -r requirements.txt
-```
-
-Crie o arquivo .streamlit/secrets.toml:
-
-```toml
-GROQ_API_KEY = "sua_chave_da_groq"
-GEMINI_API_KEY = "sua_chave_do_gemini"
-ALGOLIA_API_KEY = "chave_de_busca_do_algolia"
-```
-
-- `GROQ_API_KEY`: chave gratuita criada em console.groq.com.
-- `GEMINI_API_KEY`: opcional, criada em aistudio.google.com/apikey. Usada quando o Groq falha.
-- `ALGOLIA_API_KEY`: chave de busca temporária usada pela pesquisa de perfumes. Ela expira em cerca de 20 dias e precisa ser renovada.
-
-Depois:
-
-```bash
-streamlit run app.py
-```
-
 ## Tecnologias
 
 Python · Streamlit · Groq (openai/gpt-oss-120b) · Google Gemini (gemini-3.5-flash-lite) · BeautifulSoup · Requests · Algolia · Pillow
