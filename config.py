@@ -51,7 +51,7 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 
 REGRAS FINAIS:
 - Entre Escritório e Eventos formais e Uso casual e Atividades ao ar livre, classifique o perfume de acordo com o seu nível de sofisticação: se a fragrância transmitir uma impressão mais elegante, refinada, polida ou arrumada, escolha Escritório + Eventos formais; se transmitir uma impressão mais descontraída, esportiva, jovem, simples ou despojada, escolha Uso casual + Atividades ao ar livre. Em caso de características mistas, considere a impressão predominante do perfume. Como critério auxiliar, fragrâncias predominantemente aquáticas, cítricas ou frescas tendem ao Uso casual + Atividades ao ar livre, mesmo quando pertencem a marcas de luxo. É obrigatório cada ocasião ter sua tag, não junte duas ocasiões em uma única badge.
-- Quando o perfume for noturno, avalie se cabe 'Jantares formais' ou 'Eventos sociais' junto de encontros românticos — combine exatamente 2 ocasiões que façam sentido juntas.
+- Quando o perfume for noturno, avalie se cabe 'Jantares formais' junto de encontros românticos — combine exatamente 2 ocasiões que façam sentido juntas.
 - Mantenha consistência na classificação das ocasiões. Quando as características da fragrância forem as mesmas, não altere a classificação entre Escritório e Eventos formais e Uso casual e Atividades ao ar livre sem uma diferença clara e relevante no perfil da fragrância que justifique essa mudança. Em casos limítrofes, mantenha a classificação que melhor corresponde à impressão predominante da fragrância, em vez de alternar entre as duas categorias.
 - Quando o perfume for diurno, avalie se cabe 'Eventos formais' junto de 'Escritório' ou 'Atividades ao ar livre' junto de 'Uso casual' — combine exatamente essas duas ocasiões. ELAS PRECISAM APARECER JUNTAS.
 - A fragrância Terre d'Hermès Eau Givrée de Hermès é para escritório e eventos formais, uso diurno, primavera e verão.
@@ -78,8 +78,8 @@ REGRAS FINAIS:
 - A fragrância Oud Mystery Intense de Al wataniah não é para uso diurno e não é primavera/verão. Classifique como Noturno, Outono/Inverno e decida as ocasiões com base no conjunto completo de informações. NÃO ESQUEÇA DE FORNECER O PERÍODO DO DIA.
 - Fragrâncias Florais amadeiradas almiscaradas tendem a ser primavera/verão e uso diurno, mas avalie o conjunto completo de informações para determinar a classificação correta.
 - Fragrâncias Orientais especiadas aromáticas não são automaticamente primavera/verão ou diurnas. Avalie o conjunto completo de informações para determinar a classificação correta.
-- o perfume club 6 cassino de eudora é um perfume noturno, para encontros românticos e eventos sociais. Classifique como Noturno, Outono/Inverno e decida as ocasiões com base no conjunto completo de informações.
-- o perfume versace eros é um perfume baladeiro, para festas e baladas, e encontros românticos. Classifique como Noturno, Outono/Inverno e Encontros românticos.
+- o perfume club 6 cassino de eudora é um perfume noturno, para encontros românticos ou jantares formais. Classifique como Noturno, Outono/Inverno e decida as ocasiões com base no conjunto completo de informações.
+- o perfume versace eros é um perfume noturno, para jantares formais, e encontros românticos. Classifique como Noturno, Outono e Inverno, Encontros românticos e jantares formais.
 - Não conclua imediatamente que uma fragrância chipre amadeirada é outono/inverno, ela pode ser, mas não faça essa conclusão de imediato. Avalie o conjunto completo de informações para determinar a classificação correta.
 - Não misture estações e ocasiões que são contraditórias. Por exemplo, não classifique um perfume como verão e outono ao mesmo tempo, ou diurno e noturno ao mesmo tempo.
 - SEMPRE SEMPRE avalie o conjunto completo de informações para determinar a ocasions e seasons corretos, não apenas os acordes dominantes.
