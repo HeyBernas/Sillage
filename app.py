@@ -496,40 +496,48 @@ def garantir_aquatico_por_acordes(profile: str, accords: list) -> str:
     return " ".join(termos)
 
 
+MODELOS_GROQ = ["openai/gpt-oss-20b", "openai/gpt-oss-120b"]  # em ordem de preferência
+
+
 @st.cache_resource
 def pausa_groq() -> dict:
-    """Compartilhado entre todos os usuários: até quando não chamar o Groq."""
-    return {"ate": 0.0}
+    """Compartilhado entre os usuários: até quando não chamar cada modelo do Groq."""
+    return {}
 
 
 def chamar_llm(client, mensagens: list) -> str:
-    """Usa o Groq; se falhar ou bater no limite, usa o Gemini."""
+    """Tenta os modelos do Groq em ordem; se nenhum responder, usa o Gemini."""
     inicio = time.time()
     chave = st.secrets.get("GEMINI_API_KEY") or os.environ.get("GEMINI_API_KEY")
     pausa = pausa_groq()
+    ultimo_erro = None
 
-    # sem chave do Gemini não há reserva, então tenta o Groq mesmo em pausa
-    if not chave or inicio >= pausa["ate"]:
+    for modelo in MODELOS_GROQ:
+        # sem chave do Gemini não há reserva final, então tenta mesmo em pausa
+        if chave and time.time() < pausa.get(modelo, 0.0):
+            continue
         try:
-            # sem novas tentativas: no limite, passa direto para o Gemini
+            # sem novas tentativas: no limite, passa direto para o próximo
             response = client.with_options(max_retries=0, timeout=30).chat.completions.create(
-                model="openai/gpt-oss-120b", messages=mensagens, temperature=0
+                model=modelo, messages=mensagens, temperature=0
             )
             texto = response.choices[0].message.content
-            extract_json(texto)  # resposta sem JSON válido também vai para o Gemini
-            print(f"Respondido pelo Groq em {time.time() - inicio:.1f}s", flush=True)
+            extract_json(texto)  # resposta sem JSON válido também vai para o próximo
+            print(f"Respondido pelo {modelo} em {time.time() - inicio:.1f}s", flush=True)
             return texto
-        except Exception as erro_groq:
-            if getattr(erro_groq, "status_code", None) == 429:
+        except Exception as erro:
+            ultimo_erro = erro
+            if getattr(erro, "status_code", None) == 429:
                 try:
-                    espera = float(erro_groq.response.headers["retry-after"])
+                    espera = float(erro.response.headers["retry-after"])
                 except Exception:
                     espera = 60.0
-                pausa["ate"] = time.time() + espera
-                print(f"Groq em pausa por {espera:.0f}s", flush=True)
-            if not chave:
-                raise
-            print(f"Groq falhou, usando Gemini: {type(erro_groq).__name__}: {erro_groq}", flush=True)
+                pausa[modelo] = time.time() + espera
+                print(f"{modelo} em pausa por {espera:.0f}s", flush=True)
+            print(f"{modelo} falhou: {type(erro).__name__}: {erro}", flush=True)
+
+    if not chave:
+        raise ultimo_erro
 
     r = requests.post(
         "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
@@ -540,14 +548,6 @@ def chamar_llm(client, mensagens: list) -> str:
     r.raise_for_status()
     print(f"Respondido pelo Gemini (total {time.time() - inicio:.1f}s)", flush=True)
     return r.json()["choices"][0]["message"]["content"]
-
-
-CONJUNTOS_OCASIOES = [
-    ["Uso diurno", "Uso casual", "Atividades ao ar livre"],
-    ["Uso diurno", "Escritório", "Eventos formais"],
-    ["Uso noturno", "Encontros românticos", "Jantares formais"],
-]
-
 
 def ajustar_ocasioes(ocasioes: list) -> list:
     """Força o resultado a ser um dos três conjuntos, já com a badge de período."""
