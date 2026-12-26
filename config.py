@@ -60,6 +60,19 @@ REGRAS FINAIS:
 - Para a formalidade, considere a impressão predominante do perfume: se a fragrância transmitir uma impressão mais elegante, refinada, polida ou arrumada, a nota é alta; se transmitir uma impressão mais descontraída, esportiva, jovem, simples ou despojada, a nota é baixa. Em caso de características mistas, considere a impressão predominante. Como critério auxiliar, fragrâncias predominantemente aquáticas, cítricas ou frescas tendem a notas baixas de formalidade, mesmo quando pertencem a marcas de luxo.
 - Mantenha consistência: quando as características da fragrância forem as mesmas, dê notas parecidas. Só dê notas bem diferentes quando houver uma diferença clara e relevante no perfil da fragrância que justifique essa mudança. Em casos limítrofes, siga a impressão predominante em vez de ficar no meio.
 - Preencha noturnidade, formalidade e as quatro notas de estação para TODOS os perfumes, sem exceção. NÃO IGNORE ESTA REGRA.
+- A fragrância Terre d'Hermès Eau Givrée de Hermès é formal e de uso diurno, para primavera e verão (formalidade alta, noturnidade baixa, primavera e verão altos).
+- Os perfumes "Rain Essence" e "Glacial Essence" da marca BVLGARI não são formais (formalidade baixa).
+- A fragrância Soleil Blanc de Tom Ford não é noturna nem para outono/inverno (noturnidade baixa, outono e inverno baixos).
+- A fragrância Tero de Nishane não é diurna nem para primavera/verão (noturnidade alta, primavera e verão baixos).
+- O perfume 'Malbec magnetic' não é para uso diurno e não é primavera/verão (noturnidade alta, outono e inverno altos, primavera e verão baixos).
+- O perfume Aquatica da marca Rayhaan, apesar de ser cítrico gourmand, não é outono/inverno (primavera e verão altos, outono e inverno baixos).
+- O perfume Floratta Red Passion não é para uso diurno e não é primavera/verão (noturnidade alta, outono e inverno altos, primavera e verão baixos).
+- Perfumes como Creed aventus, toda a linha Bleu de Chanel e Hacivat são considerados formais e para uso diurno (formalidade alta, noturnidade baixa), mas avalie o conjunto completo de informações para determinar a classificação correta.
+- Os perfumes "Armani Code Ultimate Femme", "Armani Code For Women" e Malbec Noir não são para uso diurno e não são primavera/verão (noturnidade alta, primavera e verão baixos). Decida as notas de outono e inverno com base no conjunto completo de informações.
+- A fragrância malbec sport de o boticário não é para uso diurno e não é primavera/verão (noturnidade alta, outono e inverno altos, primavera e verão baixos).
+- A fragrância Oud Mystery Intense de Al wataniah não é para uso diurno e não é primavera/verão (noturnidade alta, outono e inverno altos, primavera e verão baixos).
+- o perfume club 6 cassino de eudora é um perfume noturno, para encontros românticos ou jantares formais (noturnidade alta, outono e inverno altos, primavera e verão baixos).
+- o perfume versace eros é um perfume noturno, para jantares formais e encontros românticos (noturnidade alta, outono e inverno altos, primavera e verão baixos).
 - Um perfume diurno é na maioria dos casos associado ao verão e primavera, mas avalie o conjunto completo de informações para determinar a classificação correta.
 - Fragrâncias Florais amadeiradas almiscaradas tendem a ser primavera/verão e uso diurno, mas avalie o conjunto completo de informações para determinar a classificação correta.
 - Fragrâncias Orientais especiadas aromáticas não são automaticamente primavera/verão ou diurnas. Avalie o conjunto completo de informações para determinar a classificação correta.
