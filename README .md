@@ -43,8 +43,8 @@ Interface em duas telas. A busca e o card do perfume são telas separadas.
 
 ## Limitações conhecidas
 
-- Ocasião e estação são inferência, não verdade. O mesmo perfume pode vir um pouco diferente entre duas consultas, e perfumes ambíguos (cítrico com fundo pesado, por exemplo) dividem opiniões até entre pessoas.
-- Linhas com muitos flankers parecidos, como a Armani Code, são difíceis de separar pelo nome.
+- Ocasião e estação são inferência, não verdade. O mesmo perfume pode vir um pouco diferente entre duas consultas, por conta de variações inerentes ao modelo. Perfumes ambíguos dividem opiniões até entre pessoas.
+-  Linhas com muitos flankers parecidos, como a Armani Code, são difíceis de separar pelo nome.
 - Depende da estrutura do Fragrantica. Se o site mudar o HTML ou bloquear requisições, a extração das notas falha.
 - O tempo da busca depende do Fragrantica e do LLM que responder.
 - O plano gratuito dos modelos tem limite de uso. O reserva cobre o limite do Groq, mas a busca falha se os dois estiverem indisponíveis.
