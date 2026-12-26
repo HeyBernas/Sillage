@@ -1,4 +1,5 @@
 import json
+import time
 import os
 import re
 from bs4 import BeautifulSoup
@@ -539,27 +540,28 @@ def garantir_aquatico_por_acordes(profile: str, accords: list) -> str:
 
 def chamar_llm(client, mensagens: list) -> str:
     """Tenta o Gemini primeiro; se falhar ou bater no limite, usa o Groq."""
+    inicio = time.time()
     try:
         chave = st.secrets.get("GEMINI_API_KEY") or os.environ.get("GEMINI_API_KEY")
         if chave:
             r = requests.post(
                 "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
                 headers={"Authorization": f"Bearer {chave}"},
-                json={"model": "gemini-3.8-flash", "messages": mensagens, "temperature": 0},
-                timeout=30,
+                json={"model": "gemini-3.5-flash-lite", "messages": mensagens, "temperature": 0},
+                timeout=12,
             )
             r.raise_for_status()
             texto = r.json()["choices"][0]["message"]["content"]
             extract_json(texto)  # resposta sem JSON válido também cai no Groq
-            print("Respondido pelo Gemini", flush=True)
+            print(f"Respondido pelo Gemini em {time.time() - inicio:.1f}s", flush=True)
             return texto
     except Exception as e:
-        print(f"Gemini falhou, usando Groq: {type(e).__name__}: {e}", flush=True)
+        print(f"Gemini falhou, usando Groq: {type(e).__name__}: {e} (após {time.time() - inicio:.1f}s)", flush=True)
 
     response = client.chat.completions.create(
         model="openai/gpt-oss-120b", messages=mensagens, temperature=0
     )
-    print("Respondido pelo Groq", flush=True)
+    print(f"Respondido pelo Groq (total {time.time() - inicio:.1f}s)", flush=True)
     return response.choices[0].message.content
 
 
