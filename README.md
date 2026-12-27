@@ -44,11 +44,12 @@ Interface em duas telas. A busca e o card do perfume são telas separadas.
 ## Limitações conhecidas
 
 - Ocasião e estação são inferência, não verdade. O mesmo perfume pode vir um pouco diferente entre duas consultas, por conta de variações inerentes ao modelo. Perfumes ambíguos dividem opiniões até entre pessoas.
--  Linhas com muitos flankers parecidos, como a Armani Code, são difíceis de separar pelo nome.
+- Linhas com muitos flankers parecidos, como a Armani Code, são difíceis de separar pelo nome.
 - Depende da estrutura do Fragrantica. Se o site mudar o HTML ou bloquear requisições, a extração das notas falha.
 - O tempo da busca depende do Fragrantica e do LLM.
 - O plano gratuito do Groq tem limite de uso, e a busca falha se ele estiver indisponível.
 - Perfumes com muitas notas geram um card mais alto.
+- O plano gratuito do Groq tem limite diário de tokens. O app aceita uma chave reserva opcional (GROQ_API_KEY_2) e passa para ela quando a principal atinge o limite, mas se as duas atingirem o limite, ou se o Groq estiver indisponível, a busca falha.
 
 ## Tecnologias
 
