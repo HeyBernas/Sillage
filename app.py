@@ -3,7 +3,7 @@ import os
 import re
 from bs4 import BeautifulSoup
 from PIL import Image
-from groq import Groq
+from groq import Groq, RateLimitError
 import requests
 import streamlit as st
 import streamlit.components.v1 as components
@@ -498,6 +498,8 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
     client = Groq(
         api_key=st.secrets.get("GROQ_API_KEY") or os.environ.get("GROQ_API_KEY")
     )
+    chave_2 = st.secrets.get("GROQ_API_KEY_2") or os.environ.get("GROQ_API_KEY_2")
+    client_2 = Groq(api_key=chave_2) if chave_2 else None  # reserva: 2ª conta
     scraper = FragranticaScraper()
 
     if pid:
@@ -607,9 +609,14 @@ IMPORTANTE:
             },
         ]
 
-    response = client.chat.completions.create(
-        model="openai/gpt-oss-120b", messages=mensagens, temperature=0
-    )
+    params = dict(model="openai/gpt-oss-120b", messages=mensagens, temperature=0)
+    try:
+        response = client.chat.completions.create(**params)
+    except RateLimitError:
+        if not client_2:
+            raise
+        print("[groq] limite da conta 1; usando a conta 2", flush=True)
+        response = client_2.chat.completions.create(**params)
     dados = extract_json(response.choices[0].message.content)
     dados = corrigir_nome(dados, nome)
     if marca:  # scraper ou Algolia: vale mais que a marca dita pelo modelo
