@@ -612,11 +612,13 @@ IMPORTANTE:
     params = dict(model="openai/gpt-oss-120b", messages=mensagens, temperature=0)
     try:
         response = client.chat.completions.create(**params)
+        print("[groq] respondido pela conta 1", flush=True)
     except RateLimitError as e:
         if not client_2:
             raise
         print(f"[groq] limite da conta 1; usando a conta 2 | {str(e)[:330]}", flush=True)
         response = client_2.chat.completions.create(**params)
+        print("[groq] respondido pela conta 2", flush=True)
     dados = extract_json(response.choices[0].message.content)
     dados = corrigir_nome(dados, nome)
     if marca:  # scraper ou Algolia: vale mais que a marca dita pelo modelo
