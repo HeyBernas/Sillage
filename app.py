@@ -1,6 +1,7 @@
 import json
 import os
 import re
+import time
 from bs4 import BeautifulSoup
 from PIL import Image
 from groq import Groq, RateLimitError
@@ -487,6 +488,19 @@ def garantir_aquatico_por_acordes(profile: str, accords: list) -> str:
     return " ".join(termos)
 
 
+@st.cache_resource
+def _pausas_groq() -> dict:
+    """Guarda até quando cada conta da Groq fica em pausa (vale pra todos os usuários)."""
+    return {}
+
+
+def _espera_groq(erro) -> float:
+    """Segundos que a Groq pediu pra esperar ('try again in 14m20.5s'), entre 30s e 30min."""
+    m = re.search(r"try again in (?:(\d+)m)?(?:([\d.]+)s)?", str(erro))
+    seg = (int(m.group(1) or 0) * 60 + float(m.group(2) or 0)) if m else 0
+    return min(max(seg, 30), 1800)
+
+
 def buscar_perfume(nome: str, pid: str | None = None) -> dict:
     cache_key = f"{nome.strip().lower()}::{pid or ''}"
     if cache_key in st.session_state.get("cache_perfumes", {}):
@@ -496,10 +510,11 @@ def buscar_perfume(nome: str, pid: str | None = None) -> dict:
         return cached
 
     client = Groq(
-        api_key=st.secrets.get("GROQ_API_KEY") or os.environ.get("GROQ_API_KEY")
+        api_key=st.secrets.get("GROQ_API_KEY") or os.environ.get("GROQ_API_KEY"),
+        max_retries=0,
     )
     chave_2 = st.secrets.get("GROQ_API_KEY_2") or os.environ.get("GROQ_API_KEY_2")
-    client_2 = Groq(api_key=chave_2) if chave_2 else None  # reserva: 2ª conta
+    client_2 = Groq(api_key=chave_2, max_retries=0) if chave_2 else None  # reserva: 2ª conta
     scraper = FragranticaScraper()
 
     if pid:
@@ -610,15 +625,20 @@ IMPORTANTE:
         ]
 
     params = dict(model="openai/gpt-oss-120b", messages=mensagens, temperature=0)
-    try:
-        response = client.chat.completions.create(**params)
-        print("[groq] respondido pela conta 1", flush=True)
-    except RateLimitError as e:
-        if not client_2:
-            raise
-        print(f"[groq] limite da conta 1; usando a conta 2 | {str(e)[:330]}", flush=True)
-        response = client_2.chat.completions.create(**params)
-        print("[groq] respondido pela conta 2", flush=True)
+    contas = [(1, client)] + ([(2, client_2)] if client_2 else [])
+    pausas = _pausas_groq()
+    if len(contas) > 1 and time.time() < pausas.get(1, 0) <= time.time() + 1800:
+        contas.reverse()  # conta 1 em pausa: começa pela 2 e deixa a 1 como último recurso
+    for i, (n, c) in enumerate(contas):
+        try:
+            response = c.chat.completions.create(**params)
+            print(f"[groq] respondido pela conta {n}", flush=True)
+            break
+        except RateLimitError as e:
+            pausas[n] = time.time() + _espera_groq(e)
+            if i == len(contas) - 1:
+                raise
+            print(f"[groq] limite da conta {n}; tentando a outra | {str(e)[:330]}", flush=True)
     dados = extract_json(response.choices[0].message.content)
     dados = corrigir_nome(dados, nome)
     if marca:  # scraper ou Algolia: vale mais que a marca dita pelo modelo
