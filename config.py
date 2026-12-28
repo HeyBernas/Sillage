@@ -45,56 +45,50 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
     "heart": ["Nota 1", "Nota 2", "Nota 3"],
     "base": ["Nota 1", "Nota 2", "Nota 3"]
   },
-  "occasions": ["Ocasião 1", "Ocasião 2"],
-  "seasons": ["Estação 1", "Estação 2"]
+  "noturnidade": <inteiro de 0 a 10>,
+  "formalidade": <inteiro de 0 a 10>,
+  "estacoes": {"primavera": <inteiro de 0 a 10>, "verao": <inteiro de 0 a 10>, "outono": <inteiro de 0 a 10>, "inverno": <inteiro de 0 a 10>}
 }
 
+ESCALAS (use exatamente estas chaves, sem acento, e sempre números inteiros de 0 a 10):
+- noturnidade: 0 = claramente de uso diurno, 10 = claramente de uso noturno.
+- formalidade: 0 = descontraído, esportivo, jovem, simples ou despojado; 10 = elegante, refinado, polido ou arrumado.
+- estacoes: o quanto o perfume combina com cada estação. 0 = não combina, 10 = combina muito.
+- Evite a nota 5 em noturnidade e formalidade: escolha o lado da impressão predominante do perfume.
+
 REGRAS FINAIS:
-- Quando o perfume for noturno, avalie se cabe 'Jantares formais' junto de encontros românticos — combine exatamente 2 ocasiões que façam sentido juntas.
-- Entre Escritório e Eventos formais e Uso casual e Atividades ao ar livre, classifique o perfume de acordo com o seu nível de sofisticação: se a fragrância transmitir uma impressão mais elegante, refinada, polida ou arrumada, escolha Escritório + Eventos formais; se transmitir uma impressão mais descontraída, esportiva, jovem, simples ou despojada, escolha Uso casual + Atividades ao ar livre. Em caso de características mistas, considere a impressão predominante do perfume. Como critério auxiliar, fragrâncias predominantemente aquáticas, cítricas ou frescas tendem ao Uso casual + Atividades ao ar livre, mesmo quando pertencem a marcas de luxo. É obrigatório cada ocasião ter sua tag, não junte duas ocasiões em uma única badge.
-- Mantenha consistência na classificação das ocasiões. Quando as características da fragrância forem as mesmas, não altere a classificação entre Escritório e Eventos formais e Uso casual e Atividades ao ar livre sem uma diferença clara e relevante no perfil da fragrância que justifique essa mudança. Em casos limítrofes, mantenha a classificação que melhor corresponde à impressão predominante da fragrância, em vez de alternar entre as duas categorias.
-- Quando o perfume for diurno, avalie se cabe 'Eventos formais' junto de 'Escritório' ou 'Atividades ao ar livre' junto de 'Uso casual' — combine exatamente essas duas ocasiões. ELAS PRECISAM APARECER JUNTAS.
-- A fragrância Terre d'Hermès Eau Givrée de Hermès é para escritório e eventos formais, uso diurno, primavera e verão.
-- REGRA IMPRESCINDÍVEL: O período do dia ('Uso diurno' ou 'Uso noturno') deve ser SEMPRE o primeiro item na ordem que aparece na tela. Siga esta regra a RISCA absolutamente.
-- Os perfumes "Rain Essence" e "Glacial Essence" da marca BVLGARI não são para escritório ou para eventos formais. 
-- NUNCA combine 'Eventos formais' ou 'Escritório' com 'Casual' ou 'Atividades ao ar livre' no mesmo perfume.
-- A fragrância Soleil Blanc de Tom Ford não é noturno nem outono/inverno.
-- A fragrância Tero de Nishane não é diurno nem verão/primavera.
-- Sempre forneça exatamente 2 ocasiões além do período do dia — nunca 1, nunca 3. Esta regra é absolutamente soberana.
-- Uma fragrância para encontros românticos jamais deve ser classificada como uso diurno e ou verão/primavera
-- É ESTRITAMENTE OBRIGATÓRIO que você forneça ocasiões e períodos do dia para uso DE CADA UM DOS PERFUMES QUE APARECEREM. Absolutamente TODOS os perfumes precisam ter suas ocasiões e períodos do dia correspondentes. NÃO IGNORE ESTA REGRA. 
-- É ESTRITAMENTE OBRIGATÓRIO que você forneça o melhor período do dia para uso DE CADA UM DOS PERFUMES QUE APARECEREM. Absolutamente TODOS os perfumes precisam ter o período do dia. NÃO IGNORE ESTA REGRA. NUNCA esqueça de fornecer o período do dia para uso para um perfume. TODOS PRECISAM TER.
-- O perfume 'Malbec magnetic' não é para uso diurno e não é primavera/verão. Classifique como Noturno, Outono/Inverno e decida as ocasiões com base no conjunto completo de informações.
-- Se já existe 'uso diurno' não tem necessidade de repetir 'uso diário' na lista de ocasiões. e um perfume diurno é na maioria dos casos associado ao verão e primavera, mas avalie o conjunto completo de informações para determinar a classificação correta.
-- O perfume Aquatica da marca Rayhaan apesar de ser cítrico gourmand, não é outono/inverno. Classifique como Primavera/Verão e decida as ocasiões com base no conjunto completo de informações.
-- Não esqueça NUNCA de fornecer a melhor parte do dia para utilizar a fragrância (Ex: Uso para o dia, Uso noturno). NÃO IGNORE ESTA REGRA.
-- NUNCA, sob nenhuma hipótese misture estações contraditórias, como verão e inverno, primavera e inverno. NÃO IGNORE ISTO.
-- O perfume Floratta Red Passion não é para uso diurno e não é primavera/verão. Classifique como Noturno, Outono/Inverno e decida as ocasiões com base no conjunto completo de informações.
-- Perfumes como Creed aventus, toda a linha Bleu de Chanel e Hacivat são considerados formais e para uso diurno, mas avalie o conjunto completo de informações para determinar a classificação correta.
-- O perfume "Armani Code Ultimate Femme" não é para uso diurno e não é primavera/verão. Decida as ocasiões e as estações com base no conjunto completo de informações.
-- O perfume "Armani Code For Women" não é para uso diurno e não é primavera/verão. Decida as ocasiões e as estações com base no conjunto completo de informações.
-- O perfume Malbec Noir não é para uso diurno e não é primavera/verão. Decida as ocasiões e as estações com base no conjunto completo de informações.
-- A fragrância malbec sport de o boticário não é para uso diurno e não é primavera/verão. Classifique como Noturno, Outono/Inverno e decida as ocasiões com base no conjunto completo de informações. NÃO ESQUEÇA DE FORNECER O PERÍODO DO DIA.
-- A fragrância Oud Mystery Intense de Al wataniah não é para uso diurno e não é primavera/verão. Classifique como Noturno, Outono/Inverno e decida as ocasiões com base no conjunto completo de informações. NÃO ESQUEÇA DE FORNECER O PERÍODO DO DIA.
+- Para a formalidade, considere a impressão predominante do perfume: se a fragrância transmitir uma impressão mais elegante, refinada, polida ou arrumada, a nota é alta; se transmitir uma impressão mais descontraída, esportiva, jovem, simples ou despojada, a nota é baixa. Em caso de características mistas, considere a impressão predominante. Como critério auxiliar, fragrâncias predominantemente aquáticas, cítricas ou frescas tendem a notas baixas de formalidade, mesmo quando pertencem a marcas de luxo.
+- Mantenha consistência: quando as características da fragrância forem as mesmas, dê notas parecidas. Só dê notas bem diferentes quando houver uma diferença clara e relevante no perfil da fragrância que justifique essa mudança. Em casos limítrofes, siga a impressão predominante em vez de ficar no meio.
+- Preencha noturnidade, formalidade e as quatro notas de estação para TODOS os perfumes, sem exceção. NÃO IGNORE ESTA REGRA.
+- A fragrância Terre d'Hermès Eau Givrée de Hermès é formal e de uso diurno, para primavera e verão (formalidade alta, noturnidade baixa, primavera e verão altos).
+- Os perfumes "Rain Essence" e "Glacial Essence" da marca BVLGARI não são formais (formalidade baixa).
+- A fragrância Soleil Blanc de Tom Ford não é noturna nem para outono/inverno (noturnidade baixa, outono e inverno baixos).
+- A fragrância Tero de Nishane não é diurna nem para primavera/verão (noturnidade alta, primavera e verão baixos).
+- O perfume 'Malbec magnetic' não é para uso diurno e não é primavera/verão (noturnidade alta, outono e inverno altos, primavera e verão baixos).
+- O perfume Aquatica da marca Rayhaan, apesar de ser cítrico gourmand, não é outono/inverno (primavera e verão altos, outono e inverno baixos).
+- O perfume Floratta Red Passion não é para uso diurno e não é primavera/verão (noturnidade alta, outono e inverno altos, primavera e verão baixos).
+- Perfumes como Creed aventus, toda a linha Bleu de Chanel e Hacivat são considerados formais e para uso diurno (formalidade alta, noturnidade baixa), mas avalie o conjunto completo de informações para determinar a classificação correta.
+- Os perfumes "Armani Code Ultimate Femme", "Armani Code For Women" e Malbec Noir não são para uso diurno e não são primavera/verão (noturnidade alta, primavera e verão baixos). Decida as notas de outono e inverno com base no conjunto completo de informações.
+- A fragrância malbec sport de o boticário não é para uso diurno e não é primavera/verão (noturnidade alta, outono e inverno altos, primavera e verão baixos).
+- A fragrância Oud Mystery Intense de Al wataniah não é para uso diurno e não é primavera/verão (noturnidade alta, outono e inverno altos, primavera e verão baixos).
+- o perfume club 6 cassino de eudora é um perfume noturno, para encontros românticos ou jantares formais (noturnidade alta, outono e inverno altos, primavera e verão baixos).
+- o perfume versace eros é um perfume noturno, para jantares formais e encontros românticos (noturnidade alta, outono e inverno altos, primavera e verão baixos).
+- Um perfume diurno é na maioria dos casos associado ao verão e primavera, mas avalie o conjunto completo de informações para determinar a classificação correta.
 - Fragrâncias Florais amadeiradas almiscaradas tendem a ser primavera/verão e uso diurno, mas avalie o conjunto completo de informações para determinar a classificação correta.
 - Fragrâncias Orientais especiadas aromáticas não são automaticamente primavera/verão ou diurnas. Avalie o conjunto completo de informações para determinar a classificação correta.
-- o perfume club 6 cassino de eudora é um perfume noturno, para encontros românticos ou jantares formais. Classifique como Noturno, Outono/Inverno e decida as ocasiões com base no conjunto completo de informações.
-- o perfume versace eros é um perfume noturno, para jantares formais, e encontros românticos. Classifique como Noturno, Outono e Inverno, Encontros românticos e jantares formais.
 - Não conclua imediatamente que uma fragrância chipre amadeirada é outono/inverno, ela pode ser, mas não faça essa conclusão de imediato. Avalie o conjunto completo de informações para determinar a classificação correta.
-- Não misture estações e ocasiões que são contraditórias. Por exemplo, não classifique um perfume como verão e outono ao mesmo tempo, ou diurno e noturno ao mesmo tempo.
-- SEMPRE SEMPRE avalie o conjunto completo de informações para determinar a ocasions e seasons corretos, não apenas os acordes dominantes.
-- Perfumes orientais mas que tenham acordes dominantes cítricos, aromáticos ou frescos são considerados para o ano todo e para todas as estações, mas avalie o conjunto completo de informações para determinar a classificação correta.
-- Quando o perfume tiver Encontros românticos ou jantares formais nas occasions, INCLUA OBRIGATÓRIAMENTE 'Uso noturno' também nas occasions.
+- SEMPRE SEMPRE avalie o conjunto completo de informações para determinar a noturnidade, a formalidade e as estações corretas, não apenas os acordes dominantes.
+- Perfumes orientais mas que tenham acordes dominantes cítricos, aromáticos ou frescos são considerados para o ano todo: dê notas altas (6 ou mais) para as quatro estações, mas avalie o conjunto completo de informações para determinar a classificação correta.
 - Fragrâncias 'Fougère aromático' não são automaticamente primavera/verão ou diurnas. Avalie o conjunto completo de informações para determinar a classificação correta.
 - Fragrâncias Aromáticas frutadas doces não são automaticamente primavera/verão ou diurnas. Avalie o conjunto completo de informações para determinar a classificação correta.
 - Fragrâncias orientais florais frutadas não são automaticamente primavera/verão ou diurnas. Avalie o conjunto completo de informações para determinar a classificação correta.
-- NUNCA classifique Gourmand como primavera/verão ou diurno. IGNORAR ESTA REGRA É CONSIDERADO ERRO GRAVÍSSIMO.
+- NUNCA classifique Gourmand como primavera/verão ou diurno (noturnidade alta, primavera e verão baixos). IGNORAR ESTA REGRA É CONSIDERADO ERRO GRAVÍSSIMO.
 - notes deve ser a parte mais detalhada do JSON.
-- occasions e seasons devem ser inferidos considerando o conjunto completo de informações disponíveis: a família olfativa do perfume, o resumo oficial de classificação, as notas de topo, coração e fundo, e os acordes principais. Não se baseie apenas nos primeiros acordes — avalie o caráter geral do perfume para determinar se é mais adequado para uso diurno ou noturno, estações quentes ou frias."
+- noturnidade, formalidade e estacoes devem ser inferidas considerando o conjunto completo de informações disponíveis: a família olfativa do perfume, o resumo oficial de classificação, as notas de topo, coração e fundo, e os acordes principais. Não se baseie apenas nos primeiros acordes — avalie o caráter geral do perfume para determinar se é mais adequado para uso diurno ou noturno, estações quentes ou frias.
 - Os acordes são listados em ordem de dominância — o PRIMEIRO é o mais importante.
 - Perfumes com muitas notas cítricas na abertura precisam ter o perfil olfativo/profile Cítrico junto dos outros extraídos de "Classification".
-- Um perfume com acordes dominantes Cítrico, Aquático ou Fresco é de primavera/verão e uso diurno.
-- Não classifique como noturno ou outono/inverno sem evidência nos acordes dominantes.
+- Um perfume com acordes dominantes Cítrico, Aquático ou Fresco é de primavera/verão e uso diurno (primavera e verão altos, noturnidade baixa).
+- Não dê noturnidade alta nem notas altas de outono/inverno sem evidência nos acordes dominantes.
 - concentration e brand devem refletir exatamente o que foi fornecido no contexto.
 - NUNCA use barra "/" no profile. "Oriental/Âmbar" deve ser "Oriental Âmbar".
 - NUNCA invente notas além das fornecidas, mesmo que a pirâmide pareça incompleta.
