@@ -69,7 +69,7 @@ REGRAS FINAIS:
 - O perfume Aquatica da marca Rayhaan apesar de ser cítrico gourmand, não é outono/inverno. Classifique como Primavera/Verão e decida as ocasiões com base no conjunto completo de informações.
 - Não esqueça NUNCA de fornecer a melhor parte do dia para utilizar a fragrância (Ex: Uso para o dia, Uso noturno). NÃO IGNORE ESTA REGRA.
 - NUNCA, sob nenhuma hipótese misture estações contraditórias, como verão e inverno, primavera e inverno. NÃO IGNORE ISTO.
-- O perfume Floratta Red Passion não é para uso diurno e não é primavera/verão. Classifique como Noturno, Outono/Inverno e decida as ocasiões com base no conjunto completo de informações.
+- Os perfumes Floratta Red Passion de O boticário e Homem identidad de Natura não são para uso diurno e não são primavera/verão. Classifique como Noturno, Outono/Inverno e decida as ocasiões com base no conjunto completo de informações.
 - Perfumes como Creed aventus, toda a linha Bleu de Chanel e Hacivat são considerados formais e para uso diurno, mas avalie o conjunto completo de informações para determinar a classificação correta.
 - O perfume "Armani Code Ultimate Femme" não é para uso diurno e não é primavera/verão. Decida as ocasiões e as estações com base no conjunto completo de informações.
 - O perfume "Armani Code For Women" não é para uso diurno e não é primavera/verão. Decida as ocasiões e as estações com base no conjunto completo de informações.
