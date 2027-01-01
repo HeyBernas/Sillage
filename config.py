@@ -50,7 +50,6 @@ Retorne APENAS o JSON abaixo, sem markdown ou explicações:
 }
 
 REGRAS FINAIS:
-- . 
 - Quando o perfume for diurno, avalie se cabe 'Eventos formais' junto de 'Escritório' ou 'Atividades ao ar livre' junto de 'Uso casual' — combine exatamente essas duas ocasiões. ELAS PRECISAM APARECER JUNTAS.
 - Entre Escritório e Eventos formais e Uso casual e Atividades ao ar livre, classifique o perfume de acordo com o seu nível de sofisticação: se a fragrância transmitir uma impressão mais elegante, refinada, polida ou arrumada, escolha Escritório + Eventos formais; se transmitir uma impressão mais descontraída, esportiva, jovem, simples ou despojada, escolha Uso casual + Atividades ao ar livre. Em caso de características mistas, considere a impressão predominante do perfume. Como critério auxiliar, fragrâncias predominantemente aquáticas, cítricas ou frescas tendem ao Uso casual + Atividades ao ar livre, mesmo quando pertencem a marcas de luxo. É obrigatório cada ocasião ter sua tag, não junte duas ocasiões em uma única badge.
 - Quando o perfume for noturno, avalie se cabe 'Jantares formais' junto de encontros românticos — combine exatamente 2 ocasiões que façam sentido juntas.
