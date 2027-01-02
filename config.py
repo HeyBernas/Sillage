@@ -59,7 +59,7 @@ REGRAS FINAIS:
 - Os perfumes "Rain Essence" e "Glacial Essence" da marca BVLGARI, e os perfumes Dior Homme cologne da marca Dior, Sauvage da dior, Imagination de Louis Vuitton, e o MYSLF da Yves Saint laurent não são para escritório ou para eventos formais. 
 - NUNCA combine 'Eventos formais' ou 'Escritório' com 'Casual' ou 'Atividades ao ar livre' no mesmo perfume.
 - A fragrância Soleil Blanc de Tom Ford não é noturno nem outono/inverno.
-- A fragrância Tero de Nishane não é diurno nem verão/primavera.
+- A fragrância Tero de Nishane, e a fragrância Scandal elixir Pour homme de Jean Paul Gaultier não são diurnos nem verão/primavera.
 - Sempre forneça exatamente 2 ocasiões além do período do dia — nunca 1, nunca 3. Esta regra é absolutamente soberana.
 - Uma fragrância para encontros românticos jamais deve ser classificada como uso diurno e ou verão/primavera
 - É ESTRITAMENTE OBRIGATÓRIO que você forneça ocasiões e períodos do dia para uso DE CADA UM DOS PERFUMES QUE APARECEREM. Absolutamente TODOS os perfumes precisam ter suas ocasiões e períodos do dia correspondentes. NÃO IGNORE ESTA REGRA. 
